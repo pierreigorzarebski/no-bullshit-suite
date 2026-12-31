@@ -16,7 +16,19 @@
 
 Small, independent desktop tools for Windows, maintained by [Pierre Igor Zarebski](https://github.com/pierreigorzarebski). Each application has its own repository, version and tests.
 
-The first release is in development. [See the build order](ROADMAP.md) · [Read the project journal](JOURNAL.md)
+[Build order](ROADMAP.md) · [Project journal](JOURNAL.md) · [Desktop design](design) · [Build guide](BUILD.md)
+
+| App | What it does | Release |
+| --- | --- | --- |
+| [NBS Learn](https://github.com/pierreigorzarebski/nbs-learn) | Study flashcards offline and keep your review history in CSV. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-learn/releases/tag/v0.1.0) |
+
+## Desktop design
+
+[![NBS colours, icons and Learn on Windows](design/light.png)](design)
+
+[Dark mode](design/dark.png) · [SVG icons](design/icons) · [Colour values](design/tokens.json)
+
+The icon set includes planned applications. The table above lists those available now.
 
 ## Forks welcome
 

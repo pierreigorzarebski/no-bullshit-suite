@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NBS · Desktop design</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17191b;--signal:#ffda32;--canvas:#f5f5f1;--panel:#fff;--fg:#17191b;--muted:#565D63;--line:#d9dcd9;--stage:#dedfda}
+[data-mode=dark]{--canvas:#1D2023;--panel:#25292D;--fg:#F6F6F2;--muted:#B6BDC3;--line:#3D4348;--stage:#33383c}
+body{background:var(--canvas);color:var(--fg);margin:0;font:15px/1.45 'Segoe UI',system-ui,sans-serif}
+main,header>div{max-width:1280px;margin:auto;padding:0 clamp(20px,4vw,60px)}
+header{background:var(--ink);color:#fafaf7}
+header>div{padding-block:36px;display:flex;align-items:center;gap:26px}
+header img{width:clamp(132px,16vw,215px)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.04em;font-weight:600;line-height:1.2}
+h2,.kicker,code{font:13px/1.5 'Cascadia Mono',Consolas,monospace}
+h2,.kicker{letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+h2{font-weight:600;color:var(--muted);margin-bottom:16px}
+.kicker{margin-top:5px;color:#bcc1c5}
+header nav{margin-left:auto;display:flex;padding:3px;background:#303438}
+button{color:#fafaf7;font:600 14px 'Segoe UI',sans-serif;padding:9px 18px;border:0;background:transparent;cursor:pointer}
+button[aria-pressed=true]{background:var(--signal);color:var(--ink)}
+button:focus-visible{outline:2px solid #90c4ff;outline-offset:3px}
+main{padding-block:32px}
+article{display:grid;grid-template-columns: minmax(325px, .75fr) 1.25fr;gap:clamp(24px,4vw,56px);align-items:start}
+aside{display:grid;gap:26px}
+.palette{display:grid;grid-template-columns:repeat(4,1fr)}
+.palette i{height:clamp(60px,6.6vw,84px);display:block;margin-bottom:8px}
+.palette div:nth-child(3) i,.palette div:nth-child(4) i{box-shadow:inset 0 0 0 1px var(--line)}
+.palette b{font-size:14px;font-weight:600}
+code{display:block;color:var(--muted);font-size:12px}
+.type{padding-top:22px;border-top:1px solid var(--line)}
+.sample{font-size:clamp(27px,2.75vw,39px);line-height:1.1;font-weight:650;letter-spacing:-.045em;margin-bottom:9px}
+.sample span{font-weight:400;color:var(--muted)}
+.type code{margin-top:7px;letter-spacing:.04em}
+.examples{display:flex;gap:10px;flex-wrap:wrap}
+.examples span{font-size:14px;font-weight:600;padding:11px 18px;background:var(--line)}
+.examples span:first-child{background:var(--signal);color:var(--ink)}
+.stage{background:var(--stage);padding:clamp(16px,2.5vw,36px);background-image:radial-gradient(color-mix(in srgb,var(--fg) 14%,transparent) 1px,transparent 1px);background-size:16px 16px}
+.stage img{display:block;width:100%;height:auto;box-shadow:0 10px 24px #0002}
+figure{margin:0}
+.family{margin-top:32px;border-top:1px solid var(--line);padding-top:22px}
+.icons{display:grid;grid-template-columns:repeat(10,1fr);gap:10px}
+.icons figure{text-align:center}
+.icons img{width:clamp(40px,4.4vw,60px);vertical-align:bottom}
+figcaption{margin-top:8px;font-size:13px;font-weight:600}
+@media(max-width:850px){
+article{grid-template-columns:1fr}
+aside{grid-template-columns:1fr 1fr}.examples{display:none}
+.type{border:0;padding:0}.icons{grid-template-columns:repeat(5,1fr);row-gap:22px}
+header>div{gap:16px;flex-wrap:wrap}
+}
+@media(max-width:680px){
+aside{grid-template-columns:1fr}header>div{padding-block:24px}header img{width:100px}
+header nav{margin-left:0}h1{font-size:20px}.kicker{font-size:10px}
+.icons{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}
+}
+</style>
+<header><div>
+  <img src="wordmark.svg" alt="NBS">
+  <div><h1>No Bullshit Suite</h1><p class="kicker">Desktop design &nbsp; / &nbsp; 01</p></div>
+  <nav aria-label="Appearance">
+    <button aria-pressed="true" data-theme="light">Light</button>
+    <button aria-pressed="false" data-theme="dark">Dark</button>
+  </nav>
+</div></header>
+<main>
+<article>
+  <aside>
+    <section>
+      <h2>01 &nbsp; Palette</h2>
+      <div class="palette">
+        <div><i style="background:var(--ink)"></i><b>Graphite</b><code>#17191B</code></div>
+        <div><i style="background:var(--signal)"></i><b>Signal</b><code>#FFDA32</code></div>
+        <div><i style="background:var(--canvas)"></i><b>Canvas</b><code id="canvas">#F5F5F1</code></div>
+        <div><i style="background:var(--panel)"></i><b>Surface</b><code id="surface">#FFFFFF</code></div>
+      </div>
+    </section>
+    <section class="type">
+      <h2>02 &nbsp; Typography</h2>
+      <p class="sample">Segoe UI <span>Aa 09</span></p>
+      <p>Body 10 pt &nbsp; / &nbsp; Titles 14 pt &nbsp; / &nbsp; Headings 18 pt</p>
+      <code>Cascadia Mono &nbsp; v0.1.0 &nbsp; 42.6 MB</code>
+    </section>
+    <section>
+      <h2>03 &nbsp; Actions</h2>
+      <div class="examples"><span>Start review &nbsp; →</span><span>+ &nbsp; New card</span></div>
+    </section>
+  </aside>
+  <section>
+    <h2>04 &nbsp; NBS Learn &nbsp; / &nbsp; Windows</h2>
+    <div class="stage"><img id="preview" src="learn-light.png" alt="The NBS Learn library with three cards due for review" width="820" height="600"></div>
+  </section>
+</article>
+<section class="family">
+  <h2>05 &nbsp; Application icons</h2>
+  <div class="icons">
+    <figure><img src="icons/suite.svg" alt=""><figcaption>Suite</figcaption></figure>
+    <figure><img src="icons/learn.svg" alt=""><figcaption>Learn</figcaption></figure>
+    <figure><img src="icons/explorer.svg" alt=""><figcaption>Explorer</figcaption></figure>
+    <figure><img src="icons/transfer.svg" alt=""><figcaption>Transfer</figcaption></figure>
+    <figure><img src="icons/nerdz.svg" alt=""><figcaption>Nerdz</figcaption></figure>
+    <figure><img src="icons/capture.svg" alt=""><figcaption>Capture</figcaption></figure>
+    <figure><img src="icons/player.svg" alt=""><figcaption>Player</figcaption></figure>
+    <figure><img src="icons/rename.svg" alt=""><figcaption>Rename</figcaption></figure>
+    <figure><img src="icons/text.svg" alt=""><figcaption>Text</figcaption></figure>
+    <figure><img src="icons/timer.svg" alt=""><figcaption>Timer</figcaption></figure>
+  </div>
+</section>
+</main>
+<script>
+const buttons = document.querySelectorAll('button[data-theme]');
+function show(mode) {
+  document.documentElement.dataset.mode = mode;
+  for (const button of buttons) button.setAttribute('aria-pressed', String(mode === button.dataset.theme));
+  document.getElementById('preview').src = 'learn-' + mode + '.png';
+  document.getElementById('canvas').textContent = mode === 'light' ? '#F5F5F1' : '#1D2023';
+  document.getElementById('surface').textContent = mode === 'light' ? '#FFFFFF' : '#25292D';
+}
+for (const button of buttons) button.addEventListener('click', () => show(button.dataset.theme));
+</script>
+</html>

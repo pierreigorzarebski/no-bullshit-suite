@@ -1,0 +1,13 @@
+{
+  "owner": "pierreigorzarebski",
+  "apps": [
+    {
+      "slug": "nbs-learn",
+      "name": "Learn",
+      "version": "0.1.0",
+      "summary": "Review flashcards with spaced repetition.",
+      "exe": "d7bd5d9be782485f10f77371e387f134aac46de7fdff6c55aeea1ddfde005200",
+      "pyz": "6e66792b6917e7a1935b6b0497eaca04277ddda0c45e540cb1ac6af2f5805f3d"
+    }
+  ]
+}

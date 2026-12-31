@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 36" width="124" height="36">
+  <title>NBS</title>
+  <g fill="#FFDA32" fill-rule="evenodd">
+    <path d="M0 36V0h11l17 20V0h11v36H28L11 16v20Z"/>
+    <path d="M44 0H74l6 6v8l-4 4 4 4v8l-6 6H44Zm11 8v6h14V8Zm0 14v6h14v-6Z"/>
+    <path d="M85 6l6-6h33v9H96v5h22l6 6v10l-6 6H85v-9h28v-5H91l-6-6Z"/>
+  </g>
+</svg>
