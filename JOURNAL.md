@@ -129,3 +129,13 @@ Next in the [roadmap](ROADMAP.md) are **Compress / Make It Fit**, **Cut** and **
 ## 2027-01-01 · Installer follow-up
 
 A manual launch and removal check passed under a normal Windows environment. A custom PowerShell module search path could hide the Windows hash command and leave the program file behind. Setup now scopes its helper processes to the Windows module directory. Added a removal test that also verifies the helper leaves a newer file at the same path alone.
+
+### Public verification for v0.5.1
+
+**No Bullshit Suite v0.5.1** · [Pushed](https://github.com/pierreigorzarebski/no-bullshit-suite/commit/521536e4e36c7380b69c249b652e0c39cc716451) · [Released](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.5.1) · [Windows CI passed](https://github.com/pierreigorzarebski/no-bullshit-suite/actions/runs/53058750152)
+
+- All 164 local tests passed. Windows CI passed on Python 3.11 and 3.13. Verified all 42 uploads and matched all 162 files in the published Python archives to the tag. The 40 standalone downloads are byte-identical to v0.5.0.
+- Downloaded Setup from the public latest-release URL and verified SHA-256 `6cb4a236e01fb36e6dfe494982533088243c3fd411fe69e467179428ef23720d`. Verified one Start shortcut in a temporary Programs folder and all 20 tools under a single Tk root. A disposable installed copy opened directly to Library and exited cleanly. The removal helper waited for the file lock to clear in both default and custom shell environments.
+- The personal Start menu was untouched. Windows Search indexing on a fresh machine, a real microphone and live speaker capture remain unverified. Windows builds are unsigned.
+
+Next on the [roadmap](ROADMAP.md) are **GIF**, **Transcribe** and **Dictate**.
