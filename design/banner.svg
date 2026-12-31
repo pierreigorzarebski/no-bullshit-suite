@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="128" viewBox="0 0 1000 128">
+  <title>No Bullshit Suite</title>
+  <path fill="#17191B" d="M0 0H970L1000 30V128H0Z"/>
+  <g fill="#FFDA32" fill-rule="evenodd" transform="translate(36 37) scale(1.5)">
+    <path d="M0 36V0h11l17 20V0h11v36H28L11 16v20Z"/>
+    <path d="M44 0H74l6 6v8l-4 4 4 4v8l-6 6H44Zm11 8v6h14V8Zm0 14v6h14v-6Z"/>
+    <path d="M85 6l6-6h33v9H96v5h22l6 6v10l-6 6H85v-9h28v-5H91l-6-6Z"/>
+  </g>
+  <path stroke="#55595E" d="M253 36V92"/>
+  <text x="284" y="78" fill="#FAFAF7" font-size="41" letter-spacing="-1.5" font-weight="600" font-family="Segoe UI,Arial,sans-serif">No Bullshit Suite</text>
+  <g fill="#FFDA32" transform="translate(813 43)">
+    <path d="M0 0H34L42 8V42H0ZM54 0H88L96 8V42H54ZM108 0H142L150 8V42H108Z"/>
+    <g fill="none" stroke="#17191B" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5">
+      <g transform="scale(.65625)"><path d="m11 37 7-24 24 6M22 25h30v24H22zM30 33h14m-14 8h8"/></g>
+      <g transform="translate(54) scale(.65625)"><path d="M14 43v6h7l26-26-7-7zM32 24l7 7M33 49h17"/></g>
+      <g transform="translate(108) scale(.65625)"><path d="M13 16h38M13 27h28M13 38h38M13 49h21"/></g>
+    </g>
+  </g>
+</svg>

@@ -14,3 +14,15 @@ A project earns **tested** after its checks pass locally, **pushed** after the r
 - Created an original wordmark, ten SVG application icons, a two-theme palette and shared Tk controls. The [design guide](design) includes real Windows captures.
 - Checked the reference at widths from 320 to 1,200 pixels in both themes. Contrast tests cover primary actions, header text, work surfaces and selected states.
 - **NBS Learn v0.1.0** · [Pushed](https://github.com/pierreigorzarebski/nbs-learn/commit/75f5f7ccfdfc6b1843d755df59778c674aa5a79b) · [Released](https://github.com/pierreigorzarebski/nbs-learn/releases/tag/v0.1.0). Six tests passed, including rollback of a malformed import and theme changes during editing and review. Launched the EXE and PYZ under temporary Windows profiles. The three release asset digests matched local SHA-256 values.
+
+## 2026-12-31 · First utility releases
+
+- **NBS Rename v0.1.0** · [Pushed](https://github.com/pierreigorzarebski/nbs-rename/commit/53717104dca875aee1687240e489c6ddb70ee3c7) · [Released](https://github.com/pierreigorzarebski/nbs-rename/releases/tag/v0.1.0). Seven tests covered preview, reserved names, conflicts, external edits, rollback and undo. Undo lasts for the current session.
+- **NBS Text v0.1.0** · [Pushed](https://github.com/pierreigorzarebski/nbs-text/commit/8f8e22507e536c9730210ec0f5f501d1e0d96dde) · [Released](https://github.com/pierreigorzarebski/nbs-text/releases/tag/v0.1.0). Seven tests covered Unicode, line endings, formatting, sorting, duplicate removal and diff output.
+- All three application repositories passed GitHub Actions on Windows with Python 3.11 and 3.13. Their release digests matched the local builds.
+
+## 2026-12-31 · Delivery
+
+- Added per-user Setup, per-app Start menu shortcuts and removal through Windows Settings. The source launcher checks the Python archives and opens them from a native notification menu.
+- Downloaded and launched all six public packages in temporary profiles. Verified shortcut targets, registry entries and removal without using the personal Start menu.
+- An interface test exposed a second quit message left by the tray window. Removed the redundant message and added a regression check for selecting a single application.

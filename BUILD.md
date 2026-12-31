@@ -16,6 +16,10 @@ This runs the app tests, builds the standalone executable, creates an inspectabl
 
 Before publishing, check the top-level Python files. The archive includes all of them except `test_*.py`, plus LICENSE and NOTICE. Only put redistributable runtime modules there. Review every staged file and build from a clean checkout.
 
+### Verify published apps
+
+After reviewing the pinned catalog, run `python tools/verify.py` on Windows. This downloads and **executes** the published files. It checks the Python archives and executables, creates real shortcuts in a temporary Programs folder, checks their targets, exercises a temporary registry branch and removes the test installations. The regular unit tests use no public downloads.
+
 ## Change the design
 
 Edit the [design sources](design) and run the asset compiler. The SVG renderer is needed only for changes to the artwork or palette.

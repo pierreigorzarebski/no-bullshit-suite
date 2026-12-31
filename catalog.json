@@ -8,6 +8,22 @@
       "summary": "Review flashcards with spaced repetition.",
       "exe": "d7bd5d9be782485f10f77371e387f134aac46de7fdff6c55aeea1ddfde005200",
       "pyz": "6e66792b6917e7a1935b6b0497eaca04277ddda0c45e540cb1ac6af2f5805f3d"
+    },
+    {
+      "slug": "nbs-rename",
+      "name": "Rename",
+      "version": "0.1.0",
+      "summary": "Preview and undo a batch of file renames.",
+      "exe": "51d68c3d8cecdd42ed67b817ed1439debb68ba93212cf316cf5933c2951f74bd",
+      "pyz": "1b82ceffa70f0473b992bfe685dafe6cc2d83337194c608b15a573fe5198f7b9"
+    },
+    {
+      "slug": "nbs-text",
+      "name": "Text",
+      "version": "0.1.0",
+      "summary": "Clean, sort and compare text locally.",
+      "exe": "a102b5f49f5e359067d46bfb28a035520f93554da44c877073b7e6b6b0cdb9df",
+      "pyz": "65e45280bcebcdaccb8ea97fb80a068e191ad891385e6741b9dbb862cba9145c"
     }
   ]
 }
