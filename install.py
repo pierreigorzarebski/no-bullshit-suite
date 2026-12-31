@@ -20,6 +20,12 @@ SHELL = (
 UNINSTALL = r"Software\Microsoft\Windows\CurrentVersion\Uninstall"
 
 
+def shell_environment(**values):
+    # A caller using another PowerShell version can shadow the Windows modules
+    # needed by WScript and Get-FileHash. Scope the fix to our child process.
+    return dict(os.environ, PSMODULEPATH=str(SHELL.parent / "Modules"), **values)
+
+
 def start_folder():
     # The Programs folder can be redirected. Ask Windows instead of guessing its path.
     path = ctypes.create_unicode_buffer(32768)
@@ -41,7 +47,7 @@ def shortcut(location, executable):
     """
     subprocess.run(
         [SHELL, "-NoProfile", "-NonInteractive", "-Command", script],
-        env=dict(os.environ, NBS_LINK=str(location), NBS_TARGET=str(executable)),
+        env=shell_environment(NBS_LINK=str(location), NBS_TARGET=str(executable)),
         check=True,
         creationflags=subprocess.CREATE_NO_WINDOW,
         timeout=30,
@@ -67,9 +73,9 @@ def remove_running(path):
           catch [System.UnauthorizedAccessException] { continue }
     }
     """
-    subprocess.Popen(
+    return subprocess.Popen(
         [SHELL, "-NoProfile", "-NonInteractive", "-Command", script],
-        env=dict(os.environ, NBS_TARGET=str(path), NBS_HASH=digest(path)),
+        env=shell_environment(NBS_TARGET=str(path), NBS_HASH=digest(path)),
         creationflags=subprocess.CREATE_NO_WINDOW,
     )
 
@@ -176,7 +182,7 @@ class WindowsInstall:
             """
             subprocess.run(
                 [SHELL, "-NoProfile", "-NonInteractive", "-Command", script],
-                env=dict(os.environ, NBS_LINKS=json.dumps(links)),
+                env=shell_environment(NBS_LINKS=json.dumps(links)),
                 check=True,
                 creationflags=subprocess.CREATE_NO_WINDOW,
                 timeout=30,

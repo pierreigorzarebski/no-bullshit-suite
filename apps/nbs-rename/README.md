@@ -2,7 +2,7 @@
 
 Preview and undo a batch of file renames. Part of the [No Bullshit Suite](https://github.com/pierreigorzarebski/no-bullshit-suite).
 
-[Windows download](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.5.0/nbs-rename.exe) · [Python source archive](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.5.0/nbs-rename.pyz) · [Hashes and releases](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.5.0)
+[Windows download](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.5.1/nbs-rename.exe) · [Python source archive](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.5.1/nbs-rename.pyz) · [Hashes and releases](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.5.1)
 
 ![NBS Rename on Windows](preview.png)
 

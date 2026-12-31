@@ -1,7 +1,7 @@
 {
   "owner": "pierreigorzarebski",
   "repository": "no-bullshit-suite",
-  "release": "0.5.0",
+  "release": "0.5.1",
   "apps": [
     {
       "slug": "nbs-audio",

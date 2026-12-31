@@ -118,3 +118,14 @@ Next in the [roadmap](ROADMAP.md) are **Compress / Make It Fit**, **Cut** and **
 - Added [an integrated editing test](tools/check_editing.py) with generated local fixtures. It switches tools mid-encode, saves the measured output, joins clips and processes audio in one window.
 - All 162 local tests passed across the suite and 20 tool folders with Windows OCR enabled. Verified shortcut creation, upgrade ownership checks, uninstall cleanup and all 20 hosted views with a temporary profile. The installed build and the Python archive cache each passed the same-window check.
 - Windows CI exposed a short-path mismatch during legacy cleanup. WScript expanded the runner's 8.3 profile name before comparing the target. Setup now matches the expected path in either spelling. Added a regression test with a real short directory alias and a long-form shortcut target.
+
+### Public verification for v0.5.0
+
+**No Bullshit Suite v0.5.0** · [Pushed](https://github.com/pierreigorzarebski/no-bullshit-suite/commit/cdd448297cbc76091bbe044e3a8e4cb20247516b) · [Released](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.5.0) · [Windows CI passed](https://github.com/pierreigorzarebski/no-bullshit-suite/actions/runs/53058303762)
+
+- Both Python 3.11 and 3.13 passed on Windows. The expanded local suite passed 163 tests. Verified all 42 release assets and compared 162 archived files against the public tag.
+- Installed the public download in a temporary profile. Verified one shortcut, all 20 embedded tools and the same library from downloaded Python archives. Launched 20 standalone EXEs and 20 Python archives, then checked the tray and three Explorer companion actions.
+
+## 2027-01-01 · Installer follow-up
+
+A manual launch and removal check passed under a normal Windows environment. A custom PowerShell module search path could hide the Windows hash command and leave the program file behind. Setup now scopes its helper processes to the Windows module directory. Added a removal test that also verifies the helper leaves a newer file at the same path alone.

@@ -4,6 +4,7 @@ import ctypes
 import hashlib
 import io
 import json
+import os
 import tempfile
 import unittest
 import uuid
@@ -14,7 +15,7 @@ from unittest.mock import patch
 
 from delivery import App, catalog, fetch, matches
 from hosted import load
-from install import WindowsInstall, shortcut
+from install import WindowsInstall, remove_running, shortcut
 
 DATA = b"example release"
 SHA = hashlib.sha256(DATA).hexdigest()
@@ -180,6 +181,20 @@ class InstallTests(unittest.TestCase):
         alias.migrate([APP])
         self.assertFalse(link.exists())
         self.assertTrue(old.exists())
+
+    def test_uninstaller_uses_windows_modules_and_keeps_replacements(self):
+        target = self.win.exe
+        target.parent.mkdir(parents=True)
+        target.write_bytes(b"old")
+        with patch.dict(
+            os.environ, PSModulePath=str(self.win.base / "foreign modules")
+        ):
+            child = remove_running(target)
+            target.write_bytes(b"new")
+            self.assertEqual(child.wait(timeout=15), 0)
+            self.assertEqual(target.read_bytes(), b"new")
+            self.assertEqual(remove_running(target).wait(timeout=15), 0)
+            self.assertFalse(target.exists())
 
     def test_failed_upgrade_restores_previous_binary(self):
         exe = self.win.exe
