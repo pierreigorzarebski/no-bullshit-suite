@@ -18,10 +18,15 @@
 
 Select the apps you want, then search for **NBS** in Start. Setup downloads each selected app from its own GitHub release. It installs for your Windows account and registers each tool in **Settings → Apps → Installed apps**. The executables are unsigned.
 
+**Upgrading from v0.1.0?** Existing apps start unchecked. Select **Rename** to update it to v0.2.0 if you want to send files to it from Explorer. The other Explorer shortcuts use **Search** and **Disk**. All three are optional.
+
 <details>
 <summary>Preview the installer</summary>
 
-![NBS Setup showing the three available applications](design/setup.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="design/setup-dark.png">
+  <img alt="NBS Setup showing all eight applications" src="design/setup.png">
+</picture>
 
 </details>
 
@@ -36,6 +41,8 @@ python main.py
 ```
 
 Right-click the yellow **N** in the notification area to open an app. Windows may put the icon under the overflow arrow. Choose **Exit NBS** to stop the launcher. Open apps keep running independently.
+
+Already have the v0.1.0 checkout? Exit the tray, run `git pull --ff-only` from the suite folder and restart `python main.py` to get the new catalog.
 
 The first run downloads all the Python apps as readable `.pyz` ZIP archives. No app launches until you select it. You can inspect each step before running any downloaded code.
 
@@ -55,8 +62,17 @@ Small, independent desktop tools for Windows, maintained by [Pierre Igor Zarebsk
 | App | What it does | Release |
 | --- | --- | --- |
 | [NBS Learn](https://github.com/pierreigorzarebski/nbs-learn) | Study flashcards offline and keep your review history in CSV. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-learn/releases/tag/v0.1.0) |
-| [NBS Rename](https://github.com/pierreigorzarebski/nbs-rename) | Preview a batch of file names and undo the last change. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-rename/releases/tag/v0.1.0) |
+| [NBS Rename](https://github.com/pierreigorzarebski/nbs-rename) | Preview a batch of file names and undo the last change. | [v0.2.0](https://github.com/pierreigorzarebski/nbs-rename/releases/tag/v0.2.0) |
 | [NBS Text](https://github.com/pierreigorzarebski/nbs-text) | Clean, sort and compare text in two editable panes. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-text/releases/tag/v0.1.0) |
+| [NBS Timer](https://github.com/pierreigorzarebski/nbs-timer) | Run a countdown, record laps and schedule focus rounds. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-timer/releases/tag/v0.1.0) |
+| [NBS Subscriptions](https://github.com/pierreigorzarebski/nbs-subscriptions) | Track renewals manually and compare yearly costs by currency. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-subscriptions/releases/tag/v0.1.0) |
+| [NBS Search](https://github.com/pierreigorzarebski/nbs-search) | Find files by name, pattern or text without an index. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-search/releases/tag/v0.1.0) |
+| [NBS Disk](https://github.com/pierreigorzarebski/nbs-disk) | Map folder sizes, find large files and compare duplicates byte by byte. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-disk/releases/tag/v0.1.0) |
+| [NBS Explorer](https://github.com/pierreigorzarebski/nbs-explorer) | Manage files in tabs and open companion tools in context. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-explorer/releases/tag/v0.1.0) |
+
+### A file workflow
+
+Open a project folder in Explorer. **Disk** maps the space used by each subfolder. **Search** looks inside text files or filters filenames. Select files in Explorer and choose **Batch rename** to preview a new naming scheme. Press F5 in Explorer after making changes.
 
 ## What runs on your machine
 
@@ -73,8 +89,6 @@ Small, independent desktop tools for Windows, maintained by [Pierre Igor Zarebsk
 </picture>
 
 [Dark mode](design/dark.png) · [SVG icons](design/icons) · [Colour values](design/tokens.json)
-
-The icon set includes planned applications. The table above lists those available now.
 
 ## Forks welcome
 

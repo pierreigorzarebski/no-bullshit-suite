@@ -11,6 +11,26 @@ from main import Setup
 
 
 class InterfaceTests(unittest.TestCase):
+    def test_existing_apps_require_explicit_selection(self):
+        with patch("install.WindowsInstall") as factory:
+            installer = factory.return_value
+            installer.present.side_effect = lambda app: app.slug == "nbs-rename"
+            installer.installed_version.return_value = "0.1.0"
+            window = Setup()
+            self.addCleanup(window.destroy)
+            window.update()
+            for app, var in window.choices.items():
+                self.assertEqual(var.get(), app.slug != "nbs-rename")
+            window.select(False)
+            self.assertTrue(window.count["text"].startswith("0 of"))
+            window.select(True)
+            self.assertTrue(all(v.get() for v in window.choices.values()))
+
+    def test_installer_icon_coverage(self):
+        from catalog_icons import ICONS
+
+        self.assertEqual(set(ICONS), {a.slug for a in catalog()})
+
     def test_select_one(self):
         with patch("install.WindowsInstall") as factory:
             installation = factory.return_value

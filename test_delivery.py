@@ -103,8 +103,10 @@ class InstallTests(unittest.TestCase):
         self.addCleanup(cleanup)
 
     def test_shortcut_registration_and_removal(self):
+        self.assertIsNone(self.win.installed_version(APP))
         with patch("delivery.urlopen", return_value=Response(DATA)):
             self.win.install(APP)
+        self.assertEqual(self.win.installed_version(APP), APP.version)
         self.assertTrue(self.win.link(APP).is_file())
         self.assertEqual(self.win.link(APP).name, "NBS Test.lnk")
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, self.win.key(APP)) as key:

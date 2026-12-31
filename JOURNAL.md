@@ -32,3 +32,23 @@ A project earns **tested** after its checks pass locally, **pushed** after the r
 ### Release boundary
 
 The installer catalog contains Learn, Rename and Text. Installation tests used temporary locations and registry keys. Windows Search indexing on a fresh machine remains unverified. Next in the [build order](ROADMAP.md) are Timer and Subscriptions.
+
+## 2026-12-31 · Completing the first desktop tools
+
+- **NBS Timer v0.1.0** · [Pushed](https://github.com/pierreigorzarebski/nbs-timer/commit/87cd490c7a8a2bd501b27f22ec97ad99582de972) · [Released](https://github.com/pierreigorzarebski/nbs-timer/releases/tag/v0.1.0). Seven tests covered clock transitions, paused laps, late ticks, input errors and running several modes in the same window. Focus rounds require an explicit start after a break.
+- **NBS Subscriptions v0.1.0** · [Pushed](https://github.com/pierreigorzarebski/nbs-subscriptions/commit/82dc5ddc3ab3d17695af64ef472a4577d51e32c8) · [Released](https://github.com/pierreigorzarebski/nbs-subscriptions/releases/tag/v0.1.0). Ten tests covered renewal dates, leap years, currency separation, JSON imports and the actual renewal form. Reminders run only while the app is open.
+- Verified the release digests and launched both packaging formats for each project.
+
+## 2026-12-31 · Files and storage
+
+- **NBS Search v0.1.0** · [Pushed](https://github.com/pierreigorzarebski/nbs-search/commit/dd2ec5aa673d96a0388ba0b1d4a8c8535fc5373d) · [Released](https://github.com/pierreigorzarebski/nbs-search/releases/tag/v0.1.0). Eight tests covered patterns, UTF-8 and UTF-16 content, matches across read boundaries, cancellation and starting another scan.
+- **NBS Disk v0.1.0** · [Pushed](https://github.com/pierreigorzarebski/nbs-disk/commit/34bb72a08f1f1cc645e2748aac6fcba329db86ba) · [Released](https://github.com/pierreigorzarebski/nbs-disk/releases/tag/v0.1.0). Seven tests covered the size map, hard links, changed files, cancellation and duplicate comparisons. The app reads contents only when asked to check duplicates.
+- **NBS Rename v0.2.0** · [Pushed](https://github.com/pierreigorzarebski/nbs-rename/commit/fff032d098f22935fcff05d2d315bf51650f2e26) · [Released](https://github.com/pierreigorzarebski/nbs-rename/releases/tag/v0.2.0). Nine tests passed. The new file selection argument opens a preview. Users still confirm every batch.
+- **NBS Explorer v0.1.0** · [Pushed](https://github.com/pierreigorzarebski/nbs-explorer/commit/e35eeebdc11a1c89a9052909fce30b0e83d776ed) · [Released](https://github.com/pierreigorzarebski/nbs-explorer/releases/tag/v0.1.0). Fourteen tests covered tab histories, navigation, sorting, filters, companion commands and Windows shell operations. Copy and move used actual temporary files. Recycling was simulated, with separate tests for user cancellation and the requested Windows warning.
+
+### Suite v0.2.0 checks
+
+- Updated the installer to show eight apps with individual icons, version changes and bulk selection. Existing apps start unchecked. A v0.1.0 user should select Rename for the Explorer integration.
+- All 15 suite tests passed. The public integration check fetched and launched 16 app packages, verified temporary shortcuts and Windows registration, exercised the notification icon and removed the test installations.
+- Matched all 56 files in the eight published Python archives to their source tags. Checked the Explorer companion pins and opened Search, Disk and Rename with the expected arguments in both formats.
+- The binaries remain unsigned. Fresh-machine Windows Search indexing has yet to be verified. [PDF is next](ROADMAP.md).

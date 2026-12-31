@@ -265,6 +265,7 @@ class Window(tk.Tk):
                     "highlightbackground",
                     "highlightcolor",
                     "insertbackground",
+                    "selectcolor",
                 ):
                     if key not in widget.keys():
                         continue

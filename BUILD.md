@@ -20,6 +20,13 @@ Before publishing, check the top-level Python files. The archive includes all of
 
 After reviewing the pinned catalog, run `python tools/verify.py` on Windows. This downloads and **executes** the published files. It checks the Python archives and executables, creates real shortcuts in a temporary Programs folder, checks their targets, exercises a temporary registry branch and removes the test installations. The regular unit tests use no public downloads.
 
+### Keep Explorer and the installer in sync
+
+1. Build Search, Disk and Rename before Explorer. Each successful app build writes its hashes into the working catalog.
+2. With Explorer in the sibling `nbs-explorer` folder, run `python tools/companions.py`. Check the generated `versions.py` before committing and building Explorer. This lets the app reject a mismatched companion without contacting a server.
+3. If the set of apps changed, add their SVGs under `design/icons` and run `python tools/assets.py .` to regenerate the installer icons.
+4. After the apps are published, run `python tools/verify.py` to check the pinned versions and launch both formats with the arguments used by Explorer.
+
 ## Change the design
 
 Edit the [design sources](design) and run the asset compiler. The SVG renderer is needed only for changes to the artwork or palette.

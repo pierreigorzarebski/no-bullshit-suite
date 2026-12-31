@@ -4,12 +4,14 @@ Use a temporary profile, Programs directory and HKCU test key. Never point this
 test at a personal Start menu or the Windows uninstall registry branch.
 """
 
+import ast
 import os
 import subprocess
 import sys
 import tempfile
 import uuid
 import winreg
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,10 +34,37 @@ def check_shortcut(shortcut, target):
     )
 
 
-def verify(base):
+def check_companions(base, install, apps, env):
+    """Check that Explorer pins this release's companions and accepts their arguments."""
+    explorer = next((app for app in apps if app.slug == "nbs-explorer"), None)
+    if not explorer:
+        return
+    with zipfile.ZipFile(explorer.source(base)) as archive:
+        tree = ast.parse(archive.read("versions.py"))
+        pins = ast.literal_eval(
+            next(node.value for node in tree.body if isinstance(node, ast.Assign))
+        )
+    sample = base / "Sample file.txt"
+    sample.write_text("Test data", encoding="utf-8")
+    for slug, pin in pins.items():
+        app = next(a for a in apps if a.slug == slug)
+        if any(pin[key] != getattr(app, key) for key in ("version", "pyz", "exe")):
+            raise ValueError(f"Explorer pin mismatch for {slug}")
+        args = ["--files", sample] if slug == "nbs-rename" else ["--folder", base]
+        for cmd in ([install.exe(app)], [sys.executable, "-I", app.source(base)]):
+            subprocess.run(
+                [*cmd, *args, "--smoke-test"], env=env, cwd=base, check=True, timeout=40
+            )
+        print(f"Verified Explorer companion {slug}", flush=True)
+    if sample.read_text(encoding="utf-8") != "Test data":
+        raise ValueError("Opening a preview changed its input file")
+
+
+def verify(profile):
+    base = profile / "NBS"
     registry = "Software\\NBS-Test-" + uuid.uuid4().hex
     install = WindowsInstall(base, base / "Programs", registry)
-    env = dict(os.environ, LOCALAPPDATA=str(base), APPDATA=str(base))
+    env = dict(os.environ, LOCALAPPDATA=str(profile), APPDATA=str(profile))
     apps = catalog()
     try:
         for app in apps:
@@ -60,6 +89,7 @@ def verify(base):
                 f"Verified both launch paths and the shortcut for {app.name}",
                 flush=True,
             )
+        check_companions(base, install, apps, env)
         Tray([]).run(smoke=True)
         print("Created and removed the notification icon.")
     finally:

@@ -2,6 +2,22 @@
   "owner": "pierreigorzarebski",
   "apps": [
     {
+      "slug": "nbs-disk",
+      "name": "Disk",
+      "version": "0.1.0",
+      "summary": "Map storage and verify duplicate files.",
+      "exe": "f0b027cbea1c7b98065d1de1dbefe5dafe22c084c2371ef1fe725a8f515658ff",
+      "pyz": "d22378012cc2e3a2b27c477f3a6be1b4105b9a473f28d065ace7dc55d74f47fe"
+    },
+    {
+      "slug": "nbs-explorer",
+      "name": "Explorer",
+      "version": "0.1.0",
+      "summary": "Browse folders in tabs and manage files.",
+      "exe": "2c4de828c8695a86fec799f3095334cc9ebf65dda7e5a65f000fd7e0315181b4",
+      "pyz": "1643d70f18b8a0a7fcfb5aca3052a2fb5d1bd752146e0a49ebee4f9786b643b6"
+    },
+    {
       "slug": "nbs-learn",
       "name": "Learn",
       "version": "0.1.0",
@@ -12,10 +28,26 @@
     {
       "slug": "nbs-rename",
       "name": "Rename",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "summary": "Preview and undo a batch of file renames.",
-      "exe": "51d68c3d8cecdd42ed67b817ed1439debb68ba93212cf316cf5933c2951f74bd",
-      "pyz": "1b82ceffa70f0473b992bfe685dafe6cc2d83337194c608b15a573fe5198f7b9"
+      "exe": "64e4858695d5c20a384320ebced67e176aa248b4fb3f1b66729cfedc2c2f3a83",
+      "pyz": "14a9bfa0cf8854d7e33f278ef15b219259318aa9b716df998164fa6b2c40076e"
+    },
+    {
+      "slug": "nbs-search",
+      "name": "Search",
+      "version": "0.1.0",
+      "summary": "Find files by name and text inside them.",
+      "exe": "7459f9bda7e202d6b50719236f18c0fc468d7f45caf4bc79618694c194058923",
+      "pyz": "b12d996e84b58d63627c4c9ebc6ad2422d45502a674c53c1cddf7f2cf29a713c"
+    },
+    {
+      "slug": "nbs-subscriptions",
+      "name": "Subscriptions",
+      "version": "0.1.0",
+      "summary": "Track renewal dates, reminders and yearly costs.",
+      "exe": "759327efa8d8432882a4d72df6ac852a8689883158b4cb9b8e196ad86ceefc3c",
+      "pyz": "387bbcba10f9ba2c2705cb25dfb604139a6dd295a1ea4cc75d214b6022bb9e94"
     },
     {
       "slug": "nbs-text",
@@ -24,6 +56,14 @@
       "summary": "Clean, sort and compare text locally.",
       "exe": "a102b5f49f5e359067d46bfb28a035520f93554da44c877073b7e6b6b0cdb9df",
       "pyz": "65e45280bcebcdaccb8ea97fb80a068e191ad891385e6741b9dbb862cba9145c"
+    },
+    {
+      "slug": "nbs-timer",
+      "name": "Timer",
+      "version": "0.1.0",
+      "summary": "Run countdowns, time laps and plan focus sessions.",
+      "exe": "0c3c937ee7e2b534643ccf6d3e70dd0500a722dd6b74be1886de8a0737510728",
+      "pyz": "b336724bb97195615209b3f2d730d83bdbd4fe29cb9afef20f4b51002a30f382"
     }
   ]
 }

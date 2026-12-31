@@ -4,7 +4,7 @@
 
 [Dark version](dark.png) · [Palette values](tokens.json) · [Wordmark](wordmark.svg) · [Icon sources](icons)
 
-Open `index.html` in a local browser to compare the two themes. Everything in the reference works offline. The Learn window is a capture of the application. The icon strip includes planned tools.
+Open `index.html` in a local browser to compare the two themes. Everything in the reference works offline. The Learn window is a capture of the application. The icon strip shows the suite and its eight available tools. See Setup in [light](setup.png) and [dark](setup-dark.png) mode.
 
 ## Colour has a job
 

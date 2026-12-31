@@ -8,6 +8,8 @@ import tkinter as tk
 from queue import Empty, Queue
 from tkinter import messagebox, ttk
 
+from artwork import ICON
+from catalog_icons import ICONS
 from delivery import catalog, fetch, launch_python
 from desktop import BASE, Window, button, colors, label, row
 
@@ -22,8 +24,8 @@ class Setup(Window):
         super().__init__(
             "Setup",
             "Windows · Current user",
-            760,
-            max(380, 282 + 76 * min(4, len(self.apps))),
+            980,
+            662,
         )
         self.installation = WindowsInstall(BASE, start_folder())
         self.working = False
@@ -35,7 +37,12 @@ class Setup(Window):
     def draw(self):
         for widget in self.body.winfo_children():
             widget.destroy()
-        label(self.body, "Choose your apps", 18, bold=True).pack(anchor="w")
+        bar = row(self.body)
+        label(bar, "Choose your apps", 18, bold=True).pack(side="left")
+        button(bar, "Clear", lambda: self.select(False)).pack(side="right")
+        button(bar, "Select all", lambda: self.select(True)).pack(side="right", padx=8)
+        self.count = label(bar, color=colors.muted)
+        self.count.pack(side="right", padx=12)
         label(
             self.body,
             "Search for NBS in Start after installation. No administrator access needed.",
@@ -62,12 +69,18 @@ class Setup(Window):
         canvas = tk.Canvas(frame, bg=colors.canvas, highlightthickness=0, height=80)
         scroll = ttk.Scrollbar(frame, command=canvas.yview)
         canvas.configure(yscrollcommand=scroll.set)
-        if len(self.apps) > 3:
-            scroll.pack(side="right", fill="y")
+        scroll.pack(side="right", fill="y")
         canvas.pack(fill="both", expand=True, side="left")
         content = tk.Frame(canvas, bg=colors.canvas)
         pane = canvas.create_window((0, 0), window=content, anchor="nw")
-        canvas.bind("<Configure>", lambda e: canvas.itemconfigure(pane, width=e.width))
+        descriptions = []
+
+        def resize(event):
+            canvas.itemconfigure(pane, width=event.width)
+            for description in descriptions:
+                description.configure(wraplength=max(100, event.width // 2 - 120))
+
+        canvas.bind("<Configure>", resize)
         content.bind(
             "<Configure>", lambda _: canvas.configure(scrollregion=canvas.bbox("all"))
         )
@@ -80,11 +93,21 @@ class Setup(Window):
         self.list_frame = frame
         self.checks = []
         self.choices = {}
-        for app in self.apps:
+        self.images = {}
+        content.columnconfigure((0, 1), weight=1, uniform="app")
+        for index, app in enumerate(self.apps):
             present = self.installation.present(app)
             selected = tk.BooleanVar(value=not present)
             self.choices[app] = selected
-            line = row(content, colors.surface, pady=(0, 8))
+            selected.trace_add("write", self.count_selection)
+            line = tk.Frame(content, bg=colors.surface)
+            line.grid(
+                row=index // 2,
+                column=index % 2,
+                sticky="nsew",
+                padx=(0, 10),
+                pady=(0, 10),
+            )
             check = tk.Checkbutton(
                 line,
                 variable=selected,
@@ -94,25 +117,72 @@ class Setup(Window):
                 activebackground=colors.surface,
                 highlightthickness=0,
             )
-            check.pack(side="left", padx=(14, 6))
+            check.pack(side="left", padx=(10, 6))
+            check.bind("<FocusIn>", lambda _, item=line: self.scroll_to(canvas, item))
             self.checks.append(check)
+            self.images[app.slug] = tk.PhotoImage(data=ICONS.get(app.slug, ICON))
+            icon = label(line, image=self.images[app.slug])
+            icon.pack(side="left", padx=(0, 12))
             details = tk.Frame(line, bg=colors.surface)
-            details.pack(side="left", pady=12, fill="x", expand=True)
-            label(details, "NBS " + app.name, 12, bold=True).pack(anchor="w")
-            label(
-                details, app.summary, color=colors.muted, wraplength=340, justify="left"
-            ).pack(anchor="w")
-            for widget in [details, *details.winfo_children()]:
+            details.pack(side="left", fill="both", expand=True, pady=17, padx=(0, 12))
+            title = row(details)
+            label(title, "NBS " + app.name, 12, bold=True).pack(side="left")
+            version = "v" + app.version
+            current = self.installation.installed_version(app) if present else None
+            if current and current != app.version:
+                version = f"v{current} → {version}"
+            label(title, version, 9, color=colors.muted).pack(side="right")
+            description = label(
+                details,
+                app.summary,
+                color=colors.muted,
+                anchor="w",
+                justify="left",
+                wraplength=300,
+            )
+            description.pack(fill="x", pady=(4, 0))
+            descriptions.append(description)
+            for widget in (
+                line,
+                icon,
+                details,
+                title,
+                *title.winfo_children(),
+                description,
+            ):
                 widget.bind("<Button-1>", lambda _, item=check: item.invoke())
             if present:
-                button(line, "Remove", lambda a=app: self.remove(a)).pack(
-                    side="right", padx=12
+                tools = row(details, pady=(8, 0))
+                state = (
+                    "Installed"
+                    if current == app.version
+                    else "Select to update or repair"
                 )
-            label(line, f"v{app.version}", color=colors.muted).pack(
-                side="right", padx=18
-            )
+                label(tools, state, color=colors.positive).pack(side="left")
+                button(tools, "Remove", lambda a=app: self.remove(a)).pack(side="right")
+        self.count_selection()
         if any(self.installation.present(a) for a in self.apps):
-            self.apply.configure(text="Install or repair")
+            self.apply.configure(text="Install, update or repair")
+
+    def count_selection(self, *_):
+        count = sum(var.get() for var in self.choices.values())
+        self.count.configure(text=f"{count} of {len(self.apps)} selected")
+
+    def select(self, value):
+        if not self.working:
+            for variable in self.choices.values():
+                variable.set(value)
+
+    @staticmethod
+    def scroll_to(canvas, item):
+        """Keep keyboard focus on screen when the catalog extends past the window."""
+        height = item.master.winfo_height()
+        top = item.winfo_y()
+        bottom = top + item.winfo_height()
+        if top < canvas.canvasy(0):
+            canvas.yview_moveto(top / height)
+        elif bottom > canvas.canvasy(canvas.winfo_height()):
+            canvas.yview_moveto((bottom - canvas.winfo_height()) / height)
 
     def close(self):
         if not self.working:

@@ -65,6 +65,13 @@ class WindowsInstall:
     def present(self, app):
         return self.exe(app).is_file() or self.link(app).is_file()
 
+    def installed_version(self, app):
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, self.key(app)) as key:
+                return winreg.QueryValueEx(key, "DisplayVersion")[0]
+        except OSError:
+            return None
+
     def register(self, app):
         # Keep a local copy of Setup. Deleting a download must not break removal.
         if getattr(sys, "frozen", False):

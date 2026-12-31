@@ -36,6 +36,17 @@ def compile_assets(folder):
     slug = "suite" if folder == ROOT else meta["slug"].removeprefix("nbs-")
     icon = DESIGN / "icons" / f"{slug}.svg"
     (folder / "nbs.ico").write_bytes(windows_icon(icon))
+    if folder == ROOT:
+        catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+        with (ROOT / "catalog_icons.py").open(
+            "w", encoding="utf-8", newline="\n"
+        ) as out:
+            out.write('"""Setup icons compiled by tools/assets.py."""\n\nICONS = {\n')
+            for app in catalog["apps"]:
+                key = app["slug"]
+                graphic = DESIGN / "icons" / (key.removeprefix("nbs-") + ".svg")
+                out.write(f'    "{key}": "{b64encode(png(graphic, 32)).decode()}",\n')
+            out.write("}\n")
     palette = (DESIGN / "tokens.json").read_text(encoding="utf-8").strip()
     with (folder / "artwork.py").open("w", encoding="utf-8", newline="\n") as out:
         out.write(

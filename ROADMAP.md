@@ -4,7 +4,9 @@ The [journal](JOURNAL.md) records deliveries. This is a backlog, not a feature l
 
 **Released in v0.1.0** · [Suite](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.1.0) · [Learn](https://github.com/pierreigorzarebski/nbs-learn) · [Rename](https://github.com/pierreigorzarebski/nbs-rename) · [Text](https://github.com/pierreigorzarebski/nbs-text)
 
-**Next** · Timer, then Subscriptions. The remaining entries are planned.
+**Added in v0.2.0** · [Timer](https://github.com/pierreigorzarebski/nbs-timer) · [Subscriptions](https://github.com/pierreigorzarebski/nbs-subscriptions) · [Search](https://github.com/pierreigorzarebski/nbs-search) · [Disk](https://github.com/pierreigorzarebski/nbs-disk) · [Explorer](https://github.com/pierreigorzarebski/nbs-explorer) · [Rename update](https://github.com/pierreigorzarebski/nbs-rename/releases/tag/v0.2.0)
+
+**Next** · 10. PDF, then Screenshot and OCR. Items 1–9 have initial releases. Items 10–48 remain planned.
 
 ## 1 · Ship the first desktop tools
 

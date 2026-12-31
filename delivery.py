@@ -74,7 +74,7 @@ def fetch(app, kind, target):
     if matches(target, expected):
         return target
     target.parent.mkdir(parents=True, exist_ok=True)
-    request = Request(url, headers={"User-Agent": "NBS-Suite/0.1"})
+    request = Request(url, headers={"User-Agent": "NBS-Suite/0.2"})
     with tempfile.TemporaryDirectory(dir=target.parent) as temp:
         partial = Path(temp) / "download"
         with urlopen(request, timeout=30) as response, partial.open("xb") as stream:
