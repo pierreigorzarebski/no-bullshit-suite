@@ -74,6 +74,17 @@ The main branches now read Tk widget options once during theme changes, improve 
 ## 2027-01-01 · One repository
 
 - Consolidated all 14 application folders under [apps](apps), with standalone entry points, previews, tests and licenses. The previous standalone releases remain available for older installations.
-- Made one suite tag the source of every new download. Setup and the tray still fetch individual files on demand. The suite release version selects the download location and each app version identifies its cache and installation.
+- Made one suite tag the source of every new download. Setup fetches the selected apps and the tray caches all Python archives on first launch. The suite release version selects the download location and each app version identifies its cache and installation.
 - Rebuilt all eight earlier tools with their post-release fixes. Explorer pins the new Disk, Rename and Search files. Added a collection test runner, catalog checks and a release packager.
 - All 126 local tests passed across the new checkout with English OCR enabled. The packager checked each archive against its app folder and staged 29 downloads plus SHA256SUMS.
+
+### Public release verification
+
+**No Bullshit Suite v0.3.0** · [Pushed](https://github.com/pierreigorzarebski/no-bullshit-suite/commit/503e9f5c6b693464ab8a90fd2620374bcbc8a44e) · [Released](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.3.0) · [Windows CI passed](https://github.com/pierreigorzarebski/no-bullshit-suite/actions/runs/53052514247)
+
+- Published [PDF](apps/nbs-pdf), [Screenshot](apps/nbs-screenshot), [OCR](apps/nbs-ocr), [Scan](apps/nbs-scan), [QR](apps/nbs-qr) and [Backup](apps/nbs-backup) alongside the eight earlier tools. The [scrolling example](apps/nbs-screenshot/scrolling.png) and its [offline test page](apps/nbs-screenshot/tools/scroll-demo.html) are included.
+- Fixed the Backup fixture to compare canonical paths on machines that report a short alias for the temporary directory. Windows CI passed on Python 3.11 and 3.13. The live OCR test runs separately on a PC with English recognition installed.
+- Verified the 30 release asset digests. Downloaded Setup from the public latest-release URL and matched it against the tested binary. Compared all 101 files in the 14 Python archives byte for byte with the tagged source.
+- Downloaded and launched every published EXE and PYZ under temporary Windows profiles. Checked 14 shortcut targets, registration and removal, Explorer's three companion tools and the tray icon. No live Start menu or user backup schedule was changed. The builds are unsigned. Fresh-machine Windows Search indexing remains unverified.
+
+Next in the [roadmap](ROADMAP.md) is **Player**, followed by **MPX Capture**.
