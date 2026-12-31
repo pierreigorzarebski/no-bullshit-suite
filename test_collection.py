@@ -15,6 +15,20 @@ class CollectionTests(unittest.TestCase):
         for module, first, second in (
             ("engine.py", "mpx-capture", "convert"),
             ("drops.py", "player", "convert"),
+            *(
+                (module, "compress", other)
+                for module in (
+                    "engine.py",
+                    "media.py",
+                    "studio.py",
+                    "drops.py",
+                    "playback.py",
+                )
+                for other in ("cut", "audio")
+            ),
+            ("engine.py", "compress", "convert"),
+            ("drops.py", "compress", "player"),
+            ("playback.py", "compress", "player"),
         ):
             with self.subTest(module=module):
                 a = ROOT / "apps" / ("nbs-" + first) / module

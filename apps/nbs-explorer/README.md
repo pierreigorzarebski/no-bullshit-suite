@@ -2,7 +2,7 @@
 
 Browse folders in tabs and manage files. Part of the [No Bullshit Suite](https://github.com/pierreigorzarebski/no-bullshit-suite).
 
-[Windows download](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.4.0/nbs-explorer.exe) · [Python source archive](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.4.0/nbs-explorer.pyz) · [Hashes and releases](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.4.0)
+[Windows download](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.5.0/nbs-explorer.exe) · [Python source archive](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.5.0/nbs-explorer.pyz) · [Hashes and releases](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.5.0)
 
 ![NBS Explorer on Windows](preview.png)
 
@@ -38,9 +38,9 @@ Copy or move files and folders by choosing a destination. The app checks for exi
 
 ## Optional suite integrations
 
-Install **Search**, **Disk** and **Rename** alongside Explorer using [NBS Setup](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/latest) or launch the Python suite to populate its source cache. Search and Disk start in the active folder. Batch rename opens a preview of selected regular files. Refresh Explorer after a rename.
+In the [suite](../../README.md), **Search**, **Disk** and **Rename** open inside the same window. Search and Disk start in the active folder. Batch rename opens a preview of selected regular files. Switch back to Explorer and refresh after a rename.
 
-`companions.py` verifies the three optional tools against `versions.py` before launch. The Python distribution only opens Python companions. The Windows build only opens installed executables. Standalone browsing works without them. To change the pinned versions in a fork, run `python tools/companions.py` from the suite root after updating its catalog.
+When running Explorer on its own, `companions.py` verifies the three optional tools against `versions.py` before launch. The Python distribution only opens Python companions. The standalone Windows build looks for older per-tool installations. New Setup installations use the integrated suite. Standalone browsing works without them. To change the pinned versions in a fork, run `python tools/companions.py` from the suite root after updating its catalog.
 
 This is an independent file manager. It leaves the Windows desktop, taskbar and default shell unchanged.
 

@@ -1,54 +1,85 @@
 """Exercise the actual controls without opening a popup or installing an app."""
 
 import ctypes
-import time
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import tray
 from delivery import catalog
-from main import Setup
+from library import Suite
 
 
 class InterfaceTests(unittest.TestCase):
-    def test_existing_apps_require_explicit_selection(self):
-        with patch("install.WindowsInstall") as factory:
-            installer = factory.return_value
-            installer.present.side_effect = lambda app: app.slug == "nbs-rename"
-            installer.installed_version.return_value = "0.1.0"
-            window = Setup()
+    def test_library_restores_the_same_view_and_detaches_shortcuts(self):
+        window = Suite(local=True)
+        self.addCleanup(window.destroy)
+        window.update()
+        window.query.set("scroll")
+        self.assertEqual(window.results, ["nbs-screenshot"])
+        window.clear()
+        window.open("nbs-text")
+        self.assertIsNotNone(window.active)
+        text = window.active
+        text.left.insert("1.0", "Work in progress")
+        self.assertIs(text.winfo_toplevel(), window)
+        text.left.mark_set("insert", "1.4")
+        window.update()
+        text.left.focus_set()
+        window.update()
+        self.assertFalse(text.left.bind_class("Text", "<Control-k>"))
+        if window.focus_get() is text.left:
+            text.left.event_generate("<Control-k>")
+        else:
+            window.home()  # A non-interactive CI session may have no focus.
+        self.assertIsNone(window.active)
+        window.open("nbs-timer")
+        self.assertIsNot(window.active, text)
+        window.open("nbs-text")
+        self.assertIs(window.active, text)
+        self.assertEqual(text.left.get("1.0", "end-1c"), "Work in progress")
+        window.close_active()
+        self.assertNotIn("nbs-text", window.views)
+        self.assertIsNone(window.active)
+        window.open("nbs-timer")
+        window.close_active()
+
+    def test_recording_indicator_across_views(self):
+        window = Suite(local=True)
+        self.addCleanup(window.destroy)
+        window.open("nbs-audio")
+        audio = window.active
+        audio.title("REC · NBS Audio")
+        window.home()
+        window.recordings["nbs-audio"].invoke()
+        self.assertIs(window.active, audio)
+        audio.title("NBS Audio")
+        self.assertFalse(window.recordings)
+        window.close_active()
+
+    def test_explorer_opens_tools_inside_suite(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            window = Suite(local=True)
             self.addCleanup(window.destroy)
-            window.update()
-            for app, var in window.choices.items():
-                self.assertEqual(var.get(), app.slug != "nbs-rename")
-            window.select(False)
-            self.assertTrue(window.count["text"].startswith("0 of"))
-            window.select(True)
-            self.assertTrue(all(v.get() for v in window.choices.values()))
+            window.companion(path, "nbs-search", ["--folder", path])
+            self.assertIs(window.active, window.views["nbs-search"])
+            self.assertIs(window.active.winfo_toplevel(), window)
+            window.close_active()
+
+    def test_busy_tool_can_veto_shutdown(self):
+        window = Suite(local=True)
+        self.addCleanup(window.destroy)
+        window.open("nbs-text")
+        window.active.request_close = lambda: None
+        window.shutdown()
+        self.assertTrue(window.active.winfo_exists())
 
     def test_installer_icon_coverage(self):
         from catalog_icons import ICONS
 
         self.assertEqual(set(ICONS), {a.slug for a in catalog()})
-
-    def test_select_one(self):
-        with patch("install.WindowsInstall") as factory:
-            installation = factory.return_value
-            installation.present.return_value = False
-            window = Setup()
-            self.addCleanup(window.destroy)
-            window.update()
-            chosen = window.apps[-1]
-            for app, check in window.choices.items():
-                check.set(app == chosen)
-            window.apply.invoke()
-            deadline = time.monotonic() + 4
-            while window.working and time.monotonic() < deadline:
-                window.update()
-                time.sleep(0.01)
-            self.assertFalse(window.working)
-            installation.install.assert_called_once_with(chosen)
-            self.assertIn("Installed", window.status.get())
 
     def test_notification_menu(self):
         names = [f"NBS {a.name}" for a in catalog()]

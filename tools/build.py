@@ -5,6 +5,7 @@ Pass the suite last so its installer contains the updated catalog.
 """
 
 import argparse
+import ast
 import hashlib
 import json
 import os
@@ -46,6 +47,37 @@ def smoke(*cmd):
         run(*cmd, "--smoke-test", cwd=temp, env=env, timeout=40)
 
 
+def bundle_features():
+    """PyInstaller cannot discover imports inside data archives on its own."""
+    options = []
+    packages = {"PIL", "pypdf", "pypdfium2", "pyaudiowpatch", "zxingcpp"}
+    modules = set()
+    catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    for item in catalog["apps"]:
+        slug = item["slug"]
+        path = OUT / slug / (slug + ".pyz")
+        if digest(path) != item["pyz"]:
+            raise ValueError(f"Unverified archive for {slug}")
+        options.extend(["--add-data", f"{path}:features"])
+        with zipfile.ZipFile(path) as source:
+            for name in source.namelist():
+                if not name.endswith(".py"):
+                    continue
+                for node in ast.walk(ast.parse(source.read(name))):
+                    if isinstance(node, ast.Import):
+                        modules.update(alias.name for alias in node.names)
+                    elif isinstance(node, ast.ImportFrom) and node.module:
+                        modules.add(node.module)
+                        if node.module in {"tkinter", "PIL"}:
+                            modules.update(
+                                f"{node.module}.{a.name}" for a in node.names
+                            )
+    for module in sorted(modules):
+        if module.split(".")[0] in sys.stdlib_module_names | packages:
+            options.extend(["--hidden-import", module])
+    return options
+
+
 def build(repo):
     suite = repo == ROOT
     app = json.loads((repo / "app.json").read_text(encoding="utf-8"))
@@ -61,15 +93,21 @@ def build(repo):
             f"{repo / 'catalog.json'}:.",
             "--add-data",
             f"{repo / 'nbs.ico'}:.",
+            *bundle_features(),
         ]
         if suite
         else []
     )
     requirements = repo / "requirements.txt"
-    # The root requirements file is a development list. Only standalone
-    # applications bundle third-party distributions in their Windows EXEs.
-    if not suite and requirements.exists():
-        for line in requirements.read_text(encoding="utf-8").splitlines():
+    if requirements.exists():
+        specs = (
+            list((ROOT / "apps").glob("*/requirements.txt"))
+            if suite
+            else [requirements]
+        )
+        for line in sorted(
+            {s for file in specs for s in file.read_text(encoding="utf-8").splitlines()}
+        ):
             if not line.strip() or line.lstrip().startswith("#"):
                 continue
             package = line.split("==")[0].strip()

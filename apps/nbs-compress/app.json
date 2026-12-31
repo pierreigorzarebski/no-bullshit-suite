@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-compress",
+  "name": "Compress",
+  "version": "0.1.0",
+  "summary": "Fit a photo, video or audio file under a limit."
+}

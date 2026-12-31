@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-cut",
+  "name": "Cut",
+  "version": "0.1.0",
+  "summary": "Trim, join, rotate and crop local video."
+}

@@ -107,3 +107,13 @@ Next in the [roadmap](ROADMAP.md) is **Player**, followed by **MPX Capture**.
 - The builds remain unsigned. Live speaker capture, long-session device changes and Windows Search indexing on a fresh machine are still unverified.
 
 Next in the [roadmap](ROADMAP.md) are **Compress / Make It Fit**, **Cut** and **Audio**.
+
+## 2027-01-01 · One window and three editors
+
+- Built [Library](library.py) around one Tk window. Ctrl+K focuses tool search. Switching tools preserves drafts and running jobs. Explorer sends selected files and folders directly to Rename, Disk and Search. The tray uses the same open sessions.
+- [Setup](install.py) now installs one executable with one Start menu shortcut and one Windows uninstall entry. Upgrades check shortcut targets and registered locations before retiring per-tool entries. Existing files, settings and old executable paths used by scheduled tasks stay in place.
+- [Compress](apps/nbs-compress) measured a 351,442-byte MP4 against a 360,000-byte budget. Photo, audio and silent portrait video also passed size checks. Saving copies the preview bytes.
+- [Cut](apps/nbs-cut) joined a cropped, rotated shot with a silent portrait clip. Verified the MP4 geometry and matching WAV and MP3 durations. [Audio](apps/nbs-audio) cleaned six seconds of generated input to 4.11 seconds, retaining the pause between sections. Tested recording with a simulated input device.
+- An interactive check exposed a collision between Ctrl+K and Tk's delete-to-end-of-line binding. Reserved the shortcut for navigation and verified the text on both sides of the cursor survives. Updated Learn to release its database when its view closes.
+- Added [an integrated editing test](tools/check_editing.py) with generated local fixtures. It switches tools mid-encode, saves the measured output, joins clips and processes audio in one window.
+- All 162 local tests passed across the suite and 20 tool folders with Windows OCR enabled. Verified shortcut creation, upgrade ownership checks, uninstall cleanup and all 20 hosted views with a temporary profile. The installed build and the Python archive cache each passed the same-window check.

@@ -1,9 +1,8 @@
-"""Versioned downloads shared by the Windows installer and Python launcher."""
+"""Versioned downloads and verification for the Python library and standalone tools."""
 
 import hashlib
 import json
 import re
-import subprocess
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -82,7 +81,7 @@ def fetch(app, kind, target):
     if matches(target, expected):
         return target
     target.parent.mkdir(parents=True, exist_ok=True)
-    request = Request(url, headers={"User-Agent": "NBS-Suite/0.3"})
+    request = Request(url, headers={"User-Agent": "NBS-Suite/0.5"})
     with tempfile.TemporaryDirectory(dir=target.parent) as temp:
         partial = Path(temp) / "download"
         with urlopen(request, timeout=30) as response, partial.open("xb") as stream:
@@ -96,18 +95,3 @@ def fetch(app, kind, target):
             raise ValueError(f"NBS {app.name} failed SHA-256 verification")
         partial.replace(target)
     return target
-
-
-def launch_python(app, base):
-    path = app.source(base)
-    if not matches(path, app.pyz):
-        raise ValueError(f"Restart the launcher to restore NBS {app.name}.")
-    from runtime import choose
-
-    interpreter = choose(app, base)
-    if interpreter is None:
-        return None
-    windowed = interpreter.with_name("pythonw.exe")
-    if windowed.is_file():
-        interpreter = windowed
-    return subprocess.Popen([str(interpreter), "-I", str(path)], cwd=path.parent)

@@ -15,7 +15,13 @@ class Learn(Window):
         super().__init__("Learn", "Spaced repetition", 820, 600)
         self.library = Library(data_directory("Learn") / "cards.db")
         self.deck = None
+        self.protocol("WM_DELETE_WINDOW", self.close)
         self.home()
+
+    def close(self):
+        # The suite can keep running after Learn closes.
+        self.library.db.close()
+        self.destroy()
 
     def clear(self):
         for widget in self.body.winfo_children():

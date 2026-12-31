@@ -142,6 +142,19 @@ class Tray:
             return default_proc(window, message, wp, lp)
         return 0
 
+    def attach(self, exit_suite):
+        """Tk already dispatches Win32 messages on this thread."""
+        self.quit = exit_suite
+        self.actions += [("", None), ("Exit NBS", exit_suite)]
+        if not notify(ADD, c.byref(self.data)):
+            self.detach()
+            raise OSError("Windows could not create the NBS tray icon.")
+
+    def detach(self):
+        notify(DELETE, c.byref(self.data))
+        destroy_icon(self.data.icon)
+        destroy_window(self.window)
+
     def quit(self):
         user.PostQuitMessage(0)
 
@@ -157,6 +170,4 @@ class Tray:
                 user.TranslateMessage(c.byref(msg))
                 user.DispatchMessageW(c.byref(msg))
         finally:
-            notify(DELETE, c.byref(self.data))
-            destroy_icon(self.data.icon)
-            destroy_window(self.window)
+            self.detach()

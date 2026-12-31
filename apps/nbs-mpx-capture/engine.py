@@ -1,6 +1,6 @@
 """Shared FFmpeg discovery, opt-in installation and safe file publication.
 
-Kept identical in MPX Capture and Convert so either folder works by itself.
+Kept identical in the media tools so each app folder works by itself.
 """
 
 import hashlib
@@ -84,7 +84,7 @@ def with_engine(root, ready):
         return
     if not messagebox.askokcancel(
         "Optional media engine",
-        "Download FFmpeg 9.0.2 from the imageio-ffmpeg wheel on PyPI (39 MB)?\n\nMPX Capture and Convert share this copy. No administrator rights are needed. To use your own version instead, put ffmpeg.exe on PATH.",
+        "Download FFmpeg 9.0.2 from the imageio-ffmpeg wheel on PyPI (39 MB)?\n\nNBS media apps share this copy. No administrator rights are needed. To use your own version instead, put ffmpeg.exe on PATH.",
         parent=root,
     ):
         return

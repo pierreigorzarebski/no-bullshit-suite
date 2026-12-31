@@ -10,13 +10,15 @@ The [journal](JOURNAL.md) records deliveries. This is a backlog, not a feature l
 
 **Added in v0.4.0** · [Player](apps/nbs-player) · [MPX Capture](apps/nbs-mpx-capture) · [Convert](apps/nbs-convert)
 
-**Next** · 19. Compress / Make It Fit, followed by Cut and Audio. Items 1–18 have initial releases. Items 19–48 remain planned.
+**Added in v0.5.0** · [One-window library](library.py) · [Compress](apps/nbs-compress) · [Cut](apps/nbs-cut) · [Audio](apps/nbs-audio)
+
+**Next** · 22. GIF, followed by Transcribe and Dictate. Items 1–21 have initial releases. Items 22–48 remain planned.
 
 ## 1 · Ship the first desktop tools
 
 Build the launcher and installer alongside the first applications. Prove that a fresh machine can get an app, run it offline and remove it without losing personal files.
 
-1. **Suite** — versioned catalog, Windows setup, Python tray, release checks.
+1. **Suite** — one searchable Windows app, integrated tool views, Python tray and release checks.
 2. **Learn** — spaced repetition, editable decks, portable cards and scheduling.
 3. **Rename** — preview batch changes, guard against collisions and undo a batch.
 4. **Text** — clean, sort, compare and reformat text locally.

@@ -7,11 +7,13 @@ import tempfile
 import unittest
 import uuid
 import winreg
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
-from delivery import App, catalog, fetch, launch_python, matches
-from install import WindowsInstall
+from delivery import App, catalog, fetch, matches
+from hosted import load
+from install import WindowsInstall, shortcut
 
 DATA = b"example release"
 SHA = hashlib.sha256(DATA).hexdigest()
@@ -87,9 +89,13 @@ class DeliveryTests(unittest.TestCase):
     def test_modified_cache_cannot_launch(self):
         self.target.parent.mkdir(parents=True)
         self.target.write_bytes(b"modified")
-        with patch("delivery.subprocess.Popen") as spawn, self.assertRaises(ValueError):
-            launch_python(APP, self.root)
-        spawn.assert_not_called()
+        with (
+            patch("desktop.BASE", self.root),
+            patch("hosted.runpy.run_path") as run,
+            self.assertRaises(ValueError),
+        ):
+            load(APP, None)
+        run.assert_not_called()
 
 
 class InstallTests(unittest.TestCase):
@@ -100,8 +106,11 @@ class InstallTests(unittest.TestCase):
         registry = "Software\\NBS-Test-" + uuid.uuid4().hex
         self.win = WindowsInstall(root, root / "Programs", registry)
 
+        self.source = Path(temp.name) / "NBS-Setup.exe"
+        self.source.write_bytes(DATA)
+
         def cleanup():
-            self.win.remove(APP)
+            self.win.remove()
             try:
                 winreg.DeleteKey(winreg.HKEY_CURRENT_USER, registry)
             except FileNotFoundError:
@@ -109,36 +118,54 @@ class InstallTests(unittest.TestCase):
 
         self.addCleanup(cleanup)
 
-    def test_shortcut_registration_and_removal(self):
-        self.assertIsNone(self.win.installed_version(APP))
-        with patch("delivery.urlopen", return_value=Response(DATA)):
-            self.win.install(APP)
-        self.assertEqual(self.win.installed_version(APP), APP.version)
-        self.assertTrue(self.win.link(APP).is_file())
-        self.assertEqual(self.win.link(APP).name, "NBS Test.lnk")
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, self.win.key(APP)) as key:
-            self.assertEqual(winreg.QueryValueEx(key, "DisplayName")[0], "NBS Test")
-            self.assertIn(
-                "--remove nbs-test", winreg.QueryValueEx(key, "UninstallString")[0]
+    def test_one_entry_for_the_entire_catalog(self):
+        apps = catalog()
+        self.win.install(self.source, apps)
+        self.assertEqual(list(self.win.programs.iterdir()), [self.win.link])
+        self.assertEqual(self.win.exe.read_bytes(), DATA)
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, self.win.key) as key:
+            self.assertEqual(
+                winreg.QueryValueEx(key, "DisplayName")[0], "No Bullshit Suite"
             )
+            self.assertEqual(
+                winreg.QueryValueEx(key, "DisplayVersion")[0], apps[0].release
+            )
+            self.assertIn("--uninstall", winreg.QueryValueEx(key, "UninstallString")[0])
         personal = self.win.base / "data" / "keep.txt"
         personal.parent.mkdir()
         personal.write_text("personal")
-        self.win.remove(APP)
-        self.assertFalse(self.win.present(APP))
+        self.win.remove()
+        self.assertFalse(self.win.exe.exists())
+        self.assertFalse(self.win.link.exists())
         self.assertTrue(personal.is_file())
         with self.assertRaises(FileNotFoundError):
-            winreg.OpenKey(winreg.HKEY_CURRENT_USER, self.win.key(APP))
+            winreg.OpenKey(winreg.HKEY_CURRENT_USER, self.win.key)
+
+    def test_migration_checks_ownership(self):
+        self.win.programs.mkdir(parents=True)
+        old = self.win.base / "apps" / APP.slug / "nbs-test.exe"
+        old.parent.mkdir(parents=True)
+        old.write_bytes(b"old")
+        shortcut(self.win.programs / "NBS Test.lnk", old)
+        custom = self.win.programs / "NBS Custom.lnk"
+        shortcut(custom, self.source)
+        name = self.win.key + "." + APP.slug
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, name) as key:
+            winreg.SetValueEx(key, "InstallLocation", 0, winreg.REG_SZ, str(old.parent))
+            winreg.SetValueEx(key, "DisplayName", 0, winreg.REG_SZ, "NBS Test")
+        self.win.install(
+            self.source, [APP, replace(APP, name="Custom", slug="nbs-custom")]
+        )
+        self.assertCountEqual(self.win.programs.iterdir(), [self.win.link, custom])
+        self.assertTrue(old.exists())
+        with self.assertRaises(FileNotFoundError):
+            winreg.OpenKey(winreg.HKEY_CURRENT_USER, name)
 
     def test_failed_upgrade_restores_previous_binary(self):
-        exe = self.win.exe(APP)
+        exe = self.win.exe
         exe.parent.mkdir(parents=True)
         exe.write_bytes(b"old")
-        with (
-            patch("delivery.urlopen", return_value=Response(DATA)),
-            patch("install.shortcut", side_effect=OSError),
-            self.assertRaises(OSError),
-        ):
-            self.win.install(APP)
+        with patch("install.shortcut", side_effect=OSError), self.assertRaises(OSError):
+            self.win.install(self.source, [APP])
         self.assertEqual(exe.read_bytes(), b"old")
-        self.assertFalse(self.win.link(APP).exists())
+        self.assertFalse(self.win.link.exists())

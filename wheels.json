@@ -22,6 +22,9 @@
     ],
     "nbs-mpx-capture": [
       "PyAudioWPatch"
+    ],
+    "nbs-audio": [
+      "PyAudioWPatch"
     ]
   },
   "packages": {

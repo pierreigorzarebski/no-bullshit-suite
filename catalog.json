@@ -1,8 +1,16 @@
 {
   "owner": "pierreigorzarebski",
   "repository": "no-bullshit-suite",
-  "release": "0.4.0",
+  "release": "0.5.0",
   "apps": [
+    {
+      "slug": "nbs-audio",
+      "name": "Audio",
+      "version": "0.1.0",
+      "summary": "Record, clean up and normalize audio.",
+      "exe": "573eb187ccd5c4d724019f251333eccc2431d38d28e1fcaa55e946710a706fa0",
+      "pyz": "941393066eb78f5b61e3c916de2baa2bd37465c7a28ec528037ccfe94edc62af"
+    },
     {
       "slug": "nbs-backup",
       "name": "Backup",
@@ -12,12 +20,28 @@
       "pyz": "9c527a8ec78c43c7ee1c5301dcfcccac613c99c1b4f3fc82f1974a6631914ee4"
     },
     {
+      "slug": "nbs-compress",
+      "name": "Compress",
+      "version": "0.1.0",
+      "summary": "Fit a photo, video or audio file under a limit.",
+      "exe": "16ca3e0040d2ac69a114fc58c984a4f53ac396dd9e8dd03b43b887ec14db7160",
+      "pyz": "596f1d0dee59530e0d3e32644462c43790cf17f3a5e8870a3fee955bb8c0a5c3"
+    },
+    {
       "slug": "nbs-convert",
       "name": "Convert",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "summary": "Convert audio and video files in batches.",
-      "exe": "049ed2f2eee3ff7ca1f2092006441ac5f4006bebc56b92c703c8efed7a17f76c",
-      "pyz": "936809dd7dc39d1d537c17cd4c7e255e4b5ad4d69fa0ec41e6bf5cdd995f9d98"
+      "exe": "0c5046b1fbb714bb4dc3054d2b09482307c6e84ac011f45f15b8f6807226fefe",
+      "pyz": "50066518176d47e4603c6729e35fe42a75834ee31bea24960a9926d42cf06f3e"
+    },
+    {
+      "slug": "nbs-cut",
+      "name": "Cut",
+      "version": "0.1.0",
+      "summary": "Trim, join, rotate and crop local video.",
+      "exe": "4a1c457fc70bd4f8758c942e03e6fd85d069002170055666c03d98409b2574b9",
+      "pyz": "29efdb202ae221269db2ec25997c407b7a416d739e02d17899d35b4392e9e8ce"
     },
     {
       "slug": "nbs-disk",
@@ -38,18 +62,18 @@
     {
       "slug": "nbs-learn",
       "name": "Learn",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "summary": "Review flashcards with spaced repetition.",
-      "exe": "1738bf51e3f7f60ab59536ad0fac4e7aa8e2cd2a4c064031ddeaf42037fd1355",
-      "pyz": "fd24005c7fcf0b242952eee7ee61b8d8ade2b77ab0adfbd80101335d4eb1b604"
+      "exe": "a06299651cd6d2fdbbd3aba06595f303004e26985c8a02d213d361128ba7a7a8",
+      "pyz": "d6bde885609c10cfd73a51b234f53b7dbdfb8e10fc69d0592ffb211c316fe90e"
     },
     {
       "slug": "nbs-mpx-capture",
       "name": "MPX Capture",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "summary": "Record a window, region or system audio.",
-      "exe": "f44c8aedb20401300b13edd09ac180c1960fde22c2ec51c2c2d931c8b27f6c20",
-      "pyz": "ede9b4794330fbcbc2aa55dc206c81a73e6af9ccd499e11c71280fb3c712a1f1"
+      "exe": "8d4bf66d59819ff89d01228deaaef8c6d29cf7f5e138762e6b92bfee302eee3f",
+      "pyz": "218e6d36cd094c2f60a915429a4c31c4ebdd54e6df7b42ae358d9121c9a57d99"
     },
     {
       "slug": "nbs-ocr",

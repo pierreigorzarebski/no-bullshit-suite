@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-audio",
+  "name": "Audio",
+  "version": "0.1.0",
+  "summary": "Record, clean up and normalize audio."
+}
