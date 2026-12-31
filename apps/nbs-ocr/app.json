@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-ocr",
+  "name": "OCR",
+  "version": "0.1.0",
+  "summary": "Extract text from images, screen areas and PDFs."
+}

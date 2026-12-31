@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-rename",
+  "name": "Rename",
+  "version": "0.2.1",
+  "summary": "Preview and undo a batch of file renames."
+}

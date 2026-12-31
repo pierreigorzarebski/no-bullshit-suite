@@ -27,7 +27,7 @@ class Setup(Window):
             "Setup",
             "Windows · Current user",
             980,
-            662,
+            815,
         )
         self.installation = WindowsInstall(BASE, start_folder())
         self.working = False
@@ -126,7 +126,7 @@ class Setup(Window):
             icon = label(line, image=self.images[app.slug])
             icon.pack(side="left", padx=(0, 12))
             details = tk.Frame(line, bg=colors.surface)
-            details.pack(side="left", fill="both", expand=True, pady=17, padx=(0, 12))
+            details.pack(side="left", fill="both", expand=True, pady=11, padx=(0, 12))
             title = row(details)
             label(title, "NBS " + app.name, 12, bold=True).pack(side="left")
             version = "v" + app.version
@@ -328,8 +328,7 @@ def main():
     if args.fetch or not ready:
         return int(bool(errors))
     if args.run:
-        launch_python(ready[0], BASE)
-        return 0
+        return int(launch_python(ready[0], BASE) is None)
 
     from tray import Tray
 

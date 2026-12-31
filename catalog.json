@@ -1,69 +1,119 @@
 {
   "owner": "pierreigorzarebski",
+  "repository": "no-bullshit-suite",
+  "release": "0.3.0",
   "apps": [
+    {
+      "slug": "nbs-backup",
+      "name": "Backup",
+      "version": "0.1.0",
+      "summary": "Schedule, verify and restore file snapshots.",
+      "exe": "9317eaa9600746879812fe12dba8bc04cdcfb609f1c3f386d2fa02eaca2a834c",
+      "pyz": "9c527a8ec78c43c7ee1c5301dcfcccac613c99c1b4f3fc82f1974a6631914ee4"
+    },
     {
       "slug": "nbs-disk",
       "name": "Disk",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "summary": "Map storage and verify duplicate files.",
-      "exe": "f0b027cbea1c7b98065d1de1dbefe5dafe22c084c2371ef1fe725a8f515658ff",
-      "pyz": "d22378012cc2e3a2b27c477f3a6be1b4105b9a473f28d065ace7dc55d74f47fe"
+      "exe": "9331602c9fe1a22aa29cb8eca61542b789d8ab28cb06e15e375b473c0754d599",
+      "pyz": "362bbc74d1ea24e9220788b4688641d844df4ba958fd19a82a744bf931161946"
     },
     {
       "slug": "nbs-explorer",
       "name": "Explorer",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "summary": "Browse folders in tabs and manage files.",
-      "exe": "2c4de828c8695a86fec799f3095334cc9ebf65dda7e5a65f000fd7e0315181b4",
-      "pyz": "1643d70f18b8a0a7fcfb5aca3052a2fb5d1bd752146e0a49ebee4f9786b643b6"
+      "exe": "af533dbc946dd1c6cd889e53936ff026fd450cd9fd95534ffd42f3f00fa6b4e5",
+      "pyz": "d54758bce071bd0567d31e494cf9977234fd9662c94414a0b8c969d9765e10d8"
     },
     {
       "slug": "nbs-learn",
       "name": "Learn",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "summary": "Review flashcards with spaced repetition.",
-      "exe": "d7bd5d9be782485f10f77371e387f134aac46de7fdff6c55aeea1ddfde005200",
-      "pyz": "6e66792b6917e7a1935b6b0497eaca04277ddda0c45e540cb1ac6af2f5805f3d"
+      "exe": "1738bf51e3f7f60ab59536ad0fac4e7aa8e2cd2a4c064031ddeaf42037fd1355",
+      "pyz": "fd24005c7fcf0b242952eee7ee61b8d8ade2b77ab0adfbd80101335d4eb1b604"
+    },
+    {
+      "slug": "nbs-ocr",
+      "name": "OCR",
+      "version": "0.1.0",
+      "summary": "Extract text from images, screen areas and PDFs.",
+      "exe": "7f36769cdbbdfa3c97b3cee9bb49a5e932afe198c17cdebf2dda51c4f6047346",
+      "pyz": "7ae777945c31c88e5d2ab5db8de31a6e97bdf844a5d10a210ccd10b20c3d7d06"
+    },
+    {
+      "slug": "nbs-pdf",
+      "name": "PDF",
+      "version": "0.1.0",
+      "summary": "Organize, fill, compress and redact PDF pages.",
+      "exe": "c9ba130108185ff9ce6049a1884c35e857ad5a2a5496f12944be5008151b6c36",
+      "pyz": "efae5b37c200959768e209c5cff1828dc4fe5a114c2b7ce688b1e519c7423f15"
+    },
+    {
+      "slug": "nbs-qr",
+      "name": "QR",
+      "version": "0.1.0",
+      "summary": "Create and read static QR codes offline.",
+      "exe": "ff972bb42d70bf4db2f103ae4da60560798721f364aa3d055c2c7947a18a2ba2",
+      "pyz": "71a44f24142f2aae786f295f59ea3caa82743ae71d43d943ef5cdb72bd93c1e0"
     },
     {
       "slug": "nbs-rename",
       "name": "Rename",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "summary": "Preview and undo a batch of file renames.",
-      "exe": "64e4858695d5c20a384320ebced67e176aa248b4fb3f1b66729cfedc2c2f3a83",
-      "pyz": "14a9bfa0cf8854d7e33f278ef15b219259318aa9b716df998164fa6b2c40076e"
+      "exe": "06ba7f73711f02870ed1f9be92fe025a71ee1f851a2dd51b52030cd1aaf6bff7",
+      "pyz": "9c87fec0a4b97a224ad8de9df112267860b0ee5d1671977c65d6c6366d5ce79e"
+    },
+    {
+      "slug": "nbs-scan",
+      "name": "Scan",
+      "version": "0.1.0",
+      "summary": "Straighten phone photos and build a PDF.",
+      "exe": "fb611ecd96c6687ba20c14a71f44b76bd3e3f7962cd855fd3344404821a34739",
+      "pyz": "d601cac86a5c2e9d0f9cc73d957083a7268d0173786534752523b2eb7e82376e"
+    },
+    {
+      "slug": "nbs-screenshot",
+      "name": "Screenshot",
+      "version": "0.1.0",
+      "summary": "Capture a region or an entire scrolling view.",
+      "exe": "aab908be5862570c16825b0b9e62905f83b48f3e0187fa513e1b8ba6e716b297",
+      "pyz": "2f8569151fc881a2ecfdb1936c00543b64657db5521ddd4dfbcbaceece8394dc"
     },
     {
       "slug": "nbs-search",
       "name": "Search",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "summary": "Find files by name and text inside them.",
-      "exe": "7459f9bda7e202d6b50719236f18c0fc468d7f45caf4bc79618694c194058923",
-      "pyz": "b12d996e84b58d63627c4c9ebc6ad2422d45502a674c53c1cddf7f2cf29a713c"
+      "exe": "b8cd58b0dd9fcc7ca93503f86b883c6282e35f98bfb526a4a7db92c7d447abc3",
+      "pyz": "05ca28220b505763597c15c5e06ac51c2773cd0db2b90f0aac9894e2be66220f"
     },
     {
       "slug": "nbs-subscriptions",
       "name": "Subscriptions",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "summary": "Track renewal dates, reminders and yearly costs.",
-      "exe": "759327efa8d8432882a4d72df6ac852a8689883158b4cb9b8e196ad86ceefc3c",
-      "pyz": "387bbcba10f9ba2c2705cb25dfb604139a6dd295a1ea4cc75d214b6022bb9e94"
+      "exe": "77c127f57013083429efd831e4b0370aaeceb7d1e793840844805effb866573f",
+      "pyz": "06060ec38effc19923be4a39d4f105ad3b5e7b8ca4cafc9b71491272305649e9"
     },
     {
       "slug": "nbs-text",
       "name": "Text",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "summary": "Clean, sort and compare text locally.",
-      "exe": "a102b5f49f5e359067d46bfb28a035520f93554da44c877073b7e6b6b0cdb9df",
-      "pyz": "65e45280bcebcdaccb8ea97fb80a068e191ad891385e6741b9dbb862cba9145c"
+      "exe": "d12a3fcd3d7f137d545539a1808561963bb4ad63209a33745e924417a11d6a3d",
+      "pyz": "6b51f7949d2be1577b13bd20e8082b6b4a8e9d95cc13dcc390b36fbabdcda5b8"
     },
     {
       "slug": "nbs-timer",
       "name": "Timer",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "summary": "Run countdowns, time laps and plan focus sessions.",
-      "exe": "0c3c937ee7e2b534643ccf6d3e70dd0500a722dd6b74be1886de8a0737510728",
-      "pyz": "b336724bb97195615209b3f2d730d83bdbd4fe29cb9afef20f4b51002a30f382"
+      "exe": "fc81272679bc0389c57cf6da57c5148fe5c74dd899f0133b555517fe923a0a0c",
+      "pyz": "7a291870f1144da3c08b3c894761b4e3ca080d82dfd8d21c4818e39fdfe05bad"
     }
   ]
 }

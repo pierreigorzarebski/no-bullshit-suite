@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-qr",
+  "name": "QR",
+  "version": "0.1.0",
+  "summary": "Create and read static QR codes offline."
+}

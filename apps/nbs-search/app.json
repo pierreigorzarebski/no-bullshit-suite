@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-search",
+  "name": "Search",
+  "version": "0.1.1",
+  "summary": "Find files by name and text inside them."
+}

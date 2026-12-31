@@ -15,7 +15,7 @@ from install import WindowsInstall
 
 DATA = b"example release"
 SHA = hashlib.sha256(DATA).hexdigest()
-APP = App("owner", "nbs-test", "Test", "1.2.3", "Test tool", SHA, SHA)
+APP = App("owner", "nbs-test", "Test", "1.2.3", "Test tool", SHA, SHA, "suite", "4.5.6")
 
 
 class Response(io.BytesIO):
@@ -32,21 +32,28 @@ class DeliveryTests(unittest.TestCase):
 
     def test_release_urls(self):
         for app in catalog():
-            self.assertIn(
-                f"/{app.slug}/releases/download/v{app.version}/", app.url("exe")
-            )
+            for kind in ("exe", "pyz"):
+                self.assertEqual(
+                    app.url(kind),
+                    f"https://github.com/{app.owner}/{app.repository}/releases/download/v{app.release}/{app.slug}.{kind}",
+                )
+        self.assertIn("/suite/releases/download/v4.5.6/nbs-test.exe", APP.url("exe"))
         with self.assertRaises(ValueError):
             APP.url("../other")
 
+    def test_host_is_not_a_free_form_url(self):
+        with self.assertRaises(ValueError):
+            App(**vars(APP) | {"repository": "https://example.org"})
+
     def test_invalid_repo_and_duplicate_name(self):
         with self.assertRaises(ValueError):
-            App("owner", "../bad", "Test", "1.0.0", "", SHA, SHA)
+            App(**vars(APP) | {"slug": "../bad"})
         with self.assertRaises(ValueError):
-            App("owner", "nbs-id", "Test", "1.0.0", "", "bad", SHA)
+            App(**vars(APP) | {"pyz": "bad"})
         data = vars(APP).copy()
-        del data["owner"]
+        common = {k: data.pop(k) for k in ("owner", "repository", "release")}
         path = self.root / "catalog.json"
-        path.write_text(json.dumps({"owner": "test", "apps": [data, data]}))
+        path.write_text(json.dumps({**common, "apps": [data, data]}))
         with self.assertRaises(ValueError):
             catalog(path)
 

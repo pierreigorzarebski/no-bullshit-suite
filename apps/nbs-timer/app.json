@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-timer",
+  "name": "Timer",
+  "version": "0.1.1",
+  "summary": "Run countdowns, time laps and plan focus sessions."
+}

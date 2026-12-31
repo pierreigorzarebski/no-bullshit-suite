@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-screenshot",
+  "name": "Screenshot",
+  "version": "0.1.0",
+  "summary": "Capture a region or an entire scrolling view."
+}

@@ -1,43 +1,40 @@
-# Build and review
+# Build and review the suite
 
-The apps target Windows x64 with Python 3.11 or newer and Tk. Run from a checkout with `python main.py`. No packaging tools are needed to run a Python app.
+Everything needed to work on the suite and all 14 desktop applications lives in this checkout. Use Windows x64, Python 3.11+ with Tk and PowerShell. Run commands from the repository root.
 
-## Reproduce the packaging process
+## Run one app or all tests
 
-Keep the suite and app repositories side by side. From the suite root in PowerShell, with a Python virtual environment active, run the following.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --only-binary=":all:" -r requirements.txt
+python apps/nbs-screenshot/main.py
+python tools/check.py
+```
+
+The root requirements cover the complete collection. For a single app, install only its own requirements file if present. Each folder under [apps](apps) is self-contained. Copy one folder out and run `python main.py` there to work on it independently. The root `main.py` is the release launcher and retrieves the catalog's pinned Python archives.
+
+The test runner starts a separate Python process for each app. This keeps local imports like `desktop` independent. It runs unit tests and opens every main window in a temporary profile. Set `$env:NBS_TEST_OCR = "1"` for the optional test on a PC with English Windows OCR. Run `python apps/nbs-screenshot/tools/check_window.py` on a visible desktop for a pixel comparison of a complete scrolling window.
+
+## Build a release
 
 ```powershell
 python -m pip install pyinstaller==6.22.2
-python -m unittest discover -v
-python tools/build.py ../nbs-learn
+python tools/package.py
 ```
 
-This runs the app tests, builds the standalone executable, creates an inspectable Python archive, launches each in a temporary profile and writes `SHA256SUMS`. Outputs are in `dist/<repo>/`. The catalog in the working tree is updated with local hashes. PyInstaller rebuilds can differ at the byte level. Keep the published catalog when testing public downloads.
+The packager builds every app, refreshes the optional Explorer companion pins, builds Explorer and then builds Setup with the final catalog. It runs tests and opens the Windows executable and Python archive in a temporary profile. The output folder `dist/v<release>` contains Setup, one EXE and one PYZ per app, plus SHA256SUMS. Binaries are unsigned. Independent PyInstaller builds can differ at the byte level.
 
-Before publishing, check the top-level Python files. The archive includes all of them except `test_*.py`, plus LICENSE and NOTICE. Only put redistributable runtime modules there. Review every staged file and build from a clean checkout.
+For development, build a single app with `python tools/build.py apps/nbs-text`. For changes to Disk, Search or Rename, rebuild the changed app, run `python tools/companions.py`, then build `apps/nbs-explorer`. When the app builds are ready, `python tools/package.py --stage-only` rebuilds Setup and checks all application hashes before staging. Build from a reviewed working tree. These commands update the checkout's catalog with **local** hashes. Keep a clean copy of the published catalog when checking public releases.
 
-### Verify published apps
-
-After reviewing the pinned catalog, run `python tools/verify.py` on Windows. This downloads and **executes** the published files. It checks the Python archives and executables, creates real shortcuts in a temporary Programs folder, checks their targets, exercises a temporary registry branch and removes the test installations. The regular unit tests use no public downloads.
-
-### Keep Explorer and the installer in sync
-
-1. Build Search, Disk and Rename before Explorer. Each successful app build writes its hashes into the working catalog.
-2. With Explorer in the sibling `nbs-explorer` folder, run `python tools/companions.py`. Check the generated `versions.py` before committing and building Explorer. This lets the app reject a mismatched companion without contacting a server.
-3. If the set of apps changed, add their SVGs under `design/icons` and run `python tools/assets.py .` to regenerate the installer icons.
-4. After the apps are published, run `python tools/verify.py` to check the pinned versions and launch both formats with the arguments used by Explorer.
+Each PYZ contains the app's top-level Python modules except `test_*.py`, plus LICENSE and NOTICE. Only put redistributable runtime modules there. Windows builds bundle dependencies and distribution metadata. The Python launcher uses [runtime.py](runtime.py) and [wheels.json](wheels.json). To change a dependency, review its Windows x64 and platform-independent wheels on PyPI, update the SHA-256 values and change the pinned requirements together. Private environments permit only hashed wheels and skip dependency resolution. Include every runtime dependency in the lock.
 
 ## Change the design
 
-Edit the [design sources](design) and run the asset compiler. The SVG renderer is needed only for changes to the artwork or palette.
-
-```powershell
-python -m pip install resvg-py==0.6.0
-python tools/assets.py . ../nbs-learn
-```
-
-If you change `desktop.py`, merge the changes into each app deliberately and rerun its tests. Keep app-specific changes in the app repository. No GitHub permissions or network access are needed for the compiler.
+Edit [design](design), install `resvg-py==0.6.0` and run `python tools/assets.py . apps/nbs-learn` for the suite and an example app. Pass any additional app paths explicitly. Regenerate the installer icons after adding or removing app folders in the catalog. Review changes to shared `desktop.py` in each app deliberately and retest its UI.
 
 ## Publish from a fork
 
-Change the owner in `catalog.json` and use your own repository names and release tags. For each tested app, publish its EXE, PYZ and SHA256SUMS at `v<version>` in that app's repository. Verify the assets against the catalog and commit the reviewed catalog. Build the installer last with `python tools/build.py .` and publish `NBS-Setup.exe` and its SHA256SUMS in the suite repository. Keep older versioned assets available to existing launchers. Never silently replace an asset under an existing version.
+Set the owner, repository and release version in [catalog.json](catalog.json). Keep the release and root app.json versions in sync. Each app has its own version for caching, updates and compatibility. Update affected app versions, links and documentation before publishing. Use one immutable tag `v<release>` for the entire collection. Attach exactly the files listed by SHA256SUMS, plus SHA256SUMS itself, to that GitHub release. Keep older versioned assets available to existing launchers.
+
+After reviewing the released code and catalog, run `python tools/verify.py` on Windows. This downloads and **executes** published packages. It checks hashes, creates real shortcuts in a temporary Programs folder, verifies their targets, exercises a temporary registry branch, starts the tray, checks Explorer's companion arguments and removes the test installations.

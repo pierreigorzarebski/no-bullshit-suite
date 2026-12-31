@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-backup",
+  "name": "Backup",
+  "version": "0.1.0",
+  "summary": "Schedule, verify and restore file snapshots."
+}

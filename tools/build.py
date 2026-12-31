@@ -1,6 +1,6 @@
 """Build independent Windows apps and their inspectable Python zipapps.
 
-Run from the suite root, e.g. python tools/build.py ../nbs-learn .
+Run from the suite root, e.g. python tools/build.py apps/nbs-learn .
 Pass the suite last so its installer contains the updated catalog.
 """
 
@@ -65,6 +65,20 @@ def build(repo):
         if suite
         else []
     )
+    requirements = repo / "requirements.txt"
+    # The root requirements file is a development list. Only standalone
+    # applications bundle third-party distributions in their Windows EXEs.
+    if not suite and requirements.exists():
+        for line in requirements.read_text(encoding="utf-8").splitlines():
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            package = line.split("==")[0].strip()
+            if package:
+                extra.extend(["--copy-metadata", package])
+            if package == "pypdfium2":
+                extra.extend(
+                    ["--collect-all", "pypdfium2_raw", "--collect-all", package]
+                )
     run(
         sys.executable,
         "-m",

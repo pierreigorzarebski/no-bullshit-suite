@@ -4,7 +4,6 @@ import hashlib
 import json
 import re
 import subprocess
-import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -23,9 +22,13 @@ class App:
     summary: str
     exe: str
     pyz: str
+    repository: str
+    release: str
 
     def __post_init__(self):
         patterns = {
+            "repository": r"[A-Za-z0-9][A-Za-z0-9._-]*",
+            "release": r"\d+\.\d+\.\d+",
             "owner": r"[A-Za-z0-9][A-Za-z0-9-]*",
             "slug": r"nbs-[a-z0-9]+(?:-[a-z0-9]+)*",
             "version": r"\d+\.\d+\.\d+",
@@ -41,8 +44,8 @@ class App:
         if kind not in ("pyz", "exe"):
             raise ValueError("Unknown asset type")
         return (
-            f"https://github.com/{self.owner}/{self.slug}/releases/"
-            f"download/v{self.version}/{self.slug}.{kind}"
+            f"https://github.com/{self.owner}/{self.repository}/releases/"
+            f"download/v{self.release}/{self.slug}.{kind}"
         )
 
     def source(self, base):
@@ -51,7 +54,12 @@ class App:
 
 def catalog(path=ROOT / "catalog.json"):
     data = json.loads(path.read_text(encoding="utf-8"))
-    apps = [App(data["owner"], **app) for app in data["apps"]]
+    apps = [
+        App(
+            data["owner"], repository=data["repository"], release=data["release"], **app
+        )
+        for app in data["apps"]
+    ]
     if not apps or any(
         len({getattr(a, field).lower() for a in apps}) != len(apps)
         for field in ("slug", "name")
@@ -74,7 +82,7 @@ def fetch(app, kind, target):
     if matches(target, expected):
         return target
     target.parent.mkdir(parents=True, exist_ok=True)
-    request = Request(url, headers={"User-Agent": "NBS-Suite/0.2"})
+    request = Request(url, headers={"User-Agent": "NBS-Suite/0.3"})
     with tempfile.TemporaryDirectory(dir=target.parent) as temp:
         partial = Path(temp) / "download"
         with urlopen(request, timeout=30) as response, partial.open("xb") as stream:
@@ -94,7 +102,11 @@ def launch_python(app, base):
     path = app.source(base)
     if not matches(path, app.pyz):
         raise ValueError(f"Restart the launcher to restore NBS {app.name}.")
-    interpreter = Path(sys.executable)
+    from runtime import choose
+
+    interpreter = choose(app, base)
+    if interpreter is None:
+        return None
     windowed = interpreter.with_name("pythonw.exe")
     if windowed.is_file():
         interpreter = windowed

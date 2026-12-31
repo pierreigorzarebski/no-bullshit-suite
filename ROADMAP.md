@@ -2,11 +2,13 @@
 
 The [journal](JOURNAL.md) records deliveries. This is a backlog, not a feature list for the current release. Each numbered entry is a project or a feature of the named project.
 
-**Released in v0.1.0** · [Suite](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.1.0) · [Learn](https://github.com/pierreigorzarebski/nbs-learn) · [Rename](https://github.com/pierreigorzarebski/nbs-rename) · [Text](https://github.com/pierreigorzarebski/nbs-text)
+**Released in v0.1.0** · [Suite](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.1.0) · [Learn](apps/nbs-learn) · [Rename](apps/nbs-rename) · [Text](apps/nbs-text)
 
-**Added in v0.2.0** · [Timer](https://github.com/pierreigorzarebski/nbs-timer) · [Subscriptions](https://github.com/pierreigorzarebski/nbs-subscriptions) · [Search](https://github.com/pierreigorzarebski/nbs-search) · [Disk](https://github.com/pierreigorzarebski/nbs-disk) · [Explorer](https://github.com/pierreigorzarebski/nbs-explorer) · [Rename update](https://github.com/pierreigorzarebski/nbs-rename/releases/tag/v0.2.0)
+**Added in v0.2.0** · [Timer](apps/nbs-timer) · [Subscriptions](apps/nbs-subscriptions) · [Search](apps/nbs-search) · [Disk](apps/nbs-disk) · [Explorer](apps/nbs-explorer) · [Rename update](https://github.com/pierreigorzarebski/nbs-rename/releases/tag/v0.2.0)
 
-**Next** · 10. PDF, then Screenshot and OCR. Items 1–9 have initial releases. Items 10–48 remain planned.
+**Added in v0.3.0** · [PDF](apps/nbs-pdf) · [Screenshot](apps/nbs-screenshot) · [OCR](apps/nbs-ocr) · [Scan](apps/nbs-scan) · [QR](apps/nbs-qr) · [Backup](apps/nbs-backup)
+
+**Next** · 16. Player, followed by MPX Capture. Items 1–15 have initial releases. Items 16–48 remain planned.
 
 ## 1 · Ship the first desktop tools
 
@@ -26,8 +28,8 @@ Start with read-only operations. Add write operations once recovery and previews
 7. **Search** — filename and content search with cancellation.
 8. **Disk** — storage map, large files and verified duplicate groups.
 9. **Explorer** — tabs, file operations and integration with Rename and Search.
-10. **PDF** — merge, split, rotate, reorder, compress and fill. Test redaction against extractable text and embedded objects before shipping it.
-11. **Screenshot** — region selection, annotations, blur and scrolling capture.
+10. **PDF** — merge, split, rotate, reorder, compress and add text. Redacted copies rebuild every page from pixels.
+11. **Screenshot** — select a window or pane, scroll it vertically into one PNG, then annotate or blur. [Real capture](apps/nbs-screenshot/scrolling.png)
 12. **OCR** — extract text locally from screenshots, scans and documents.
 13. **Scan** — phone capture, perspective correction and multipage export.
 14. **QR** — create and decode static codes offline.

@@ -16,23 +16,25 @@
 
 **[Download NBS Setup for Windows x64](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/latest/download/NBS-Setup.exe)** · [Release notes and SHA-256](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/latest)
 
-Select the apps you want, then search for **NBS** in Start. Setup downloads each selected app from its own GitHub release. It installs for your Windows account and registers each tool in **Settings → Apps → Installed apps**. The executables are unsigned.
+Select the apps you want, then search for **NBS** in Start. Setup downloads each selected app from this repository’s versioned GitHub release. It installs for your Windows account and registers each tool in **Settings → Apps → Installed apps**. The executables are unsigned.
 
-**Upgrading from v0.1.0?** Existing apps start unchecked. Select **Rename** to update it to v0.2.0 if you want to send files to it from Explorer. The other Explorer shortcuts use **Search** and **Disk**. All three are optional.
+**New in v0.3.0** · [Screenshot](apps/nbs-screenshot) captures a whole scrolling window. Pick a browser page or drag around one pane and let it scroll from top to bottom. [See the eight-view PNG](apps/nbs-screenshot/scrolling.png).
+
+Already installed an earlier version? Existing apps start unchecked. Select only the tools you want to add, repair or update.
 
 <details>
 <summary>Preview the installer</summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="design/setup-dark.png">
-  <img alt="NBS Setup showing all eight applications" src="design/setup.png">
+  <img alt="NBS Setup with fourteen applications" src="design/setup.png">
 </picture>
 
 </details>
 
 ### Prefer Python?
 
-Use Python 3.11+ with Tk on Windows. The launcher and the current apps use the standard library. No pip install is required.
+Use 64-bit Windows Python 3.11+ with Tk. The launcher itself uses the standard library.
 
 ```powershell
 git clone https://github.com/pierreigorzarebski/no-bullshit-suite.git
@@ -42,33 +44,45 @@ python main.py
 
 Right-click the yellow **N** in the notification area to open an app. Windows may put the icon under the overflow arrow. Choose **Exit NBS** to stop the launcher. Open apps keep running independently.
 
-Already have the v0.1.0 checkout? Exit the tray, run `git pull --ff-only` from the suite folder and restart `python main.py` to get the new catalog.
+Already have a checkout? Exit the tray, run `git pull --ff-only` from the suite folder and restart `python main.py` to get the new catalog.
 
-The first run downloads all the Python apps as readable `.pyz` ZIP archives. No app launches until you select it. You can inspect each step before running any downloaded code.
+The first run downloads all the Python apps as readable `.pyz` ZIP archives. No app launches until you select it. Screenshot, OCR, PDF, Scan and QR need additional libraries. If your isolated Python environment lacks the exact versions, the launcher asks before fetching wheels from PyPI. It installs them into private environments under `%LOCALAPPDATA%\NBS\runtimes` using [pinned hashes](wheels.json). The other nine apps run without pip.
 
 ```powershell
 python main.py --list
 python main.py --fetch
-python -m zipfile -l "$env:LOCALAPPDATA\NBS\source\nbs-learn\0.1.0\nbs-learn.pyz"
+python -m zipfile -l "$env:LOCALAPPDATA\NBS\source\nbs-learn\0.1.1\nbs-learn.pyz"
 python main.py --run nbs-learn
 ```
 
 ## The collection
 
-Small, independent desktop tools for Windows, maintained by [Pierre Igor Zarebski](https://github.com/pierreigorzarebski). Each application has its own repository, version and tests.
+Small, independent desktop tools for Windows, maintained by [Pierre Igor Zarebski](https://github.com/pierreigorzarebski). All 14 apps live in [one checkout](apps). Each folder contains its own entry point, license, tests and instructions. Copy an app folder to use it independently or fork the whole suite.
 
 [Build order](ROADMAP.md) · [Project journal](JOURNAL.md) · [Desktop design](design) · [Build guide](BUILD.md)
 
-| App | What it does | Release |
+| Source | What it does | Downloads |
 | --- | --- | --- |
-| [NBS Learn](https://github.com/pierreigorzarebski/nbs-learn) | Study flashcards offline and keep your review history in CSV. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-learn/releases/tag/v0.1.0) |
-| [NBS Rename](https://github.com/pierreigorzarebski/nbs-rename) | Preview a batch of file names and undo the last change. | [v0.2.0](https://github.com/pierreigorzarebski/nbs-rename/releases/tag/v0.2.0) |
-| [NBS Text](https://github.com/pierreigorzarebski/nbs-text) | Clean, sort and compare text in two editable panes. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-text/releases/tag/v0.1.0) |
-| [NBS Timer](https://github.com/pierreigorzarebski/nbs-timer) | Run a countdown, record laps and schedule focus rounds. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-timer/releases/tag/v0.1.0) |
-| [NBS Subscriptions](https://github.com/pierreigorzarebski/nbs-subscriptions) | Track renewals manually and compare yearly costs by currency. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-subscriptions/releases/tag/v0.1.0) |
-| [NBS Search](https://github.com/pierreigorzarebski/nbs-search) | Find files by name, pattern or text without an index. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-search/releases/tag/v0.1.0) |
-| [NBS Disk](https://github.com/pierreigorzarebski/nbs-disk) | Map folder sizes, find large files and compare duplicates byte by byte. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-disk/releases/tag/v0.1.0) |
-| [NBS Explorer](https://github.com/pierreigorzarebski/nbs-explorer) | Manage files in tabs and open companion tools in context. | [v0.1.0](https://github.com/pierreigorzarebski/nbs-explorer/releases/tag/v0.1.0) |
+| [NBS Learn](apps/nbs-learn) | Study flashcards offline and keep your review history in CSV. | [v0.1.1 · EXE](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-learn.exe) · [PYZ](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-learn.pyz) |
+| [NBS Rename](apps/nbs-rename) | Preview a batch of file names and undo the last change. | [v0.2.1 · EXE](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-rename.exe) · [PYZ](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-rename.pyz) |
+| [NBS Text](apps/nbs-text) | Clean, sort and compare text in two editable panes. | [v0.1.1 · EXE](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-text.exe) · [PYZ](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-text.pyz) |
+| [NBS Timer](apps/nbs-timer) | Run a countdown, record laps and schedule focus rounds. | [v0.1.1 · EXE](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-timer.exe) · [PYZ](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-timer.pyz) |
+| [NBS Subscriptions](apps/nbs-subscriptions) | Track renewals manually and compare yearly costs by currency. | [v0.1.1 · EXE](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-subscriptions.exe) · [PYZ](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-subscriptions.pyz) |
+| [NBS Search](apps/nbs-search) | Find files by name, pattern or text without an index. | [v0.1.1 · EXE](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-search.exe) · [PYZ](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-search.pyz) |
+| [NBS Disk](apps/nbs-disk) | Map folder sizes, find large files and compare duplicates byte by byte. | [v0.1.1 · EXE](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-disk.exe) · [PYZ](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-disk.pyz) |
+| [NBS Explorer](apps/nbs-explorer) | Manage files in tabs and open companion tools in context. | [v0.1.1 · EXE](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-explorer.exe) · [PYZ](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-explorer.pyz) |
+| [NBS PDF](apps/nbs-pdf) | Merge, split and rotate pages, add text or redact a flattened copy. | [v0.1.0 · EXE](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-pdf.exe) · [PYZ](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-pdf.pyz) |
+| [NBS Screenshot](apps/nbs-screenshot) | Select a scrolling window, capture its full height, then annotate one PNG. | [v0.1.0 · EXE](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-screenshot.exe) · [PYZ](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-screenshot.pyz) |
+| [NBS OCR](apps/nbs-ocr) | Convert a region, long screenshot, photo or PDF to text with Windows OCR. | [v0.1.0 · EXE](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-ocr.exe) · [PYZ](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-ocr.pyz) |
+| [NBS Scan](apps/nbs-scan) | Straighten photos from a camera or phone and export a multipage PDF. | [v0.1.0 · EXE](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-scan.exe) · [PYZ](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-scan.pyz) |
+| [NBS QR](apps/nbs-qr) | Create and inspect static QR codes locally from files, clipboard or screen. | [v0.1.0 · EXE](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-qr.exe) · [PYZ](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-qr.pyz) |
+| [NBS Backup](apps/nbs-backup) | Schedule folder snapshots, verify stored files and restore a new copy. | [v0.1.0 · EXE](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-backup.exe) · [PYZ](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-backup.pyz) |
+
+### Capture a document
+
+Open **Screenshot** and choose **Scrolling window**. Click inside the document, leave it visible and check the last line in the preview. Esc stops capture. Endless feeds, changing content and controls that ignore wheel messages can stop early. Save the PNG and open it in **OCR** for editable text. For paper documents, start in **Scan** and export a PDF. Use **PDF** to combine pages and mark a copy.
+
+Scan's optional phone link uses unencrypted HTTP for one photo on trusted Wi-Fi. USB import also works. Backup writes unencrypted snapshots. Remove any daily backup schedule before uninstalling or moving Backup.
 
 ### A file workflow
 

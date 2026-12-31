@@ -58,3 +58,22 @@ The installer catalog contains Learn, Rename and Text. Installation tests used t
 ### After the release
 
 The main branches now read Tk widget options once during theme changes, improve error reporting at worker and Windows callback boundaries and clarify validation in the subscriptions importer. Ruff and all 83 local tests passed across the nine repositories. Release tags and downloads remain unchanged.
+
+## 2026-12-31 · Capture, documents and backup
+
+- Built and opened all six EXEs and Python archives on Windows x64. All 122 local tests passed in the initial check across the suite and 14 apps, including the opt-in English OCR test. The local integration run verified 28 launch paths, temporary Start shortcuts, uninstall entries, the notification icon and Explorer companion arguments, then removed the test installs.
+- **Screenshot** · [Pushed](https://github.com/pierreigorzarebski/nbs-screenshot/commit/a030a861a03fe71d11f2cf6aacfb2a704961d98f) · [Released](https://github.com/pierreigorzarebski/nbs-screenshot/releases/tag/v0.1.0) · [Windows CI](https://github.com/pierreigorzarebski/nbs-screenshot/actions/runs/53050591538). Sixteen views reproduced every pixel of a 640 × 2,413 test document in a square-cornered window. The [Edge demo](https://github.com/pierreigorzarebski/nbs-screenshot/blob/main/scrolling.png) captured eight views from a halfway start. All content outside the four rounded corners matched a full-page reference. A second page preserved all 2,226 moving rows with one fixed header and footer.
+- **PDF** rebuilt marked pages from pixels. The redaction test checked the rendered mask, text extraction, the embedded image, metadata and an attached file. The trade-off is an image-only document.
+- **OCR** read a synthetic line with the installed Windows engine. Tests also checked multipage PDF order and lossless slicing of a long screenshot.
+- **Scan** corrected four corners, exported multiple pages and rejected a second upload. The phone test used loopback. A physical phone and a real Wi-Fi link remain untested.
+- **QR** decoded rotated, multilingual and multiple symbols offline.
+- **Backup** restored two versions, preserved empty directories and rejected damaged objects, unsafe paths and overwrite attempts. Task Scheduler calls were mocked. No live task was registered and no network share was modified.
+- Added private, opt-in Python dependencies with pinned wheel hashes. Tested clean environments for all five apps with extra packages. Scan and QR reused the same environment.
+- Fixed a YAML parsing problem in the new dependency-install step. Screenshot's Windows jobs passed after quoting the wheel selector. GitHub temporarily limited new repository creation, so the remaining local builds stayed out of the public catalog during verification.
+
+## 2027-01-01 · One repository
+
+- Consolidated all 14 application folders under [apps](apps), with standalone entry points, previews, tests and licenses. The previous standalone releases remain available for older installations.
+- Made one suite tag the source of every new download. Setup and the tray still fetch individual files on demand. The suite release version selects the download location and each app version identifies its cache and installation.
+- Rebuilt all eight earlier tools with their post-release fixes. Explorer pins the new Disk, Rename and Search files. Added a collection test runner, catalog checks and a release packager.
+- All 126 local tests passed across the new checkout with English OCR enabled. The packager checked each archive against its app folder and staged 29 downloads plus SHA256SUMS.
