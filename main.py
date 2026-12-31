@@ -1,10 +1,12 @@
 """Run from Python for the tray, or open the packaged EXE for Windows setup."""
 
 import argparse
+import logging
 import os
 import sys
 import threading
 import tkinter as tk
+from http.client import HTTPException
 from queue import Empty, Queue
 from tkinter import messagebox, ttk
 
@@ -223,6 +225,10 @@ class Setup(Window):
                 try:
                     self.installation.install(app)
                 except Exception as exc:
+                    # Preserve diagnostics while allowing independent installs to finish.
+                    logging.getLogger(__name__).exception(
+                        "Installation failed for %s", app.slug
+                    )
                     self.results.put(("error", f"{app.name} — {exc}"))
                 self.results.put(("done", app.name))
             self.results.put(("finish", None))
@@ -264,7 +270,7 @@ def sources(apps):
             path = fetch(app, "pyz", app.source(BASE))
             print(f"Verified NBS {app.name}  {path}", flush=True)
             ready.append(app)
-        except Exception as exc:
+        except (OSError, ValueError, HTTPException) as exc:
             errors.append(f"{app.name} — {exc}")
     return ready, errors
 

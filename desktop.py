@@ -257,6 +257,8 @@ class Window(tk.Tk):
 
         def repaint(widget):
             if not isinstance(widget, ttk.Widget):
+                # Query Tcl once per widget. Tk widgets do not implement dict membership.
+                options = widget.keys()
                 for key in (
                     "background",
                     "foreground",
@@ -267,7 +269,7 @@ class Window(tk.Tk):
                     "insertbackground",
                     "selectcolor",
                 ):
-                    if key not in widget.keys():
+                    if key not in options:
                         continue
                     if (
                         isinstance(widget, tk.Button)

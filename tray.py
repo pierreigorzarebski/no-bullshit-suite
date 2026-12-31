@@ -5,6 +5,7 @@ Windows sends clicks to an invisible top-level window on this thread.
 """
 
 import ctypes as c
+import logging
 from ctypes import wintypes as w
 from pathlib import Path
 from tkinter import messagebox
@@ -130,6 +131,8 @@ class Tray:
             try:
                 self.menu()
             except Exception as exc:
+                # Never propagate a Python exception through a Win32 callback.
+                logging.getLogger(__name__).exception("Tray command failed")
                 messagebox.showerror("NBS launcher", str(exc))
         elif message == TASKBAR_CREATED and hasattr(self, "data"):
             notify(ADD, c.byref(self.data))

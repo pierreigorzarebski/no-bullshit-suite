@@ -52,3 +52,9 @@ The installer catalog contains Learn, Rename and Text. Installation tests used t
 - All 15 suite tests passed. The public integration check fetched and launched 16 app packages, verified temporary shortcuts and Windows registration, exercised the notification icon and removed the test installations.
 - Matched all 56 files in the eight published Python archives to their source tags. Checked the Explorer companion pins and opened Search, Disk and Rename with the expected arguments in both formats.
 - The binaries remain unsigned. Fresh-machine Windows Search indexing has yet to be verified. [PDF is next](ROADMAP.md).
+
+**No Bullshit Suite v0.2.0** · [Pushed](https://github.com/pierreigorzarebski/no-bullshit-suite/commit/e1322c449e1dbe630e5f926bb6816ba3fd0e831c) · [Released](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.2.0) · [Windows CI passed](https://github.com/pierreigorzarebski/no-bullshit-suite/actions/runs/53048375432). The installer downloaded from the public release matched the local Windows build. The catalog now covers roadmap items 1 through 9.
+
+### After the release
+
+The main branches now read Tk widget options once during theme changes, improve error reporting at worker and Windows callback boundaries and clarify validation in the subscriptions importer. Ruff and all 83 local tests passed across the nine repositories. Release tags and downloads remain unchanged.
