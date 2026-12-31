@@ -26,3 +26,9 @@ A project earns **tested** after its checks pass locally, **pushed** after the r
 - Added per-user Setup, per-app Start menu shortcuts and removal through Windows Settings. The source launcher checks the Python archives and opens them from a native notification menu.
 - Downloaded and launched all six public packages in temporary profiles. Verified shortcut targets, registry entries and removal without using the personal Start menu.
 - An interface test exposed a second quit message left by the tray window. Removed the redundant message and added a regression check for selecting a single application.
+- **No Bullshit Suite v0.1.0** · [Pushed](https://github.com/pierreigorzarebski/no-bullshit-suite/commit/b3a1ebe84f0e67219239f1bab5f52c07a1b02186) · [Released](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.1.0) · [Windows CI passed](https://github.com/pierreigorzarebski/no-bullshit-suite/actions/runs/53046260709). Thirteen suite tests passed. The unsigned installer was built and opened on Windows x64. The public download matched the tested build.
+- Compared every file in the three public Python archives with the corresponding GitHub source tag. All 18 files matched byte for byte, with the entry point named `__main__.py` inside the ZIP.
+
+### Release boundary
+
+The installer catalog contains Learn, Rename and Text. Installation tests used temporary locations and registry keys. Windows Search indexing on a fresh machine remains unverified. Next in the [build order](ROADMAP.md) are Timer and Subscriptions.

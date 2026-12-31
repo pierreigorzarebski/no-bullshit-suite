@@ -2,6 +2,10 @@
 
 The [journal](JOURNAL.md) records deliveries. This is a backlog, not a feature list for the current release. Each numbered entry is a project or a feature of the named project.
 
+**Released in v0.1.0** · [Suite](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.1.0) · [Learn](https://github.com/pierreigorzarebski/nbs-learn) · [Rename](https://github.com/pierreigorzarebski/nbs-rename) · [Text](https://github.com/pierreigorzarebski/nbs-text)
+
+**Next** · Timer, then Subscriptions. The remaining entries are planned.
+
 ## 1 · Ship the first desktop tools
 
 Build the launcher and installer alongside the first applications. Prove that a fresh machine can get an app, run it offline and remove it without losing personal files.
