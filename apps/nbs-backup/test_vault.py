@@ -12,7 +12,9 @@ class BackupTests(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name)
+        # Windows runners may expose TEMP through the 8.3 alias RUNNER~1.
+        # Compare the same canonical spelling that snapshot() returns.
+        self.root = Path(temp.name).resolve()
         self.source = self.root / "project"
         self.drive = self.root / "drive"
         self.drive.mkdir()
