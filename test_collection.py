@@ -11,6 +11,18 @@ ROOT = Path(__file__).resolve().parent
 
 
 class CollectionTests(unittest.TestCase):
+    def test_shared_media_modules_stay_in_sync(self):
+        for module, first, second in (
+            ("engine.py", "mpx-capture", "convert"),
+            ("drops.py", "player", "convert"),
+        ):
+            with self.subTest(module=module):
+                a = ROOT / "apps" / ("nbs-" + first) / module
+                b = ROOT / "apps" / ("nbs-" + second) / module
+                self.assertEqual(
+                    a.read_text(encoding="utf-8"), b.read_text(encoding="utf-8")
+                )
+
     def test_app_folders(self):
         apps = catalog()
         self.assertEqual(

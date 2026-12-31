@@ -2,7 +2,7 @@
 
 Capture a region or an entire scrolling view. Part of the [No Bullshit Suite](https://github.com/pierreigorzarebski/no-bullshit-suite).
 
-[Windows download](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-screenshot.exe) · [Python source archive](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.3.0/nbs-screenshot.pyz) · [Hashes and releases](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.3.0)
+[Windows download](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.4.0/nbs-screenshot.exe) · [Python source archive](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.4.0/nbs-screenshot.pyz) · [Hashes and releases](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.4.0)
 
 ![NBS Screenshot on Windows](preview.png)
 

@@ -1,7 +1,7 @@
 {
   "owner": "pierreigorzarebski",
   "repository": "no-bullshit-suite",
-  "release": "0.3.0",
+  "release": "0.4.0",
   "apps": [
     {
       "slug": "nbs-backup",
@@ -10,6 +10,14 @@
       "summary": "Schedule, verify and restore file snapshots.",
       "exe": "9317eaa9600746879812fe12dba8bc04cdcfb609f1c3f386d2fa02eaca2a834c",
       "pyz": "9c527a8ec78c43c7ee1c5301dcfcccac613c99c1b4f3fc82f1974a6631914ee4"
+    },
+    {
+      "slug": "nbs-convert",
+      "name": "Convert",
+      "version": "0.1.0",
+      "summary": "Convert audio and video files in batches.",
+      "exe": "049ed2f2eee3ff7ca1f2092006441ac5f4006bebc56b92c703c8efed7a17f76c",
+      "pyz": "936809dd7dc39d1d537c17cd4c7e255e4b5ad4d69fa0ec41e6bf5cdd995f9d98"
     },
     {
       "slug": "nbs-disk",
@@ -36,6 +44,14 @@
       "pyz": "fd24005c7fcf0b242952eee7ee61b8d8ade2b77ab0adfbd80101335d4eb1b604"
     },
     {
+      "slug": "nbs-mpx-capture",
+      "name": "MPX Capture",
+      "version": "0.1.0",
+      "summary": "Record a window, region or system audio.",
+      "exe": "f44c8aedb20401300b13edd09ac180c1960fde22c2ec51c2c2d931c8b27f6c20",
+      "pyz": "ede9b4794330fbcbc2aa55dc206c81a73e6af9ccd499e11c71280fb3c712a1f1"
+    },
+    {
       "slug": "nbs-ocr",
       "name": "OCR",
       "version": "0.1.0",
@@ -50,6 +66,14 @@
       "summary": "Organize, fill, compress and redact PDF pages.",
       "exe": "c9ba130108185ff9ce6049a1884c35e857ad5a2a5496f12944be5008151b6c36",
       "pyz": "efae5b37c200959768e209c5cff1828dc4fe5a114c2b7ce688b1e519c7423f15"
+    },
+    {
+      "slug": "nbs-player",
+      "name": "Player",
+      "version": "0.1.0",
+      "summary": "Play local audio and video with a queue.",
+      "exe": "4aee1c7d53930673aed770217abd75cac7ebf676de53ef464d7881e91c15d9bb",
+      "pyz": "3c9fa2d2ce359130055577ac13f0a5eebdf822079dc88538ad9e54f973927cb1"
     },
     {
       "slug": "nbs-qr",

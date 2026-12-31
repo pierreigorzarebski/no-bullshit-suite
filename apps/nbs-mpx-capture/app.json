@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-mpx-capture",
+  "name": "MPX Capture",
+  "version": "0.1.0",
+  "summary": "Record a window, region or system audio."
+}

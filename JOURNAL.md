@@ -88,3 +88,12 @@ The main branches now read Tk widget options once during theme changes, improve 
 - Downloaded and launched every published EXE and PYZ under temporary Windows profiles. Checked 14 shortcut targets, registration and removal, Explorer's three companion tools and the tray icon. No live Start menu or user backup schedule was changed. The builds are unsigned. Fresh-machine Windows Search indexing remains unverified.
 
 Next in the [roadmap](ROADMAP.md) is **Player**, followed by **MPX Capture**.
+
+## 2027-01-01 · Media tools
+
+- **[Player](apps/nbs-player)** uses Windows Media Foundation for embedded playback. A silent MP3 and an H.264/AAC MP4 exercised seeking, pause, resume, queue advance and the end state. Playback depends on installed Windows codecs.
+- **[MPX Capture](apps/nbs-mpx-capture)** records a visible window, a fixed region or the default speaker mix. Added rolling replay, explicit start, keyboard stop and replay export on a worker thread. Windows exposed a WASAPI loopback device. Integration checks used silent synthetic audio instead of recording the user's desktop sound.
+- **[Convert](apps/nbs-convert)** accepts Explorer drops, reports per-file progress, cancels stalled encoders and avoids overwriting existing names. A two-file Windows drop and seven output formats passed. Independent probing put all seven durations within 0.01 seconds of a five-second input.
+- The initial recording pipeline repeated frames. Replaced that path with a reusable Windows bitmap and an integer frame clock for audio and video. A visible Edge test produced 118 distinct frames at 956 × 628. A separate 24 fps fixture produced 130 distinct frames. Audio and video durations differed by at most one millisecond in the synthetic replay check.
+- Added [an opt-in desktop integration test](tools/check_media.py). The repeat run decoded all formats, advanced the player queue and saved 96/96 and 128/128 distinct frames in two replay clips. The regular local suite passed all 149 tests with the English OCR check enabled.
+- MPX Capture and Convert use an existing FFmpeg installation or ask before fetching one shared copy. Verified both the wheel and binary hashes. Tested the MPX Python archive in a clean, private environment with the pinned PyAudioWPatch wheel.

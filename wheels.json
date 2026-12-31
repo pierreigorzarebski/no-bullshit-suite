@@ -19,6 +19,9 @@
     "nbs-qr": [
       "Pillow",
       "zxing-cpp"
+    ],
+    "nbs-mpx-capture": [
+      "PyAudioWPatch"
     ]
   },
   "packages": {
@@ -55,6 +58,18 @@
         "7b80a825bd22358c9d087626cbe31c107163a23be4324192525704983cd7bab9",
         "5173c3553fb99b84f3fe016a1e4f27b6f82952df460b8090d8d4f8360ed2c0ce",
         "9d1baf1eb5215be8cb11646d116265169b08fcc11c4ef7c01780e5ed28244864"
+      ]
+    },
+    "PyAudioWPatch": {
+      "version": "0.2.12.9",
+      "sha256": [
+        "79e0059085fad1713bf5d728a9d2cb2fbd6c5b2a3fd13d74ca2a1e5056d69d69",
+        "46aacc940069157b80d5ba07159f2d86c3a560ae8c1878091802f8b223377f7a",
+        "963376e94f46c84e994eda4d25ffd62b712881ad5d611a4f4433bb5aa0bf7fa4",
+        "aaa847f5f76e11b42242b51293d872f811ab8925146c34ca79f21c9b18bda551",
+        "dc3ae964530ffe70119a1e2f5b76c661b676aa1cf1b9755d8ecafe081ee85f53",
+        "81d51b5b88c9e2124c33d0f9f22bf51392b93a4328f34e135e861e0c2c953c7f",
+        "0dc16c449c588d7654a46761ff01648a7965cf60b63ead6669be05447b8e3bc5"
       ]
     }
   }

@@ -16,6 +16,12 @@ The root requirements cover the complete collection. For a single app, install o
 
 The test runner starts a separate Python process for each app. This keeps local imports like `desktop` independent. It runs unit tests and opens every main window in a temporary profile. Set `$env:NBS_TEST_OCR = "1"` for the optional test on a PC with English Windows OCR. Run `python apps/nbs-screenshot/tools/check_window.py` on a visible desktop for a pixel comparison of a complete scrolling window.
 
+## Exercise media features
+
+On an unlocked Windows desktop with FFmpeg available, run `python tools/check_media.py`. This opt-in test creates a moving pattern and silent PCM locally. It converts and decodes seven formats, opens a muted MP3 and MP4 queue and records its own temporary test window. Keep that window visible. It checks the replay duration, AAC stream and distinct frame count. It never opens a microphone or the default speaker mix. Live loopback quality depends on the output device and requires a separate manual check.
+
+Set `NBS_FFMPEG` to an absolute executable path to choose your engine explicitly. [MPX Capture](apps/nbs-mpx-capture) and [Convert](apps/nbs-convert) share the same optional engine cache and wheel pins. The collection tests check that their copies of `engine.py` match. Keep the two copies of `drops.py` synchronized in Player and Convert as well.
+
 ## Build a release
 
 ```powershell

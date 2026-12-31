@@ -8,7 +8,9 @@ The [journal](JOURNAL.md) records deliveries. This is a backlog, not a feature l
 
 **Added in v0.3.0** · [PDF](apps/nbs-pdf) · [Screenshot](apps/nbs-screenshot) · [OCR](apps/nbs-ocr) · [Scan](apps/nbs-scan) · [QR](apps/nbs-qr) · [Backup](apps/nbs-backup)
 
-**Next** · 16. Player, followed by MPX Capture. Items 1–15 have initial releases. Items 16–48 remain planned.
+**Added in v0.4.0** · [Player](apps/nbs-player) · [MPX Capture](apps/nbs-mpx-capture) · [Convert](apps/nbs-convert)
+
+**Next** · 19. Compress / Make It Fit, followed by Cut and Audio. Items 1–18 have initial releases. Items 19–48 remain planned.
 
 ## 1 · Ship the first desktop tools
 

@@ -27,7 +27,7 @@ class Setup(Window):
             "Setup",
             "Windows · Current user",
             980,
-            815,
+            max(662, 280 + 74 * ((len(self.apps) + 1) // 2)),
         )
         self.installation = WindowsInstall(BASE, start_folder())
         self.working = False

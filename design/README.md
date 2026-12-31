@@ -4,7 +4,7 @@
 
 [Dark version](dark.png) · [Palette values](tokens.json) · [Wordmark](wordmark.svg) · [Icon sources](icons)
 
-Open `index.html` in a local browser to compare the two themes. Everything in the reference works offline. The Learn window is a capture of the application. The icon grid shows the suite and its fourteen tools. See Setup in [light](setup.png) and [dark](setup-dark.png) mode.
+Open `index.html` in a local browser to compare the two themes. Everything in the reference works offline. The Learn window is a capture of the application. The icon grid shows the suite and its seventeen tools. See Setup in [light](setup.png) and [dark](setup-dark.png) mode.
 
 ## Colour has a job
 
@@ -36,6 +36,6 @@ Pair colour with words or a distinct shape. The contrast tests require at least 
 
 ## Implement a fork
 
-`tokens.json` and the SVGs are the design sources. [The asset compiler](../tools/assets.py) converts them into ICO and a small Python module. Build tools stay out of the application. [desktop.py](../desktop.py) is copied into each repo alongside the compiled artwork. A change to this repository cannot silently change an installed application.
+`tokens.json` and the SVGs are the design sources. [The asset compiler](../tools/assets.py) converts them into ICO and a small Python module. Build tools stay out of the application. [desktop.py](../desktop.py) is copied into each app folder alongside the compiled artwork. A change to this repository cannot silently change an installed application.
 
 On first launch the theme follows the Windows app preference. A manual selection is saved in `%LOCALAPPDATA%\NBS\appearance.txt` and read by other NBS windows when they start. Set `NBS_THEME` to `light` or `dark` to preview either startup appearance.

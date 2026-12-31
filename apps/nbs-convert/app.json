@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-convert",
+  "name": "Convert",
+  "version": "0.1.0",
+  "summary": "Convert audio and video files in batches."
+}
