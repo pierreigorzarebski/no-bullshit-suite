@@ -1,0 +1,79 @@
+# Build order
+
+The [journal](JOURNAL.md) records deliveries. This is a backlog, not a feature list for the current release. Each numbered entry is a project or a feature of the named project.
+
+## 1 · Ship the first desktop tools
+
+Build the launcher and installer alongside the first applications. Prove that a fresh machine can get an app, run it offline and remove it without losing personal files.
+
+1. **Suite** — versioned catalog, Windows setup, Python tray, release checks.
+2. **Learn** — spaced repetition, editable decks, portable cards and scheduling.
+3. **Rename** — preview batch changes, guard against collisions and undo a batch.
+4. **Text** — clean, sort, compare and reformat text locally.
+5. **Timer** — countdowns, stopwatch and focus sessions.
+6. **Subscriptions** — manually track renewals, reminders and yearly costs.
+
+## 2 · Files and documents
+
+Start with read-only operations. Add write operations once recovery and previews have tests.
+
+7. **Search** — filename and content search with cancellation.
+8. **Disk** — storage map, large files and verified duplicate groups.
+9. **Explorer** — tabs, file operations and integration with Rename and Search.
+10. **PDF** — merge, split, rotate, reorder, compress and fill. Test redaction against extractable text and embedded objects before shipping it.
+11. **Screenshot** — region selection, annotations, blur and scrolling capture.
+12. **OCR** — extract text locally from screenshots, scans and documents.
+13. **Scan** — phone capture, perspective correction and multipage export.
+14. **QR** — create and decode static codes offline.
+15. **Backup** — scheduled snapshots to disks and network shares, with restore tests.
+
+## 3 · Media
+
+Reuse format probing, cancellation, progress reporting and safe output naming. Keep bulky codecs optional.
+
+16. **Player** — MP3 and MP4 playback, queues and keyboard controls.
+17. **MPX Capture** — record a browser window or region and system audio for content you can record. Include Recorder's rolling replay buffer.
+18. **Convert** — drag-and-drop format conversion.
+19. **Compress / Make It Fit** — target a byte budget, preview quality and verify final size.
+20. **Cut** — trim, join, rotate, crop and extract audio.
+21. **Audio** — capture, normalize, denoise and trim silence.
+22. **GIF** — turn a recording into a GIF or animated WebP.
+23. **Transcribe** — local speech recognition, timestamps and subtitles.
+24. **Dictate** — push-to-talk text input using the transcription engine.
+
+## 4 · Direct connections
+
+Start on the LAN. Require explicit pairing, permissions, revocation and tests for interrupted transfers before broader networking.
+
+25. **IP2IP Transfer** — direct file sending, receiver approval and integrity checks.
+26. **Nerdz Messenger** — paired conversations and a Send to Myself inbox.
+27. **Share** — temporary folder sharing with an expiring QR link.
+28. **Sync** — folder synchronization with conflict copies and a deletion preview.
+29. **Webcam** — use a phone as a camera or microphone.
+30. **Cast** — screen sharing and mirroring.
+31. **Call** — audio, video and screen sharing in Nerdz.
+32. **Remote** — attended desktop assistance with visible controls and immediate disconnect.
+33. **Download** — queues, resume and bandwidth limits.
+
+## 5 · Reading and thinking
+
+34. **Reader** — EPUB, PDF and comic archives with highlights and bookmarks.
+35. **Notes** — Markdown files, backlinks, search and export to Learn.
+36. **Board** — infinite canvas for diagrams and sketches.
+37. **Translate** — offline language packs and screen translation.
+38. **Calendar** — local events, tasks, reminders and optional CalDAV.
+39. **Clipboard** — opt-in history, snippets, exclusions and automatic expiry.
+40. **Focus** — scheduled blocks with an accessible override.
+
+## 6 · Windows integration
+
+Deeper operating-system changes come last. Make them reversible and keep the standard desktop available as a fallback.
+
+41. **Launcher** — apps, calculator, conversions and Search.
+42. **Monitor** — understandable process and resource history.
+43. **Network** — usage per app and connection controls.
+44. **Windows** — tiling, saved layouts and display management.
+45. **Defaults** — file associations, context menus and startup settings.
+46. **Install** — graphical package browsing and updates beyond the suite.
+47. **Uninstall** — program removal and a reviewable leftovers report.
+48. **Taskbar experiment** — optional companion bar. Evaluate shell replacement only with crash recovery and a tested way back to Explorer.
