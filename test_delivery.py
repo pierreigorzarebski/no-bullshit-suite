@@ -1,5 +1,6 @@
 """Exercise the downloader offline and isolate all Windows installation state."""
 
+import ctypes
 import hashlib
 import io
 import json
@@ -160,6 +161,25 @@ class InstallTests(unittest.TestCase):
         self.assertTrue(old.exists())
         with self.assertRaises(FileNotFoundError):
             winreg.OpenKey(winreg.HKEY_CURRENT_USER, name)
+
+    def test_short_profile_path_and_expanded_link_target(self):
+        self.win.base.mkdir(parents=True)
+        short = ctypes.create_unicode_buffer(32768)
+        size = ctypes.windll.kernel32.GetShortPathNameW(
+            str(self.win.base), short, len(short)
+        )
+        if not size or Path(short.value) == self.win.base.resolve():
+            self.skipTest("Short file names unavailable on this volume")
+        alias = WindowsInstall(Path(short.value), self.win.programs, self.win.registry)
+        old = self.win.base.resolve() / "apps" / APP.slug / "nbs-test.exe"
+        old.parent.mkdir(parents=True)
+        old.write_bytes(b"old")
+        self.win.programs.mkdir()
+        link = self.win.programs / "NBS Test.lnk"
+        shortcut(link, old)
+        alias.migrate([APP])
+        self.assertFalse(link.exists())
+        self.assertTrue(old.exists())
 
     def test_failed_upgrade_restores_previous_binary(self):
         exe = self.win.exe

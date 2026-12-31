@@ -148,13 +148,18 @@ class WindowsInstall:
             path = self.base / "apps" / app.slug / (app.slug + ".exe")
             link = self.programs / f"NBS {app.name}.lnk"
             if link.is_file():
-                links[str(link)] = str(path)
+                # WScript may expand an 8.3 profile component (e.g. RUNNER~1).
+                # Accept the installation path and its canonical spelling only.
+                links[str(link)] = [str(path), str(path.resolve())]
             name = self.key + "." + app.slug
             try:
                 with winreg.OpenKey(winreg.HKEY_CURRENT_USER, name) as key:
                     location = Path(winreg.QueryValueEx(key, "InstallLocation")[0])
                     title = winreg.QueryValueEx(key, "DisplayName")[0]
-                if location == path.parent and title == f"NBS {app.name}":
+                if (
+                    location.resolve() == path.parent.resolve()
+                    and title == f"NBS {app.name}"
+                ):
                     winreg.DeleteKey(winreg.HKEY_CURRENT_USER, name)
             except FileNotFoundError:
                 pass
@@ -164,7 +169,7 @@ class WindowsInstall:
             $shell = New-Object -ComObject WScript.Shell
             $links = ConvertFrom-Json -InputObject $env:NBS_LINKS
             foreach ($item in $links.PSObject.Properties) {
-                if ($shell.CreateShortcut($item.Name).TargetPath -eq $item.Value) {
+                if ($item.Value -contains $shell.CreateShortcut($item.Name).TargetPath) {
                     Remove-Item -LiteralPath $item.Name
                 }
             }

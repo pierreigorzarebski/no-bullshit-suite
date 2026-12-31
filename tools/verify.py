@@ -26,11 +26,17 @@ from tray import Tray
 def check_shortcut(shortcut, target):
     script = """
     $shell = New-Object -ComObject WScript.Shell
-    if ($shell.CreateShortcut($env:NBS_LINK).TargetPath -ne $env:NBS_TARGET) {exit 1}
+    $target = $shell.CreateShortcut($env:NBS_LINK).TargetPath
+    if ($target -notin @($env:NBS_TARGET,$env:NBS_FULL_TARGET)) {exit 1}
     """
     subprocess.run(
         ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
-        env=dict(os.environ, NBS_LINK=str(shortcut), NBS_TARGET=str(target)),
+        env=dict(
+            os.environ,
+            NBS_LINK=str(shortcut),
+            NBS_TARGET=str(target),
+            NBS_FULL_TARGET=str(target.resolve()),
+        ),
         check=True,
     )
 
