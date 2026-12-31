@@ -97,3 +97,13 @@ Next in the [roadmap](ROADMAP.md) is **Player**, followed by **MPX Capture**.
 - The initial recording pipeline repeated frames. Replaced that path with a reusable Windows bitmap and an integer frame clock for audio and video. A visible Edge test produced 118 distinct frames at 956 × 628. A separate 24 fps fixture produced 130 distinct frames. Audio and video durations differed by at most one millisecond in the synthetic replay check.
 - Added [an opt-in desktop integration test](tools/check_media.py). The repeat run decoded all formats, advanced the player queue and saved 96/96 and 128/128 distinct frames in two replay clips. The regular local suite passed all 149 tests with the English OCR check enabled.
 - MPX Capture and Convert use an existing FFmpeg installation or ask before fetching one shared copy. Verified both the wheel and binary hashes. Tested the MPX Python archive in a clean, private environment with the pinned PyAudioWPatch wheel.
+
+### Public verification for v0.4.0
+
+**No Bullshit Suite v0.4.0** · [Pushed](https://github.com/pierreigorzarebski/no-bullshit-suite/commit/edf3130a1d3470cae39a0efb17de973dab86689f) · [Released](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.4.0) · [Windows CI passed](https://github.com/pierreigorzarebski/no-bullshit-suite/actions/runs/53054742258)
+
+- Verified all 36 release assets and matched the public Setup download to the tested installer. All 128 files inside the 17 Python archives matched the tagged source byte for byte.
+- The public integration check launched all 17 EXEs and 17 Python archives. Verified temporary shortcut targets, registry entries, uninstall cleanup, the tray icon and three Explorer companion actions. The personal Start menu was left untouched.
+- The builds remain unsigned. Live speaker capture, long-session device changes and Windows Search indexing on a fresh machine are still unverified.
+
+Next in the [roadmap](ROADMAP.md) are **Compress / Make It Fit**, **Cut** and **Audio**.
