@@ -237,3 +237,11 @@ The original build order now has first implementations for all requested entries
 - Removed the language and speech code and its dependency locks. Moved the GIF and WebP checks to [check_gif.py](tools/check_gif.py). Earlier journal links point to the last release containing those tools.
 - Added checks for stale pins, navigation entries and unused dependencies. The release keeps the single Start menu shortcut.
 - **Tested locally** · Passed 229 tests in the suite and 41 app folders, plus the paired connection, panel and animation export checks. Inspected the packaged installer for the exact 41 embedded archives and confirmed that the retired launch commands are unavailable. An upgrade from v0.9.0 with stale pins kept one shortcut and preserved a sample note. The other 82 standalone files are byte-identical to their v0.9.0 builds.
+
+### Public verification for v0.9.1
+
+**No Bullshit Suite v0.9.1** · [Pushed](https://github.com/pierreigorzarebski/no-bullshit-suite/commit/90386e994f6b2cc37d867e2702a6ae41f5a91220) · [Released](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.9.1) · [Windows CI passed](https://github.com/pierreigorzarebski/no-bullshit-suite/actions/runs/53103490121)
+
+- Both Python 3.11 and 3.13 jobs passed. All 84 release assets matched the build. No retired tools appeared in the release downloads. All 345 files in the 41 published Python archives matched the source tag.
+- The downloaded Windows installer measured 33,075,441 bytes and had SHA-256 `8440e50611b8f954b4dd263e1f88702555658475914ed9017e3d229fcac71a3e`. Verified one shortcut, all 41 embedded views, normal startup, clean exit and removal in disposable profiles. Windows builds remain unsigned.
+- Verified all 41 downloaded Python views and the tray icon. Repeated the loopback connection and panel workflow tests against those public archives.
