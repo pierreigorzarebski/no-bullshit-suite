@@ -199,3 +199,13 @@ Next on the [roadmap](ROADMAP.md) are **Sync**, **Webcam** and **Cast**.
 
 - Separated the suite title from controls inside each tool. The packaging check now verifies the displayed heading of every tool against the catalog. A [regression test](test_interface.py) changes the panel labels, navigates away and checks both tools when reopened.
 - All 201 local tests passed. Checked [light](design/cast.png) and [dark](design/cast-dark.png) views during a live session with a disposable window showing the Nerdz sample. The low data rate in the captures reflects a stationary picture.
+
+### Public verification for v0.8.1
+
+**No Bullshit Suite v0.8.1** · [Pushed](https://github.com/pierreigorzarebski/no-bullshit-suite/commit/539f8fdefa9766fe8e98292354517d52e356b2b6) · [Released](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.8.1) · [Windows CI passed](https://github.com/pierreigorzarebski/no-bullshit-suite/actions/runs/53064626456)
+
+- Both Python 3.11 and 3.13 jobs passed. Confirmed all 56 release asset digests. The 54 standalone files are byte-for-byte identical to the ones launched for v0.8.0. All 233 files inside the Python archives matched the new tag.
+- Downloaded Setup from the latest-release URL and verified SHA-256 `89057363400d7db6493e68d4ea5355e666b5460fc2327e6c3d38a3edfa488a3c`. Checked one Start menu shortcut, 27 hosted views, navigation titles, normal startup, exit and removal in disposable profiles. Windows binaries remain unsigned.
+- Verified all 27 tool headings from the public Python archives and tested the notification icon. Repeated the four connection workflows and a native Windows capture session using the published Cast archive on loopback.
+
+Next on the [roadmap](ROADMAP.md) is **31. Call** in Nerdz Messenger.
