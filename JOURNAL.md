@@ -219,3 +219,14 @@ Next on the [roadmap](ROADMAP.md) is **31. Call** in Nerdz Messenger.
 - Tested the temporary window mover and restored its exact rectangle. Read Windows app-usage totals and searched WinGet, reviewed a package and listed upgrades without installing or removing software. Simulated the WinGet change command, protected menu entries and clipboard exclusions. Opened and dismissed the companion bar. Explorer stays responsible for the shell. Replacing it would need separate crash recovery and rollback testing.
 - Fixed a Windows packager name collision in Notes. Kept the ZXing and NumPy runtime DLL in both wheel-specific directories after the combined executable caught a problem that individual builds missed. Verified fresh hash-locked Python environments for Translate, Nerdz, Network, Reader and Remote. Added [panel workflow checks](tools/check_panels.py) and shared-module drift checks.
 - **Tested locally** · Passed 242 tests across 45 projects, the native test-window capture and pointer checks, the paired loopback sessions and the panel workflows. Verified one temporary Windows shortcut, all 44 embedded tools and all 44 cached Python archives. Started the installed library normally, closed it and verified cleanup. Checked 348 local Markdown links and both desktop design themes at five viewport widths.
+
+### Public verification for v0.9.0
+
+**No Bullshit Suite v0.9.0** · [Pushed](https://github.com/pierreigorzarebski/no-bullshit-suite/commit/2ca8feb6928876f0898526113fc02a44f4775a7a) · [Released](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.9.0) · [Windows CI passed](https://github.com/pierreigorzarebski/no-bullshit-suite/actions/runs/53068692952)
+
+- The public tag points to the tested commit. Both Windows jobs passed on Python 3.11 and 3.13. Matched all 90 asset digests to the local build and all 377 files inside the Python archives to the published source tag.
+- Downloaded Setup from the latest-release URL. Its SHA-256 is `6e063059a0cb3c5195e3d454a2528449ae85d72b8cc867b03ea3ae3b542d8559`. Verified one Start menu shortcut, 44 hosted views, normal startup, clean exit and removal in disposable profiles. Windows binaries are unsigned.
+- Downloaded and launched the 44 standalone EXEs and 44 PYZ archives. Repeated the Python library and notification icon checks, Explorer handoffs, the five connection workflows and the new panel workflows using the released files.
+- With network connections blocked for the translation step, the downloaded Translate archive produced the expected sentence in English and French. The downloaded Remote archive showed the helper pointer over a Windows test window and disconnected when the window closed.
+
+The original build order now has first implementations for all requested entries. Sync and Webcam were skipped by request. The [roadmap](ROADMAP.md) preserves the numbering.
