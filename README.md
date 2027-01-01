@@ -1,16 +1,24 @@
 ![No Bullshit Suite](design/banner.svg)
 
-## The manifesto
+## The No Bullshit Manifesto
 
-**You own your computer. You should be able to use it on your terms.**
-
-- Free software, with source you can read, change and share.
-- No accounts to unlock local features. No subscriptions, ads, tracking or paid tiers.
-- No watermarks, artificial limits, bundled offers or forced updates.
-- Local work stays local. Network features explain what they send and where.
-- Your files belong to you. Use open formats and make it easy to leave.
-- Each tool works independently. Close it and it stops running.
-- Keep installation optional wherever possible. Make removal straightforward.
+- **Free and open source. Forever.**
+- No accounts required.
+- No advertisements.
+- No telemetry.
+- No subscriptions.
+- No premium editions.
+- No artificial limitations.
+- No watermarks.
+- No mandatory internet connection for local functionality.
+- No forced updates.
+- No proprietary file formats that trap your data.
+- No unnecessary background processes.
+- No bundled third-party garbage.
+- Portable versions wherever practical.
+- Every application works independently.
+- Your data belongs to you.
+- No AI
 
 ## One app, 44 tools
 
