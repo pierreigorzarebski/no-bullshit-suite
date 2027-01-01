@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-monitor",
+  "name": "Monitor",
+  "version": "0.1.0",
+  "summary": "See resource history and running apps."
+}

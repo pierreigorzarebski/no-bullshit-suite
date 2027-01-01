@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-defaults",
+  "name": "Defaults",
+  "version": "0.1.0",
+  "summary": "Manage file associations and startup choices."
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>NBS Network</title>
+  <path fill="#FFDA32" d="M8 0h44l12 12v44a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z"/>
+  <g fill="none" stroke="#17191B" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5">
+    <path d="M11 23q21-19 42 0M17 31q15-13 30 0M24 39q8-7 16 0M31 49h2"/>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 
 A two-panel messenger for direct conversations on a private network. The pinned **Send to Myself** thread works offline.
 
-[Windows download](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.8.1/nbs-nerdz.exe) · [Python archive](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.8.1/nbs-nerdz.pyz) · [Checksums and release notes](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.8.1)
+[Windows download](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.9.0/nbs-nerdz.exe) · [Python archive](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.9.0/nbs-nerdz.pyz) · [Checksums and release notes](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.9.0)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="preview-dark.png">
@@ -14,6 +14,17 @@ A two-panel messenger for direct conversations on a private network. The pinned 
 * **Enter** sends and **Shift+Enter** adds a line. Two ticks mean the other app confirmed saving the message. An unconfirmed message can have reached the peer if the connection broke before the receipt arrived. There is no automatic resend or offline delivery.
 * Use **Ctrl+F** to search the current conversation. Right-click a message to copy, star or delete its local copy. Filter by star, or load older messages in batches of 100. Drafts are saved when switching chats or closing the panel.
 * **More → Disconnect** ends the current session. **Forget conversation** removes its local history and draft. Neither action removes messages on the other PC.
+
+## Calls
+
+With both peers on this version, use **Call** in a connected thread. The other person can decline or answer. Both microphones start off. Select **Enable mic** to transmit from the default input. **Mute sound** controls playback independently.
+
+**Camera** uses a local FFmpeg build with DirectShow. Choose a device and press **Start camera**. **Share** sends a window or selected area in place of camera video. The sharing strip offers pause and stop. **End call** returns to the conversation. Audio and images use the existing paired connection. NBS does not save call media, but the other person can record it. Headphones help prevent feedback.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="call-dark.png">
+  <img alt="A call with a shared board, using fictional contacts" src="call.png">
+</picture>
 
 ## Privacy and limits
 

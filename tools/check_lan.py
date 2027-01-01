@@ -78,6 +78,33 @@ def messages(window, folder):
         b.send_text()
         wait(window, lambda: len(a.history) == 2)
         assert a.history[-1]["body"] == "Message received."
+        from PIL import Image
+
+        a.phone.invoke()
+        wait(window, lambda: b.active_call)
+        b.active_call.end()
+        wait(window, lambda: a.active_call is None)
+        a.dial()
+        wait(window, lambda: b.active_call)
+        # Replace playback before joining, so the real socket transports PCM
+        # without touching a microphone or speaker on the machine running CI.
+        media = b.active_call.answer.__func__.__globals__["Media"]
+        with patch.object(media, "audio_loop", lambda _: None):
+            b.active_call.answer()
+            wait(window, lambda: a.active_call.media)
+            pcm = b"\x00\x01" * 960
+            a.active_call.media.voice.append(pcm)
+            wait(window, lambda: b.active_call.media.sound)
+            assert b.active_call.media.sound.popleft() == pcm
+        assert not a.active_call.media.mic_stop and not b.active_call.media.mic_stop
+        a.active_call.media.publish(
+            a.active_call.media.closed, Image.new("RGB", (320, 200), "#FFDC20")
+        )
+        wait(window, lambda: b.active_call.display.original)
+        assert b.active_call.display.original.size == (320, 200)
+        a.active_call.end()
+        wait(window, lambda: b.active_call is None)
+        assert a.online and b.online
     finally:
         b.close()
     wait(window, lambda: not a.online)
@@ -130,7 +157,11 @@ def share(window, folder):
     assert not link.live()
 
 
-def cast(window, folder):
+def remote(window, folder):
+    cast(window, folder / "help", "nbs-remote")
+
+
+def cast(window, folder, slug="nbs-cast"):
     """Use a synthetic source so CI never needs to capture the host desktop."""
     from contextlib import contextmanager
 
@@ -148,8 +179,8 @@ def cast(window, folder):
         def open(self):
             yield lambda: Image.new("RGB", self.rect[2:], "#387ABD")
 
-    window.open("nbs-cast", (folder / "presenter",))
-    a = window.views["nbs-cast"]
+    window.open(slug, (folder / "presenter",))
+    a = window.views[slug]
     b = type(a)(folder / "viewer")
     try:
         a.preview(Demo())
@@ -166,12 +197,16 @@ def cast(window, folder):
         assert b.screen.original is None
         a.start()
         window.home()
-        assert "nbs-cast" in window.recordings
-        window.recordings["nbs-cast"].invoke()
+        assert slug in window.recordings
+        window.recordings[slug].invoke()
         assert window.active is a
         window.show(b)
         image = wait(window, lambda: b.screen.original)
         assert image.size == (640, 360)
+        if slug == "nbs-remote":
+            b.message.set("Click the blue button")
+            b.suggest()
+            wait(window, lambda: a.tip)
         b.fullscreen()
         window.update()
         assert b.full and b.full.original
@@ -183,7 +218,7 @@ def cast(window, folder):
         wait(window, lambda: b.screen.original)
         control(a.strip, "Stop").invoke()
         wait(window, lambda: b.session is None)
-        assert a.strip is None and "nbs-cast" not in window.recordings
+        assert a.strip is None and slug not in window.recordings
         assert b.screen.original is None
     finally:
         window.show(a)
@@ -203,7 +238,7 @@ def main():
         window = Suite(local=True)
         window.report_callback_exception = lambda _, error, tb: errors.append(error)
         try:
-            for check in (messages, transfer, share, cast):
+            for check in (messages, transfer, share, cast, remote):
                 check(window, Path(temp))
                 window.update()
                 if errors:

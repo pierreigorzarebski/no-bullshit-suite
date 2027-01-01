@@ -1,5 +1,6 @@
 """SQLite is owned by the UI thread. The socket worker only handles packets."""
 
+import json
 import re
 import select
 import sqlite3
@@ -7,7 +8,8 @@ import time
 import uuid
 from queue import Empty, Queue
 
-from pairing import receive, send
+from media_link import CAPABILITY, MAX_VIDEO
+from pairing import frame, receive, send, send_frame
 
 SELF = "self"
 SERVICE = "nbs-nerdz/1"
@@ -139,6 +141,11 @@ class Conversation:
     def __init__(self, name):
         self.name = nickname(name)
         self.outbox = Queue()
+        self.media = None
+        self.can_call = False
+
+    def signal(self, token, action):
+        self.outbox.put({"type": "call", "id": token, "action": action})
 
     def post(self, token, text):
         self.outbox.put({"type": "message", "id": token, "text": clean(text, 6000)})
@@ -149,8 +156,10 @@ class Conversation:
     def run(self, session):
         sock = session.sock
         sock.settimeout(12)
-        send(sock, name=self.name)
-        session.emit("online", nickname(receive(sock).get("name")))
+        send(sock, name=self.name, feature=CAPABILITY)
+        hello = receive(sock)
+        self.can_call = hello.get("feature") == CAPABILITY
+        session.emit("online", nickname(hello.get("name")))
         last_in = last_out = time.monotonic()
         while True:
             session.check()
@@ -165,10 +174,28 @@ class Conversation:
                 last_out = time.monotonic()
             if time.monotonic() - last_in > 65:
                 raise TimeoutError("Connection timed out.")
-            if not sock.pending() and not select.select([sock], [], [], 0.08)[0]:
+            live = self.media
+            if live:
+                live.send(sock, send_frame)
+            if (
+                not sock.pending()
+                and not select.select([sock], [], [], 0.008 if live else 0.06)[0]
+            ):
                 continue
-            data = receive(sock)
+            raw = frame(sock, MAX_VIDEO + 34)
             last_in = time.monotonic()
+            if raw[:1] == b"!":
+                if active := self.media:
+                    active.receive(raw)
+                continue
+            if len(raw) > 65536:
+                raise ValueError("Chat packet too large.")
+            try:
+                data = json.loads(raw.decode("utf-8"))
+            except RecursionError as exc:
+                raise ValueError("Invalid chat packet.") from exc
+            if not isinstance(data, dict):
+                raise ValueError("Invalid chat packet.")  # noqa: TRY004 - invalid wire data
             kind = data.get("type")
             if kind == "ping":
                 continue
@@ -177,6 +204,12 @@ class Conversation:
                 raise ValueError("Invalid message reference.")
             if kind == "message":
                 session.emit("message", (token, clean(data.get("text"), 6000)))
+            elif (
+                kind == "call"
+                and self.can_call
+                and data.get("action") in ("invite", "answer", "end", "decline")
+            ):
+                session.emit("call", (token, data["action"]))
             elif kind == "saved":
                 session.emit("saved", token)
             else:

@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-taskbar",
+  "name": "Taskbar",
+  "version": "0.1.0",
+  "summary": "Keep a companion bar for open windows."
+}

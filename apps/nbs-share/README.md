@@ -2,7 +2,7 @@
 
 Give a phone or another computer temporary, read-only access to the files listed in the panel.
 
-[Windows download](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.8.1/nbs-share.exe) · [Python archive](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.8.1/nbs-share.pyz) · [Checksums and release notes](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.8.1)
+[Windows download](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.9.0/nbs-share.exe) · [Python archive](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.9.0/nbs-share.pyz) · [Checksums and release notes](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.9.0)
 
 ![NBS Share on Windows](preview.png)
 

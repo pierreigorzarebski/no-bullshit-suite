@@ -1,6 +1,6 @@
 # Project journal
 
-A project earns **tested** after its checks pass locally, **pushed** after the remote commit is verified and **released** after the public assets are checked. The [roadmap](ROADMAP.md) includes ideas that have no code yet.
+A project earns **tested** after its checks pass locally, **pushed** after the remote commit is verified and **released** after the public assets are checked. The [roadmap](ROADMAP.md) keeps the original build order and the two skipped items.
 
 ## 2026-12-31 · Foundation
 
@@ -209,3 +209,13 @@ Next on the [roadmap](ROADMAP.md) are **Sync**, **Webcam** and **Cast**.
 - Verified all 27 tool headings from the public Python archives and tested the notification icon. Repeated the four connection workflows and a native Windows capture session using the published Cast archive on loopback.
 
 Next on the [roadmap](ROADMAP.md) is **31. Call** in Nerdz Messenger.
+
+## 2027-01-01 · Roadmap 31–48 and polish
+
+- Built [Call](apps/nbs-nerdz#calls) into Nerdz Messenger and added [Remote](apps/nbs-remote) · [Download](apps/nbs-download) · [Reader](apps/nbs-reader) · [Notes](apps/nbs-notes) · [Board](apps/nbs-board) · [Translate](apps/nbs-translate) · [Calendar](apps/nbs-calendar) · [Clipboard](apps/nbs-clipboard) · [Focus](apps/nbs-focus) · [Launcher](apps/nbs-launcher) · [Monitor](apps/nbs-monitor) · [Network](apps/nbs-network) · [Windows](apps/nbs-windows) · [Defaults](apps/nbs-defaults) · [Install](apps/nbs-install) · [Uninstall](apps/nbs-uninstall) · [Taskbar](apps/nbs-taskbar). This brings the library to 44 tools. Sync and Webcam stay skipped.
+- Kept a single installation, shortcut and notification icon. Added library pins and search terms for common tasks. Captured light and dark screenshots using fictional contacts, notes, windows and package lists.
+- Connected two disposable profiles over loopback. Compared pairing codes, declined and answered calls, carried generated PCM and JPEG frames over the chat connection, then returned to chat. Verified Cast and Remote pause and stop. In Remote the helper sends only a pointer location or short text. No remote keystrokes or commands are supported.
+- Exercised a local HTTP server for interrupted downloads, transferred Markdown cards to Learn, reopened PDF highlights and a board, and translated English and French with both checksum-pinned packs. Checked ICS files and simulated CalDAV import and publishing. Live CalDAV accounts and real A/V devices remain untested.
+- Tested the temporary window mover and restored its exact rectangle. Read Windows app-usage totals and searched WinGet, reviewed a package and listed upgrades without installing or removing software. Simulated the WinGet change command, protected menu entries and clipboard exclusions. Opened and dismissed the companion bar. Explorer stays responsible for the shell. Replacing it would need separate crash recovery and rollback testing.
+- Fixed a Windows packager name collision in Notes. Kept the ZXing and NumPy runtime DLL in both wheel-specific directories after the combined executable caught a problem that individual builds missed. Verified fresh hash-locked Python environments for Translate, Nerdz, Network, Reader and Remote. Added [panel workflow checks](tools/check_panels.py) and shared-module drift checks.
+- **Tested locally** · Passed 242 tests across 45 projects, the native test-window capture and pointer checks, the paired loopback sessions and the panel workflows. Verified one temporary Windows shortcut, all 44 embedded tools and all 44 cached Python archives. Started the installed library normally, closed it and verified cleanup. Checked 348 local Markdown links and both desktop design themes at five viewport widths.

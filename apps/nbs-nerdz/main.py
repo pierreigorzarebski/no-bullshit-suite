@@ -5,6 +5,7 @@ import tkinter as tk
 from queue import Empty
 from tkinter import messagebox, simpledialog, ttk
 
+from calls import Call
 from conversations import SELF, SERVICE, Conversation, Inbox, nickname
 from desktop import FONT, Window, button, colors, data_directory, entry, label, row
 from lan import endpoint, interfaces
@@ -22,6 +23,7 @@ class NerdzMessenger(Window):
         self.contacts = self.db.chats()
         self.history = []
         self.online = {}
+        self.active_call = None
         self.links = {}
         self.last_error = ""
         self.pending = None
@@ -116,7 +118,9 @@ class NerdzMessenger(Window):
         self.more = self.action(top, "more", self.options)
         self.favorite = self.action(top, "star", self.favorites)
         self.action(top, "search", self.find)
+        self.phone = button(top, "Call", self.dial)
         names = tk.Frame(top, bg=colors.surface)
+        self.names = names
         names.pack(side="left", fill="x", expand=True)
         self.heading_label = label(names, size=13, bold=True, anchor="w")
         self.heading_label.pack(fill="x")
@@ -213,6 +217,10 @@ class NerdzMessenger(Window):
         self.threads.paint()
         self.face.delete("all")
         live = self.peer in self.online
+        if live and getattr(self.links.get(self.online[self.peer]), "can_call", False):
+            self.phone.pack(side="right", before=self.names, padx=6)
+        else:
+            self.phone.pack_forget()
         avatar(
             self.face,
             self.peer,
@@ -241,6 +249,8 @@ class NerdzMessenger(Window):
             self.db.draft(self.peer, self.pad.get("1.0", "end-1c"))
 
     def select(self, peer):
+        if self.active_call:
+            return
         if self.pending:
             self.notice("Finish or cancel pairing before switching chats.")
             return
@@ -270,7 +280,7 @@ class NerdzMessenger(Window):
             self.pad.focus_set()
 
     def find(self):
-        if self.dialog.winfo_manager():
+        if self.active_call or self.dialog.winfo_manager():
             return
         if self.lookup.winfo_manager():
             self.lookup.pack_forget()
@@ -425,8 +435,26 @@ class NerdzMessenger(Window):
         else:
             self.status.set(text)
 
+    def dial(self):
+        session = self.online.get(self.peer)
+        if session and not self.active_call and self.links[session].can_call:
+            self.active_call = Call(self, session)
+
+    def call_event(self, session, token, action):
+        current = self.active_call
+        if action == "invite":
+            if current or self.pending:
+                self.links[session].signal(token, "decline")
+                return
+            self.active_call = Call(self, session, token)
+        elif current and current.session is session and current.token == token:
+            if action == "answer" and not current.incoming:
+                current.answer()
+            elif action in ("decline", "end"):
+                current.end(False)
+
     def pair(self):
-        if self.pending:
+        if self.pending or self.active_call:
             return
         self.stage(
             "Pair a device",
@@ -533,6 +561,8 @@ class NerdzMessenger(Window):
             self.pending = None
             self.db.contact(peer, value)
             self.select(peer)
+        elif kind == "call":
+            self.call_event(session, *value)
         elif kind == "message":
             token, text = value
             self.db.append(
@@ -541,6 +571,7 @@ class NerdzMessenger(Window):
                 token,
                 unread=peer != self.peer
                 or not self.winfo_ismapped()
+                or bool(self.active_call)
                 or bool(self.dialog.winfo_manager()),
             )
             self.links[session].acknowledge(token)
@@ -554,6 +585,8 @@ class NerdzMessenger(Window):
             if session is self.pending or peer == self.peer:
                 self.notice(value)
         elif kind == "closed":
+            if self.active_call and self.active_call.session is session:
+                self.active_call.end(False)
             self.links.pop(session, None)
             if session is self.pending:
                 self.pending = None
@@ -587,6 +620,8 @@ class NerdzMessenger(Window):
         self.after(90, self.poll)
 
     def close(self):
+        if self.active_call:
+            self.active_call.end()
         for session in self.links:
             session.stop()
         self.save_draft()

@@ -1,6 +1,6 @@
 {
   "slug": "nbs-nerdz",
   "name": "Nerdz Messenger",
-  "version": "0.1.0",
-  "summary": "Pair for local chat or save notes to yourself."
+  "version": "0.2.0",
+  "summary": "Chat, call and share a screen with a peer."
 }

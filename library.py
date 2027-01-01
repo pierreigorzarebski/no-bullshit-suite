@@ -1,6 +1,7 @@
 """Search, navigation and active-tool lifetime for the NBS desktop."""
 
 import logging
+import tempfile
 import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox, ttk
@@ -9,7 +10,7 @@ import hosted
 from artwork import ICON
 from catalog_icons import ICONS
 from delivery import catalog
-from desktop import Window, button, colors, entry, label, row
+from desktop import BASE, Window, button, colors, entry, label, row
 from drops import enable_drops
 
 GROUPS = {
@@ -26,8 +27,45 @@ GROUPS = {
         "player",
         "screenshot",
     },
-    "Connections": {"cast", "nerdz", "transfer", "share"},
-    "Personal": {"learn", "subscriptions", "timer"},
+    "Connections": {"remote", "download", "cast", "nerdz", "transfer", "share"},
+    "Workspace": {"board", "notes", "reader", "translate"},
+    "Windows": {
+        "defaults",
+        "install",
+        "launcher",
+        "monitor",
+        "network",
+        "taskbar",
+        "uninstall",
+        "windows",
+    },
+    "Personal": {"calendar", "clipboard", "focus", "learn", "subscriptions", "timer"},
+}
+
+# Search the language people use for a job, even when it isn't in a card's title.
+KEYWORDS = {
+    "board": "whiteboard diagram flowchart draw",
+    "calendar": "tasks reminders ics caldav",
+    "clipboard": "copy paste snippets",
+    "defaults": "context menu startup file associations",
+    "download": "bandwidth limit http",
+    "focus": "distractions schedule",
+    "install": "winget install update upgrade",
+    "launcher": "calculator math units",
+    "learn": "spaced repetition memorization flashcards",
+    "monitor": "cpu ram task manager memory",
+    "mpx-capture": "screen recorder browser system sound",
+    "nerdz": "call audio video conversation local messages",
+    "network": "traffic bandwidth wifi usage",
+    "notes": "markdown backlinks",
+    "player": "mp3 mp4 music video",
+    "reader": "books epub cbz pdf comics",
+    "remote": "desktop assistance support help pointer",
+    "screenshot": "long full page scrolling capture",
+    "taskbar": "pins dock",
+    "translate": "language translation ocr",
+    "uninstall": "winget remove leftovers",
+    "windows": "snap monitor layouts display tiling",
 }
 
 
@@ -37,6 +75,11 @@ class Suite(Window):
         super().__init__("No Bullshit Suite", "v" + items[0].release, 1140, 934)
         self.local = local
         self.apps = {a.slug: a for a in items}
+        self.pin_file = BASE / "pinned-tools.txt"
+        try:
+            self.pinned = set(self.pin_file.read_text(encoding="utf-8").splitlines())
+        except (OSError, UnicodeError):
+            self.pinned = set()
         self.views = {}
         self.active = None
         self.listening = set()
@@ -76,7 +119,7 @@ class Suite(Window):
             filters,
             state="readonly",
             textvariable=self.group,
-            values=["All tools", *GROUPS],
+            values=["All tools", "Pinned", *GROUPS],
             width=15,
         )
         group.pack(side="right", ipady=5)
@@ -102,6 +145,7 @@ class Suite(Window):
             self.measure()
 
         self.cards = {}
+        self.card_titles = {}
         self.descriptions = []
         self.empty = label(
             self.grid_area,
@@ -123,6 +167,7 @@ class Suite(Window):
             content = tk.Frame(card, bg=colors.surface)
             content.pack(side="left", fill="x", expand=True, pady=5, padx=(0, 10))
             title = label(content, app.name, 12, bold=True)
+            self.card_titles[slug] = title
             title.pack(anchor="w")
             detail = label(
                 content,
@@ -136,7 +181,9 @@ class Suite(Window):
             self.descriptions.append(detail)
             for widget in (card, icon, content, title, detail):
                 widget.configure(cursor="hand2")
+                widget.bind("<Button-3>", lambda e, s=slug: self.menu(e, s))
                 widget.bind("<Button-1>", lambda _, s=slug: self.open(s))
+            card.bind("<Shift-F10>", lambda e, s=slug: self.menu(e, s))
             card.bind("<Return>", lambda _, s=slug: self.open(s))
             card.bind("<space>", lambda _, s=slug: self.open(s))
             card.bind(
@@ -176,15 +223,61 @@ class Suite(Window):
         self.group.set("All tools")
         self.search.focus_set()
 
+    def menu(self, event, slug):
+        menu = tk.Menu(self, tearoff=False)
+        menu.add_command(label="Open", command=lambda: self.open(slug))
+        menu.add_command(
+            label="Unpin" if slug in self.pinned else "Pin to library",
+            command=lambda: self.pin(slug),
+        )
+        try:
+            menu.tk_popup(event.x_root, event.y_root)
+        finally:
+            menu.grab_release()
+            menu.destroy()
+
+    def pin(self, slug):
+        chosen = self.pinned ^ {slug}
+        try:
+            self.pin_file.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=self.pin_file.parent) as temp:
+                path = Path(temp) / "pins"
+                path.write_text("\n".join(sorted(chosen)), encoding="utf-8")
+                path.replace(self.pin_file)
+        except OSError as exc:
+            messagebox.showerror("Could not save pins", str(exc), parent=self)
+            return
+        self.pinned = chosen
+        if self.active is None:
+            self.filter()
+        else:
+            self.pin_button.configure(text="Unpin" if slug in chosen else "Pin")
+
     def filter(self, *_):
         words = self.query.get().casefold().split()
         group = GROUPS.get(self.group.get())
         self.results = []
-        for slug, app in self.apps.items():
-            haystack = f"{app.name} {app.summary} {slug}".casefold()
+        pinned_only = self.group.get() == "Pinned"
+
+        def priority(item):
+            key, tool = item
+            name = tool.name.casefold()
+            return (
+                name != " ".join(words),
+                not name.startswith(" ".join(words)),
+                key not in self.pinned,
+            )
+
+        for slug, app in sorted(self.apps.items(), key=priority):
+            self.card_titles[slug].configure(
+                text=("★  " if slug in self.pinned else "") + app.name
+            )
+            haystack = f"{app.name} {app.summary} {slug} {KEYWORDS.get(slug[4:], '')}".casefold()
             card = self.cards[slug]
-            if (group is None or slug[4:] in group) and all(
-                word in haystack for word in words
+            if (
+                (not pinned_only or slug in self.pinned)
+                and (group is None or slug[4:] in group)
+                and all(word in haystack for word in words)
             ):
                 index = len(self.results)
                 card.grid(
@@ -200,10 +293,15 @@ class Suite(Window):
         if self.results:
             self.empty.grid_forget()
         else:
+            self.empty.configure(
+                text="Use Pin inside a tool to keep it at the top of your library."
+                if pinned_only and not self.pinned
+                else "No tools match. Try a different name or category."
+            )
             self.empty.grid(row=0, column=0, columnspan=3, pady=26)
         self.count.configure(
             text=f"{len(self.results)} of {len(self.apps)} tools"
-            if words or group
+            if words or group or pinned_only
             else f"{len(self.apps)} tools"
         )
         self.canvas.yview_moveto(0)
@@ -226,6 +324,15 @@ class Suite(Window):
             button(self.nav, "←  Library", self.home).pack(side="left", padx=(0, 16))
             self.tool_heading = label(self.nav, view.suite_heading, 16, bold=True)
             self.tool_heading.pack(side="left")
+            slug = next((k for k, v in self.views.items() if v is view), None)
+            if slug:
+                self.pin_button = button(
+                    self.nav,
+                    "Unpin" if slug in self.pinned else "Pin",
+                    lambda: self.pin(slug),
+                )
+                self.pin_button.configure(padx=10)
+                self.pin_button.pack(side="left", padx=12)
             button(self.nav, "Close tool", self.close_active).pack(side="right")
             self.title(view.window_caption)
         else:
@@ -269,7 +376,14 @@ class Suite(Window):
 
     def update_recordings(self):
         """Keep recording and screen sharing controls reachable across tool views."""
-        markers = ("REC ", "CAST ")
+        indicators = {
+            "CAST ": "Sharing screen",
+            "CALL ": "Nerdz call",
+            "CLIP ": "Clipboard on",
+            "FOCUS ": "Focus",
+            "REC ": "Recording",
+        }
+        markers = tuple(indicators)
         for slug, control in list(self.recordings.items()):
             if slug not in self.views or not self.views[slug].window_caption.startswith(
                 markers
@@ -280,9 +394,12 @@ class Suite(Window):
             if view.window_caption.startswith(markers) and slug not in self.recordings:
                 control = button(
                     self.theme_button.master,
-                    "● Sharing screen"
-                    if view.window_caption.startswith("CAST ")
-                    else "● REC  " + self.apps[slug].name,
+                    "● "
+                    + next(
+                        text
+                        for marker, text in indicators.items()
+                        if view.window_caption.startswith(marker)
+                    ),
                     lambda item=slug: self.open(item),
                     primary=True,
                 )

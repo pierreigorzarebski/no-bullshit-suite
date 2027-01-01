@@ -1,7 +1,7 @@
 {
   "owner": "pierreigorzarebski",
   "repository": "no-bullshit-suite",
-  "release": "0.8.1",
+  "release": "0.9.0",
   "apps": [
     {
       "slug": "nbs-audio",
@@ -20,12 +20,36 @@
       "pyz": "9c527a8ec78c43c7ee1c5301dcfcccac613c99c1b4f3fc82f1974a6631914ee4"
     },
     {
+      "slug": "nbs-board",
+      "name": "Board",
+      "version": "0.1.0",
+      "summary": "Sketch and connect ideas on an open canvas.",
+      "exe": "1a50a8d339696c8469f68f277565bb2bd1fe067ec681edd76426896df18abc3d",
+      "pyz": "f297e002f1753498c3e344ad4472b49d75bc3b141649e2dba3830af9da0632b6"
+    },
+    {
+      "slug": "nbs-calendar",
+      "name": "Calendar",
+      "version": "0.1.0",
+      "summary": "Plan events and set local reminders.",
+      "exe": "167dc5826cbbbeefb16705d7f00076ec5fe1107e17a8357e2976fee9ce7f37f3",
+      "pyz": "b2689389df1f4c8c910c6f9bbcea10e560adbc0d3a52bfc3e4144379e3a0c725"
+    },
+    {
       "slug": "nbs-cast",
       "name": "Cast",
       "version": "0.1.0",
       "summary": "Mirror a window, region or display over a LAN.",
       "exe": "d1e9d3fd4418dafe9996e0073dc2c03ea49b2f13e28658d6c69b70a20ab33192",
       "pyz": "c3c85030163292655da1fd8d8b7738ccfce85100f1bfbc5ee454ccc97904514d"
+    },
+    {
+      "slug": "nbs-clipboard",
+      "name": "Clipboard",
+      "version": "0.1.0",
+      "summary": "Keep an optional text history and snippets.",
+      "exe": "5fbf948796d4be24a2a7c9d05f71eaa4c17e1d3f992be3a4c155402734019d5d",
+      "pyz": "90e6c34376705f277cce320d460833298c52aaf9a51054ff1840dbc7728e9f07"
     },
     {
       "slug": "nbs-compress",
@@ -52,6 +76,14 @@
       "pyz": "29efdb202ae221269db2ec25997c407b7a416d739e02d17899d35b4392e9e8ce"
     },
     {
+      "slug": "nbs-defaults",
+      "name": "Defaults",
+      "version": "0.1.0",
+      "summary": "Manage file associations and startup choices.",
+      "exe": "88cb0a5dec4992f70ff16277182b65ae4e8ed0153a98fd05492ed63ffb5904d3",
+      "pyz": "014b5397cfbac896598e54bb75bbd9d4cb1a7b4cedd42a03de237d7008b5e717"
+    },
+    {
       "slug": "nbs-dictate",
       "name": "Dictate",
       "version": "0.1.0",
@@ -68,12 +100,28 @@
       "pyz": "362bbc74d1ea24e9220788b4688641d844df4ba958fd19a82a744bf931161946"
     },
     {
+      "slug": "nbs-download",
+      "name": "Download",
+      "version": "0.1.0",
+      "summary": "Queue, pause and resume downloads.",
+      "exe": "6a271de876e324734091688041ce39ee7b5995c903b82dddd8f0ab1bd2a7d2b4",
+      "pyz": "a82a54d001a437dbf93c407f3e870fda685388c581afe07513f9cdcf21fd293b"
+    },
+    {
       "slug": "nbs-explorer",
       "name": "Explorer",
       "version": "0.1.1",
       "summary": "Browse folders in tabs and manage files.",
       "exe": "af533dbc946dd1c6cd889e53936ff026fd450cd9fd95534ffd42f3f00fa6b4e5",
       "pyz": "d54758bce071bd0567d31e494cf9977234fd9662c94414a0b8c969d9765e10d8"
+    },
+    {
+      "slug": "nbs-focus",
+      "name": "Focus",
+      "version": "0.1.0",
+      "summary": "Schedule focus blocks with a quick override.",
+      "exe": "f69767dbe1e2d208d8b95a78d043b4d7d5b7176b70c71664dfa889c6ffcb7bb0",
+      "pyz": "843ce3c2ca24e386279d256cd5aa6581930ad857fce5f53c24d09abe7a97eec8"
     },
     {
       "slug": "nbs-gif",
@@ -92,6 +140,22 @@
       "pyz": "bcd6c03c93481a0e751871b41b4052e945b6a03655f54c4e3aca6ea134e77a58"
     },
     {
+      "slug": "nbs-install",
+      "name": "Install",
+      "version": "0.1.0",
+      "summary": "Browse packages and review available updates.",
+      "exe": "df97fdc39a3dc92cbd24b5e8c2f725b813c2d62d1ddeaa65369ee7d2048f72d1",
+      "pyz": "234960e51cda1c70c29b0910f02d6f98fbdb03694365785c48ad88d6b67b3dfc"
+    },
+    {
+      "slug": "nbs-launcher",
+      "name": "Launcher",
+      "version": "0.1.0",
+      "summary": "Open apps, calculate and convert units.",
+      "exe": "9a81c38f44e5011cc94ba503d4b82dd1004eb3f2459f3b604a1ee86d17c69368",
+      "pyz": "6fbab517bf226f783d4a6beb71765987c5d69fe3e822cb848a8d709183792fa0"
+    },
+    {
       "slug": "nbs-learn",
       "name": "Learn",
       "version": "0.1.2",
@@ -108,12 +172,36 @@
       "pyz": "218e6d36cd094c2f60a915429a4c31c4ebdd54e6df7b42ae358d9121c9a57d99"
     },
     {
+      "slug": "nbs-monitor",
+      "name": "Monitor",
+      "version": "0.1.0",
+      "summary": "See resource history and running apps.",
+      "exe": "f0c0b2109aae100f0ad578dd6fb651833dc80473b027571e574d0ccd2263519a",
+      "pyz": "c16d912543fb603a059a38e9bcce3cafefe3b30a0360124cbed0f7692d05426e"
+    },
+    {
       "slug": "nbs-nerdz",
       "name": "Nerdz Messenger",
+      "version": "0.2.0",
+      "summary": "Chat, call and share a screen with a peer.",
+      "exe": "7211276902c057bb81ea9c09ec698da3de9c28b8ca6f610fd9d00d80e6527f6d",
+      "pyz": "0c4c4c6d9ee481c4701dfcd1da531fc7a395f1838e5ffdc594510335b4b71895"
+    },
+    {
+      "slug": "nbs-network",
+      "name": "Network",
       "version": "0.1.0",
-      "summary": "Pair for local chat or save notes to yourself.",
-      "exe": "123f0bae1a9829734abb4c1146ba25651e139e7a72999467580a36e1e21ac9ee",
-      "pyz": "568f150609d1985229246d7c6910a4738d1c050f9e63e791ea5a9ce506b9d0f1"
+      "summary": "Review network use and connection controls.",
+      "exe": "4255d5c4232efda20c0d419894e3e7dab7e21d872b9a66f1fc295bb575105087",
+      "pyz": "c5ecaf93cad51d249d76d9c76a89777d9d1e731a4952cd4734cf3d47e0b11fd4"
+    },
+    {
+      "slug": "nbs-notes",
+      "name": "Notes",
+      "version": "0.1.0",
+      "summary": "Write Markdown, link notes and create cards.",
+      "exe": "42870fcfdfc84ef61b6fe62fbfcd6d95de967b485279ea8fcb2c0f7282cf4779",
+      "pyz": "5452e1163bddc782ceb564f067ca8ff5ccbdcc7bd7f8f5f83284cf718c00d46a"
     },
     {
       "slug": "nbs-ocr",
@@ -146,6 +234,22 @@
       "summary": "Create and read static QR codes offline.",
       "exe": "ff972bb42d70bf4db2f103ae4da60560798721f364aa3d055c2c7947a18a2ba2",
       "pyz": "71a44f24142f2aae786f295f59ea3caa82743ae71d43d943ef5cdb72bd93c1e0"
+    },
+    {
+      "slug": "nbs-reader",
+      "name": "Reader",
+      "version": "0.1.0",
+      "summary": "Read books and comics, bookmark and highlight.",
+      "exe": "c186014bfaa8b9b64ebf21ea9ba388179fc0dd0edaf0bed4c17b2495a73d814d",
+      "pyz": "5002ca3ce0d63f6d7b6f1324869c711c4bcd59d7ac4bc5c7f093106923b737af"
+    },
+    {
+      "slug": "nbs-remote",
+      "name": "Remote",
+      "version": "0.1.0",
+      "summary": "Guide a paired screen with a pointer and notes.",
+      "exe": "37d49805d367f9fe3ffb321e4a926a1b7b470836e04278560ced64242a2b017d",
+      "pyz": "3ce693ecaa2e666350ebc74f04f3997104e756479cfac8102398ceef39e8b6c2"
     },
     {
       "slug": "nbs-rename",
@@ -196,6 +300,14 @@
       "pyz": "06060ec38effc19923be4a39d4f105ad3b5e7b8ca4cafc9b71491272305649e9"
     },
     {
+      "slug": "nbs-taskbar",
+      "name": "Taskbar",
+      "version": "0.1.0",
+      "summary": "Keep a companion bar for open windows.",
+      "exe": "4f49a993badbd4c1d3d36d0768aa1dd2ec5958683445aed35f9f7e7278225eb5",
+      "pyz": "789884f313ac64d98fb369cba22162ef04103ec56ea583ce3274c8bc5158a35d"
+    },
+    {
       "slug": "nbs-text",
       "name": "Text",
       "version": "0.1.1",
@@ -218,6 +330,30 @@
       "summary": "Turn speech into text and timed subtitles.",
       "exe": "52ed5f2e745e2f8b6fe63b042824553c71cbe1711dd807a823f823b487574d8a",
       "pyz": "969de32c9af11445ccb15d94c5ce2b753dc94678bb3efc47b290535eeb04aeb3"
+    },
+    {
+      "slug": "nbs-translate",
+      "name": "Translate",
+      "version": "0.1.0",
+      "summary": "Translate text or a screen selection offline.",
+      "exe": "c368bc51618fda27908151ed7013cbedad11c486254c3f84f734fa64a57d9c22",
+      "pyz": "5a7c3b58dda4399b7dd7bd7f09cb3f5bde742fd4ab7ab95ae6aa932e6871b8df"
+    },
+    {
+      "slug": "nbs-uninstall",
+      "name": "Uninstall",
+      "version": "0.1.0",
+      "summary": "Remove software and inspect leftovers.",
+      "exe": "9514037adba6bed61aae3c6cc3ecd17ae7a718b0900910ed82038b832d1877c4",
+      "pyz": "18358f9765755b8c13447594174ee0c5d8eeeefa68d3d7f8b72f6eb87fb8c7a2"
+    },
+    {
+      "slug": "nbs-windows",
+      "name": "Windows",
+      "version": "0.1.0",
+      "summary": "Tile windows, save and restore layouts.",
+      "exe": "7e3cebf2447734a1c1990556342928ee134dd6879ecfda67d66d747a148564e3",
+      "pyz": "a3e9d863ba1b34b6bb647c2a398e807f411cc63cc02d866165c6812e415b8741"
     }
   ]
 }

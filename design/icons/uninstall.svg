@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>NBS Uninstall</title>
+  <path fill="#FFDA32" d="M8 0h44l12 12v44a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z"/>
+  <g fill="none" stroke="#17191B" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5">
+    <path d="M12 19h40m-34 0 3 34h22l3-34M25 19v-8h14v8M28 29v14m8-14v14"/>
+  </g>
+</svg>

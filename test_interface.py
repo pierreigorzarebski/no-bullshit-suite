@@ -12,6 +12,30 @@ from library import Suite
 
 
 class InterfaceTests(unittest.TestCase):
+    def test_pins_and_search_priority(self):
+        with tempfile.TemporaryDirectory() as temp, patch("library.BASE", Path(temp)):
+            window = Suite(local=True)
+            window.pin("nbs-translate")
+            self.assertEqual(window.results[0], "nbs-translate")
+            window.destroy()
+            window = Suite(local=True)
+            self.addCleanup(window.destroy)
+            window.group.set("Pinned")
+            self.assertEqual(window.results, ["nbs-translate"])
+            window.open("nbs-translate")
+            window.pin_button.invoke()
+            window.home()
+            self.assertFalse(window.results)
+            window.clear()
+            for query, first in [
+                ("text", "text"),
+                ("calculator", "launcher"),
+                ("epub", "reader"),
+                ("video call", "nerdz"),
+            ]:
+                window.query.set(query)
+                self.assertEqual(window.results[0], "nbs-" + first)
+
     def test_library_restores_the_same_view_and_detaches_shortcuts(self):
         window = Suite(local=True)
         self.addCleanup(window.destroy)

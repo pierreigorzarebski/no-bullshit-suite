@@ -28,13 +28,14 @@ def main():
                     check=True,
                     timeout=180,
                 )
-        subprocess.run(
-            [sys.executable, ROOT / "tools" / "check_lan.py"],
-            cwd=ROOT,
-            env=env,
-            check=True,
-            timeout=100,
-        )
+        for script in ("check_lan.py", "check_panels.py"):
+            subprocess.run(
+                [sys.executable, ROOT / "tools" / script],
+                cwd=ROOT,
+                env=env,
+                check=True,
+                timeout=100,
+            )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-windows",
+  "name": "Windows",
+  "version": "0.1.0",
+  "summary": "Tile windows, save and restore layouts."
+}

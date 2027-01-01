@@ -13,6 +13,44 @@ ROOT = Path(__file__).resolve().parent
 class CollectionTests(unittest.TestCase):
     def test_shared_modules_stay_in_sync(self):
         for module, first, second in (
+            *(
+                ("kit.py", "download", other)
+                for other in [
+                    "reader",
+                    "notes",
+                    "board",
+                    "translate",
+                    "calendar",
+                    "clipboard",
+                    "focus",
+                    "launcher",
+                    "monitor",
+                    "network",
+                    "windows",
+                    "defaults",
+                    "install",
+                    "uninstall",
+                    "taskbar",
+                ]
+            ),
+            *(
+                (module, "cast", tool)
+                for module in ("source.py", "frames.py", "screen.py", "display.py")
+                for tool in ("remote", "nerdz")
+            ),
+            *((module, "cast", "remote") for module in ("lan.py", "pairing.py")),
+            *(
+                (module, "ocr", "translate")
+                for module in ("screen.py", "recognize.py", "raster.py")
+            ),
+            ("raster.py", "ocr", "reader"),
+            ("cards.py", "learn", "notes"),
+            ("engine.py", "mpx-capture", "nerdz"),
+            ("metrics.py", "monitor", "network"),
+            ("foreground.py", "focus", "clipboard"),
+            ("surfaces.py", "windows", "taskbar"),
+            ("package_panel.py", "install", "uninstall"),
+            ("packages_local.py", "install", "uninstall"),
             ("screen.py", "mpx-capture", "cast"),
             ("frames.py", "mpx-capture", "cast"),
             ("lan.py", "nerdz", "cast"),

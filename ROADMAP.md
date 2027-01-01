@@ -1,6 +1,6 @@
 # Build order
 
-The [journal](JOURNAL.md) records deliveries. This is a backlog, not a feature list for the current release. Each numbered entry is a project or a feature of the named project.
+The [journal](JOURNAL.md) records deliveries. Each numbered entry is a project or a feature of the named project. The [library](README.md) lists the available downloads and limits.
 
 **Released in v0.1.0** · [Suite](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.1.0) · [Learn](apps/nbs-learn) · [Rename](apps/nbs-rename) · [Text](apps/nbs-text)
 
@@ -20,7 +20,9 @@ The [journal](JOURNAL.md) records deliveries. This is a backlog, not a feature l
 
 **Fixed in v0.8.1** · Cast and Share navigation titles.
 
-**Next** · 31. Call in Nerdz Messenger. Items 1–27 and 30 have initial releases. Sync and Webcam are skipped. The original numbers stay in place for links from the journal.
+**Added in v0.9.0** · [Call in Nerdz](apps/nbs-nerdz#calls) · [Remote](apps/nbs-remote) · [Download](apps/nbs-download) · [Reader](apps/nbs-reader) · [Notes](apps/nbs-notes) · [Board](apps/nbs-board) · [Translate](apps/nbs-translate) · [Calendar](apps/nbs-calendar) · [Clipboard](apps/nbs-clipboard) · [Focus](apps/nbs-focus) · [Launcher](apps/nbs-launcher) · [Monitor](apps/nbs-monitor) · [Network](apps/nbs-network) · [Windows](apps/nbs-windows) · [Defaults](apps/nbs-defaults) · [Install](apps/nbs-install) · [Uninstall](apps/nbs-uninstall) · [Taskbar](apps/nbs-taskbar)
+
+**Status** · Entries 1–27 and 30–48 have first implementations. Sync and Webcam stay skipped. The original numbers remain for journal links. Remote offers attended guidance with a pointer and text. Taskbar is an optional companion, leaving Explorer in place.
 
 ## 1 · Ship the first desktop tools
 

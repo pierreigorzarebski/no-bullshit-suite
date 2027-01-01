@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>NBS Translate</title>
+  <path fill="#FFDA32" d="M8 0h44l12 12v44a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z"/>
+  <g fill="none" stroke="#17191B" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5">
+    <path d="M9 16h26M22 10v6m7 0Q26 33 10 39m5-15q6 10 16 13m0 16 11-27 11 27M35 44h14"/>
+  </g>
+</svg>

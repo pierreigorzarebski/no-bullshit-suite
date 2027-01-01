@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-uninstall",
+  "name": "Uninstall",
+  "version": "0.1.0",
+  "summary": "Remove software and inspect leftovers."
+}

@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-clipboard",
+  "name": "Clipboard",
+  "version": "0.1.0",
+  "summary": "Keep an optional text history and snippets."
+}

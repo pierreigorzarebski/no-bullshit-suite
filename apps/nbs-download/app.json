@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-download",
+  "name": "Download",
+  "version": "0.1.0",
+  "summary": "Queue, pause and resume downloads."
+}

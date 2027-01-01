@@ -7,6 +7,7 @@ Pass the suite last so its installer contains the updated catalog.
 import argparse
 import ast
 import hashlib
+import importlib.util
 import json
 import os
 import subprocess
@@ -65,6 +66,11 @@ def bundle_features():
         "pyaudiowpatch",
         "zxingcpp",
         "cryptography",
+        "psutil",
+        "ctranslate2",
+        "sentencepiece",
+        "numpy",
+        "yaml",
     }
     modules = set()
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
@@ -135,6 +141,15 @@ def build(repo):
             package = line.split("==")[0].strip()
             if package:
                 extra.extend(["--copy-metadata", package])
+            if package == "zxing-cpp":
+                # NumPy and ZXing can ship an identically named C++ runtime.
+                # Preserve the second wheel's own DLL directory in the combined EXE.
+                spec = importlib.util.find_spec("zxingcpp")
+                libs = Path(spec.origin).parents[1] / "zxing_cpp.libs"
+                for binary in libs.glob("*.dll"):
+                    extra.extend(["--add-binary", f"{binary}:zxing_cpp.libs"])
+            if package == "ctranslate2":
+                extra.extend(["--collect-binaries", package])
             if package == "pypdfium2":
                 extra.extend(
                     ["--collect-all", "pypdfium2_raw", "--collect-all", package]

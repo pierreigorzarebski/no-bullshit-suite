@@ -41,7 +41,8 @@
       "cryptography",
       "cffi",
       "pycparser",
-      "Pillow"
+      "Pillow",
+      "PyAudioWPatch"
     ],
     "nbs-share": [
       "Pillow",
@@ -52,6 +53,42 @@
       "cffi",
       "pycparser",
       "Pillow"
+    ],
+    "nbs-remote": [
+      "cryptography",
+      "cffi",
+      "pycparser",
+      "Pillow"
+    ],
+    "nbs-reader": [
+      "Pillow",
+      "pypdfium2"
+    ],
+    "nbs-translate": [
+      "Pillow",
+      "pypdfium2",
+      "ctranslate2",
+      "sentencepiece",
+      "numpy",
+      "PyYAML"
+    ],
+    "nbs-monitor": [
+      "psutil"
+    ],
+    "nbs-network": [
+      "psutil"
+    ],
+    "nbs-windows": [
+      "psutil"
+    ],
+    "nbs-taskbar": [
+      "psutil"
+    ],
+    "nbs-focus": [
+      "psutil"
+    ],
+    "nbs-clipboard": [
+      "psutil"
     ]
   },
   "packages": {
@@ -129,6 +166,66 @@
       "version": "3.12",
       "sha256": [
         "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+      ]
+    },
+    "ctranslate2": {
+      "version": "4.9.5",
+      "sha256": [
+        "264faccb1271ee5e3c353d0807fe465e6cc10b393c77d3b4dd18fd039dfa935f",
+        "4bb507ccff7367ffb9fc8bf4b514d00b3e339af7ca3ff87db058689c0368b8a5",
+        "4c6368006beafb1f6eeb01ded260f3194286b9bbb4a102511f4db20351423959",
+        "4eaa824c88bbd2b566d82f1824041dac40796e542c40efb84bcc3638786dfd2e",
+        "606b3b1cfe5a7ed4c67c1075f1d1ee64e7d0fb4827b290da855bd12941ceba30",
+        "63a8dad7a02731170338c978d9ec622af2260926a3b5e7463caaaf5e91629ea6",
+        "72ee10694d58a383b5357beca260bb5902247b390a7e617d2dbd69c33e42df14",
+        "8599b8346914e601810cbc40a7f821cf7cafca4e77025b650d4f20d723ef5626",
+        "d0afb4e99871a7561d4ac2e8014b7641987f73a79c2c5a3455327f05ccf4ef42"
+      ]
+    },
+    "sentencepiece": {
+      "version": "0.2.3",
+      "sha256": [
+        "0d1235ccd36c3e8c2021355258b47866c694a55003a89f00701c513eac1aef06",
+        "821cd46446d0791df174e7f9e463aa3fc5a923286b98f3509f79bda9992e51cb",
+        "84e9def430ca8cc848b84adb304ffb77bff151cfc7dc66eb881f0385258f536b",
+        "901f38530a93e14505bfa3279c8a4705158f30af406bc2721cf3ffd7175170c2",
+        "972af959c63cde446210a8935524806820c253afa4b0a97d83c206b857085f44",
+        "a01e76cf49a0c1abc527c4e5fd6d3a87a3139a1d3ad2d5761567179a70805cce",
+        "b3dcda6a6eaa297db9e595d1d59a0ca4127ff01af573a24f2665a938c14b9e2a",
+        "deba7b85448bf4cfabf2e097f3d42e51a45ba5d531421f28fefecf542e0aa9d5"
+      ]
+    },
+    "numpy": {
+      "version": "2.3.5",
+      "sha256": [
+        "00dc4e846108a382c5869e77c6ed514394bdeb3403461d25a829711041217d5b",
+        "86945f2ee6d10cdfd67bcb4069c1662dd711f7e2a4343db5cecec06b87cf31aa",
+        "a414504bef8945eae5f2d7cb7be2d4af77c5d1cb5e20b296c2c25b61dff2900c",
+        "b501b5fa195cc9e24fe102f21ec0a44dffc231d2af79950b451e0d99cea02234",
+        "c8a9958e88b65c3b27e22ca2a076311636850b612d6bbfb76e8d156aacde2aaf",
+        "e6a0bc88393d65807d751a614207b7129a310ca4fe76a74e5c7da5fa5671417e",
+        "f16417ec91f12f814b10bafe79ef77e70113a2f5f7018640e7425ff979253425"
+      ]
+    },
+    "PyYAML": {
+      "version": "6.0.3",
+      "sha256": [
+        "2e71d11abed7344e42a8849600193d15b6def118602c4c176f748e4583246007",
+        "4a2e8cebe2ff6ab7d1050ecd59c25d4c8bd7e6f400f5f82b96557ac0abafd0ac",
+        "4ad1906908f2f5ae4e5a8ddfce73c320c2a1429ec52eafd27138b7f1cbe341c9",
+        "5cf4e27da7e3fbed4d6c3d8e797387aaad68102272f8f9752883bc32d61cb87b",
+        "5fcd34e47f6e0b794d17de1b4ff496c00986e1c83f7ab2fb8fcfe9616ff7477b",
+        "79005a0d97d5ddabfeeea4cf676af11e647e41d81c9a7722a193022accdb6b7c",
+        "9f3bfb4965eb874431221a3ff3fdcddc7e74e3b07799e0e84ca4a0f867d449bf",
+        "bdb2c67c6c1390b63c6ff89f210c8fd09d9a1217a465701eac7316313c915e4c"
+      ]
+    },
+    "psutil": {
+      "version": "7.2.2",
+      "sha256": [
+        "ab486563df44c17f5173621c7b198955bd6b613fb87c71c161f827d3fb149a9b",
+        "c7663d4e37f13e884d13994247449e9f8f574bc4655d509c3b95e9ec9e2b9dc1",
+        "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988"
       ]
     }
   }
