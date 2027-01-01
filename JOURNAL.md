@@ -148,3 +148,13 @@ Next on the [roadmap](ROADMAP.md) are **GIF**, **Transcribe** and **Dictate**.
 - Both tools share pinned local [speech runtime files](apps/nbs-transcribe/speech.py). Downloaded the CPU engine and multilingual model into an isolated test profile, verified the archive, model and extracted binaries, then reused the cached files. The model stays outside Setup.
 - The [desktop integration check](tools/check_speech.py) uses a generated test pattern, Windows speech synthesis and a simulated input device. A physical microphone and multilingual accuracy remain unverified. Review machine-generated captions before sharing them.
 - All 178 local tests across the suite and 23 tool folders passed with the Windows OCR check enabled. Setup created a single shortcut in a temporary Programs folder and opened every view under the same Tk root.
+
+### Public verification for v0.6.0
+
+**No Bullshit Suite v0.6.0** · [Pushed](https://github.com/pierreigorzarebski/no-bullshit-suite/commit/e0abe2f6d0c6d871180c5c15b033271ff54b8a4b) · [Released](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.6.0) · [Windows CI passed](https://github.com/pierreigorzarebski/no-bullshit-suite/actions/runs/53059943863)
+
+- Windows CI passed on Python 3.11 and 3.13. Verified all 48 release assets against local hashes. All 195 files inside the 23 public Python archives matched the tag.
+- Downloaded Setup from the latest-release URL and verified SHA-256 `2cab7a21ee3c6828d29a428fc9e4efbc465a29ea5392bc3c8a988fb85ccab7b8`. Tested one shortcut, all 23 embedded views, normal Library startup, exit and removal in disposable profiles. The personal Start menu stayed untouched. Windows builds remain unsigned.
+- Launched all 23 standalone EXEs and 23 Python archives. Verified the integrated Python launcher, the tray icon and three Explorer companion actions. The downloaded archives passed the animation, caption and simulated microphone checks. A separate F8 press and release test verified text insertion and undo.
+
+Next on the [roadmap](ROADMAP.md) are **IP2IP Transfer**, **Nerdz Messenger** and **Share**.
