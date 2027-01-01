@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-gif",
+  "name": "GIF",
+  "version": "0.1.0",
+  "summary": "Turn video clips into GIF or animated WebP."
+}

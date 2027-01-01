@@ -2,7 +2,7 @@
 
 Create and read static QR codes offline. Part of the [No Bullshit Suite](https://github.com/pierreigorzarebski/no-bullshit-suite).
 
-[Windows download](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.5.1/nbs-qr.exe) · [Python source archive](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.5.1/nbs-qr.pyz) · [Hashes and releases](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.5.1)
+[Windows download](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.6.0/nbs-qr.exe) · [Python source archive](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.6.0/nbs-qr.pyz) · [Hashes and releases](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.6.0)
 
 ![NBS QR on Windows](preview.png)
 

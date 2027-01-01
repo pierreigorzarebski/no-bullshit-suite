@@ -1,6 +1,6 @@
 # Build and review the suite
 
-Everything needed to work on the suite and all 20 desktop tools lives in this checkout. Use Windows x64, Python 3.11+ with Tk and PowerShell. Run commands from the repository root.
+Everything needed to work on the suite and all 23 desktop tools lives in this checkout. Use Windows x64, Python 3.11+ with Tk and PowerShell. Run commands from the repository root.
 
 ## Run one app or all tests
 
@@ -29,7 +29,15 @@ On an unlocked Windows desktop with FFmpeg available, run `python tools/check_me
 
 Run `python tools/check_editing.py` for a generated video, a silent vertical clip and a recording made of noise and silence. This test opens the tray and three hosted tools, switches views during encoding and checks the measured copy, crop, joined tracks and silence trimming.
 
-Set `NBS_FFMPEG` to an absolute executable path to choose your engine explicitly. MPX Capture, Convert, Compress, Cut and Audio share the same optional engine cache and wheel pins. The collection tests check that their copies of `engine.py` match. The tests also compare the shared editor, file-drop and playback modules across the relevant app folders.
+Set `NBS_FFMPEG` to an absolute executable path to choose your engine explicitly. MPX Capture and the media editors share the same optional engine cache and wheel pins. The collection tests check that their copies of `engine.py` match. The tests also compare the shared editor, file-drop and playback modules across the relevant app folders.
+
+## Exercise speech and animation
+
+Set `NBS_WHISPER` and `NBS_WHISPER_MODEL` to trusted absolute paths to a compatible whisper-cli.exe and GGML model. An existing speech cache contains both files under `%LOCALAPPDATA%\NBS\engines\whisper-b5907-base`. Use the same FFmpeg setup as above.
+
+Run `python tools/check_speech.py` on Windows with an English System.Speech voice installed. It generates a test pattern and spoken fixture locally, verifies GIF and WebP frames, exports edited TXT, SRT and WebVTT, then feeds the fixture through a simulated microphone. It checks that switching views stops the take and cancellation preserves the draft. The test makes no downloads and opens no real input device.
+
+The two speech folders share identical `speech.py` and `workspace.py` modules. Keep the model revision, archive hashes, runtime file list and documented download size in sync. The optional CLI and model stay outside the release assets.
 
 ## Build a release
 

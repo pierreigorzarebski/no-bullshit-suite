@@ -139,3 +139,12 @@ A manual launch and removal check passed under a normal Windows environment. A c
 - The personal Start menu was untouched. Windows Search indexing on a fresh machine, a real microphone and live speaker capture remain unverified. Windows builds are unsigned.
 
 Next on the [roadmap](ROADMAP.md) are **GIF**, **Transcribe** and **Dictate**.
+
+## 2027-01-01 · Animated images and local speech
+
+- [GIF](apps/nbs-gif) turns a video range into a silent GIF or animated WebP. The preview decodes one frame at a time and pauses in hidden views. Saving preserves the exact preview bytes. A two-second test produced 24 frames at 320 × 180 in each format, measuring 2,000 ms and 1,999 ms.
+- [Transcribe](apps/nbs-transcribe) produced four timed captions from a synthetic nine-second meeting recording. Edited a line and verified the change in TXT, SRT and WebVTT. Digital silence is checked before invoking the recognizer.
+- [Dictate](apps/nbs-dictate) prepares the engine without opening the microphone. Hold F8 or the button while focused. Release to insert, or press Esc to cancel. A simulated microphone test verified that switching views stops the take and cancellation leaves the text unchanged. Copying each new take is opt-in.
+- Both tools share pinned local [speech runtime files](apps/nbs-transcribe/speech.py). Downloaded the CPU engine and multilingual model into an isolated test profile, verified the archive, model and extracted binaries, then reused the cached files. The model stays outside Setup.
+- The [desktop integration check](tools/check_speech.py) uses a generated test pattern, Windows speech synthesis and a simulated input device. A physical microphone and multilingual accuracy remain unverified. Review machine-generated captions before sharing them.
+- All 178 local tests across the suite and 23 tool folders passed with the Windows OCR check enabled. Setup created a single shortcut in a temporary Programs folder and opened every view under the same Tk root.

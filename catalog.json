@@ -1,7 +1,7 @@
 {
   "owner": "pierreigorzarebski",
   "repository": "no-bullshit-suite",
-  "release": "0.5.1",
+  "release": "0.6.0",
   "apps": [
     {
       "slug": "nbs-audio",
@@ -44,6 +44,14 @@
       "pyz": "29efdb202ae221269db2ec25997c407b7a416d739e02d17899d35b4392e9e8ce"
     },
     {
+      "slug": "nbs-dictate",
+      "name": "Dictate",
+      "version": "0.1.0",
+      "summary": "Hold to speak and write text offline.",
+      "exe": "a8045ef6cf75f2634293aba9a3847ec97bb97e4ae4db69033cad0affc3633d45",
+      "pyz": "9c7228f7564c66399747ebac8c725cb780979e406e01c690106f37d4c32a1dbe"
+    },
+    {
       "slug": "nbs-disk",
       "name": "Disk",
       "version": "0.1.1",
@@ -58,6 +66,14 @@
       "summary": "Browse folders in tabs and manage files.",
       "exe": "af533dbc946dd1c6cd889e53936ff026fd450cd9fd95534ffd42f3f00fa6b4e5",
       "pyz": "d54758bce071bd0567d31e494cf9977234fd9662c94414a0b8c969d9765e10d8"
+    },
+    {
+      "slug": "nbs-gif",
+      "name": "GIF",
+      "version": "0.1.0",
+      "summary": "Turn video clips into GIF or animated WebP.",
+      "exe": "bc78da11a9f0930e7315cbd5600bcb9fccdd43583f15effd2919bec16a87a9af",
+      "pyz": "e96731559ef0f53fb457e533aa4bb99daf9fffea672c70377cf89e7051ccffe9"
     },
     {
       "slug": "nbs-learn",
@@ -162,6 +178,14 @@
       "summary": "Run countdowns, time laps and plan focus sessions.",
       "exe": "fc81272679bc0389c57cf6da57c5148fe5c74dd899f0133b555517fe923a0a0c",
       "pyz": "7a291870f1144da3c08b3c894761b4e3ca080d82dfd8d21c4818e39fdfe05bad"
+    },
+    {
+      "slug": "nbs-transcribe",
+      "name": "Transcribe",
+      "version": "0.1.0",
+      "summary": "Turn speech into text and timed subtitles.",
+      "exe": "52ed5f2e745e2f8b6fe63b042824553c71cbe1711dd807a823f823b487574d8a",
+      "pyz": "969de32c9af11445ccb15d94c5ce2b753dc94678bb3efc47b290535eeb04aeb3"
     }
   ]
 }

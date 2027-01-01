@@ -14,12 +14,14 @@ from drops import enable_drops
 
 GROUPS = {
     "Files": {"backup", "disk", "explorer", "rename", "search"},
-    "Documents": {"ocr", "pdf", "qr", "scan", "text"},
+    "Documents": {"dictate", "ocr", "pdf", "qr", "scan", "text"},
     "Media": {
         "audio",
         "compress",
         "convert",
         "cut",
+        "gif",
+        "transcribe",
         "mpx-capture",
         "player",
         "screenshot",
@@ -31,7 +33,7 @@ GROUPS = {
 class Suite(Window):
     def __init__(self, apps=None, *, local=False):
         items = apps or catalog()
-        super().__init__("No Bullshit Suite", "v" + items[0].release, 1140, 844)
+        super().__init__("No Bullshit Suite", "v" + items[0].release, 1140, 934)
         self.local = local
         self.apps = {a.slug: a for a in items}
         self.views = {}

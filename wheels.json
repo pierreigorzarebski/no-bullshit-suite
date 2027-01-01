@@ -25,6 +25,12 @@
     ],
     "nbs-audio": [
       "PyAudioWPatch"
+    ],
+    "nbs-dictate": [
+      "PyAudioWPatch"
+    ],
+    "nbs-gif": [
+      "Pillow"
     ]
   },
   "packages": {

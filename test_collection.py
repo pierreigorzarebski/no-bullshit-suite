@@ -26,6 +26,25 @@ class CollectionTests(unittest.TestCase):
                 )
                 for other in ("cut", "audio")
             ),
+            *(
+                (module, "audio", "gif")
+                for module in (
+                    "engine.py",
+                    "media.py",
+                    "studio.py",
+                    "drops.py",
+                    "playback.py",
+                )
+            ),
+            *(
+                (module, "audio", tool)
+                for module in ("engine.py", "media.py")
+                for tool in ("dictate", "transcribe")
+            ),
+            ("drops.py", "audio", "transcribe"),
+            ("recorder.py", "audio", "dictate"),
+            ("speech.py", "transcribe", "dictate"),
+            ("workspace.py", "transcribe", "dictate"),
             ("engine.py", "compress", "convert"),
             ("drops.py", "compress", "player"),
             ("playback.py", "compress", "player"),

@@ -12,7 +12,9 @@ The [journal](JOURNAL.md) records deliveries. This is a backlog, not a feature l
 
 **Added in v0.5.0** · [One-window library](library.py) · [Compress](apps/nbs-compress) · [Cut](apps/nbs-cut) · [Audio](apps/nbs-audio)
 
-**Next** · 22. GIF, followed by Transcribe and Dictate. Items 1–21 have initial releases. Items 22–48 remain planned.
+**Added in v0.6.0** · [GIF](apps/nbs-gif) · [Transcribe](apps/nbs-transcribe) · [Dictate](apps/nbs-dictate)
+
+**Next** · 25. IP2IP Transfer, followed by Nerdz Messenger and Share. Items 1–24 have initial releases. Items 25–48 remain planned.
 
 ## 1 · Ship the first desktop tools
 
