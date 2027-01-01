@@ -14,15 +14,19 @@ from library import Suite
 class InterfaceTests(unittest.TestCase):
     def test_pins_and_search_priority(self):
         with tempfile.TemporaryDirectory() as temp, patch("library.BASE", Path(temp)):
+            (Path(temp) / "pinned-tools.txt").write_text(
+                "nbs-retired\n", encoding="utf-8"
+            )
             window = Suite(local=True)
-            window.pin("nbs-translate")
-            self.assertEqual(window.results[0], "nbs-translate")
+            self.assertFalse(window.pinned)
+            window.pin("nbs-windows")
+            self.assertEqual(window.results[0], "nbs-windows")
             window.destroy()
             window = Suite(local=True)
             self.addCleanup(window.destroy)
             window.group.set("Pinned")
-            self.assertEqual(window.results, ["nbs-translate"])
-            window.open("nbs-translate")
+            self.assertEqual(window.results, ["nbs-windows"])
+            window.open("nbs-windows")
             window.pin_button.invoke()
             window.home()
             self.assertFalse(window.results)

@@ -19,7 +19,6 @@ class CollectionTests(unittest.TestCase):
                     "reader",
                     "notes",
                     "board",
-                    "translate",
                     "calendar",
                     "clipboard",
                     "focus",
@@ -39,10 +38,6 @@ class CollectionTests(unittest.TestCase):
                 for tool in ("remote", "nerdz")
             ),
             *((module, "cast", "remote") for module in ("lan.py", "pairing.py")),
-            *(
-                (module, "ocr", "translate")
-                for module in ("screen.py", "recognize.py", "raster.py")
-            ),
             ("raster.py", "ocr", "reader"),
             ("cards.py", "learn", "notes"),
             ("engine.py", "mpx-capture", "nerdz"),
@@ -83,15 +78,6 @@ class CollectionTests(unittest.TestCase):
                     "playback.py",
                 )
             ),
-            *(
-                (module, "audio", tool)
-                for module in ("engine.py", "media.py")
-                for tool in ("dictate", "transcribe")
-            ),
-            ("drops.py", "audio", "transcribe"),
-            ("recorder.py", "audio", "dictate"),
-            ("speech.py", "transcribe", "dictate"),
-            ("workspace.py", "transcribe", "dictate"),
             ("engine.py", "compress", "convert"),
             ("drops.py", "compress", "player"),
             ("playback.py", "compress", "player"),
@@ -127,6 +113,17 @@ class CollectionTests(unittest.TestCase):
                 self.assertIn(
                     app.url("exe"), (folder / "README.md").read_text(encoding="utf-8")
                 )
+
+    def test_only_catalog_tools_have_navigation_and_wheels(self):
+        from library import GROUPS, KEYWORDS
+
+        active = {app.slug for app in catalog()}
+        names = {slug.removeprefix("nbs-") for slug in active}
+        self.assertEqual(set().union(*GROUPS.values()), names)
+        self.assertTrue(KEYWORDS.keys() <= names)
+        lock = json.loads((ROOT / "wheels.json").read_text(encoding="utf-8"))
+        self.assertTrue(lock["apps"].keys() <= active)
+        self.assertEqual(set(lock["packages"]), set().union(*lock["apps"].values()))
 
     def test_pins_match_python_dependencies(self):
         for app in catalog():

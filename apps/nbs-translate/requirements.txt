@@ -1,6 +1,0 @@
-Pillow==13.0.0
-pypdfium2==5.16.1
-ctranslate2==4.9.5
-sentencepiece==0.2.3
-numpy==2.3.5
-PyYAML==6.0.3

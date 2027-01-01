@@ -1,6 +1,0 @@
-{
-  "slug": "nbs-transcribe",
-  "name": "Transcribe",
-  "version": "0.1.0",
-  "summary": "Turn speech into text and timed subtitles."
-}

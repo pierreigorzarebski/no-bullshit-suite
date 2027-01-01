@@ -3,5 +3,4 @@
 -r apps/nbs-qr/requirements.txt
 -r apps/nbs-mpx-capture/requirements.txt
 -r apps/nbs-transfer/requirements.txt
--r apps/nbs-translate/requirements.txt
 -r apps/nbs-monitor/requirements.txt

@@ -1,6 +1,6 @@
 # Build and review the suite
 
-Everything needed to work on the suite and all 44 desktop tools lives in this checkout. Use Windows x64, Python 3.11+ with Tk and PowerShell. Run commands from the repository root.
+Everything needed to work on the suite and all 41 desktop tools lives in this checkout. Use Windows x64, Python 3.11+ with Tk and PowerShell. Run commands from the repository root.
 
 ## Run one app or all tests
 
@@ -37,13 +37,9 @@ Run `python tools/check_editing.py` for a generated video, a silent vertical cli
 
 Set `NBS_FFMPEG` to an absolute executable path to choose your engine explicitly. MPX Capture and the media editors share the same optional engine cache and wheel pins. The collection tests check that their copies of `engine.py` match. The tests also compare the shared editor, file-drop and playback modules across the relevant app folders.
 
-## Exercise speech and animation
+## Check animation exports
 
-Set `NBS_WHISPER` and `NBS_WHISPER_MODEL` to trusted absolute paths to a compatible whisper-cli.exe and GGML model. An existing speech cache contains both files under `%LOCALAPPDATA%\NBS\engines\whisper-b5907-base`. Use the same FFmpeg setup as above.
-
-Run `python tools/check_speech.py` on Windows with an English System.Speech voice installed. It generates a test pattern and spoken fixture locally, verifies GIF and WebP frames, exports edited TXT, SRT and WebVTT, then feeds the fixture through a simulated microphone. It checks that switching views stops the take and cancellation preserves the draft. The test makes no downloads and opens no real input device.
-
-The two speech folders share identical `speech.py` and `workspace.py` modules. Keep the model revision, archive hashes, runtime file list and documented download size in sync. The optional CLI and model stay outside the release assets.
+With FFmpeg configured as above, run `python tools/check_gif.py`. It generates a local video test pattern, previews both GIF and WebP loops and checks frame count, timing, size and the saved bytes.
 
 ## Build a release
 
@@ -79,7 +75,5 @@ After publication, replace the path and digest with those of the published Setup
 ### Forking a panel
 
 [Panel conventions](apps/nbs-notes/kit.py) include background work, atomic text writes and the common controls. Copies travel with each standalone folder. [Collection tests](test_collection.py) cover shared code including Board and Calendar’s panel helpers, the WinGet UI, Windows and Taskbar’s window bindings, the two resource graphs and the Learn card store. Keep matching files together when fixing a bug.
-
-Translate uses CTranslate2, SentencePiece and NumPy on the CPU. Argos packs are opt-in downloads or local imports. The build preserves each wheel’s native libraries, including separate locations for NumPy and ZXing’s same-named Microsoft runtime. Smoke-test the combined Setup as well as each standalone binary. Test a new pack by translating a known phrase in each direction without a network connection.
 
 WinGet and Windows configuration changes require manual testing on a disposable Windows account. The automated checks never apply a real package change, edit a file association, enable clipboard monitoring, or turn on a camera or microphone.

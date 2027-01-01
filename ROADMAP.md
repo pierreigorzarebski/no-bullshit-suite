@@ -12,7 +12,7 @@ The [journal](JOURNAL.md) records deliveries. Each numbered entry is a project o
 
 **Added in v0.5.0** · [One-window library](library.py) · [Compress](apps/nbs-compress) · [Cut](apps/nbs-cut) · [Audio](apps/nbs-audio)
 
-**Added in v0.6.0** · [GIF](apps/nbs-gif) · [Transcribe](apps/nbs-transcribe) · [Dictate](apps/nbs-dictate)
+**Added in v0.6.0** · [GIF](apps/nbs-gif) · [Transcribe](https://github.com/pierreigorzarebski/no-bullshit-suite/tree/v0.9.0/apps/nbs-transcribe) · [Dictate](https://github.com/pierreigorzarebski/no-bullshit-suite/tree/v0.9.0/apps/nbs-dictate)
 
 **Added in v0.7.0** · [IP2IP Transfer](apps/nbs-transfer) · [Nerdz Messenger](apps/nbs-nerdz) · [Share](apps/nbs-share)
 
@@ -20,9 +20,11 @@ The [journal](JOURNAL.md) records deliveries. Each numbered entry is a project o
 
 **Fixed in v0.8.1** · Cast and Share navigation titles.
 
-**Added in v0.9.0** · [Call in Nerdz](apps/nbs-nerdz#calls) · [Remote](apps/nbs-remote) · [Download](apps/nbs-download) · [Reader](apps/nbs-reader) · [Notes](apps/nbs-notes) · [Board](apps/nbs-board) · [Translate](apps/nbs-translate) · [Calendar](apps/nbs-calendar) · [Clipboard](apps/nbs-clipboard) · [Focus](apps/nbs-focus) · [Launcher](apps/nbs-launcher) · [Monitor](apps/nbs-monitor) · [Network](apps/nbs-network) · [Windows](apps/nbs-windows) · [Defaults](apps/nbs-defaults) · [Install](apps/nbs-install) · [Uninstall](apps/nbs-uninstall) · [Taskbar](apps/nbs-taskbar)
+**Added in v0.9.0** · [Call in Nerdz](apps/nbs-nerdz#calls) · [Remote](apps/nbs-remote) · [Download](apps/nbs-download) · [Reader](apps/nbs-reader) · [Notes](apps/nbs-notes) · [Board](apps/nbs-board) · [Translate](https://github.com/pierreigorzarebski/no-bullshit-suite/tree/v0.9.0/apps/nbs-translate) · [Calendar](apps/nbs-calendar) · [Clipboard](apps/nbs-clipboard) · [Focus](apps/nbs-focus) · [Launcher](apps/nbs-launcher) · [Monitor](apps/nbs-monitor) · [Network](apps/nbs-network) · [Windows](apps/nbs-windows) · [Defaults](apps/nbs-defaults) · [Install](apps/nbs-install) · [Uninstall](apps/nbs-uninstall) · [Taskbar](apps/nbs-taskbar)
 
-**Status** · Entries 1–27 and 30–48 have first implementations. Sync and Webcam stay skipped. The original numbers remain for journal links. Remote offers attended guidance with a pointer and text. Taskbar is an optional companion, leaving Explorer in place.
+**v0.9.1** · Removed Transcribe, Dictate and Translate. The library now contains 41 tools.
+
+**Status** · Entries 1–22, 25–27, 30–36 and 38–48 are active. Sync and Webcam stay skipped. The original numbers remain for journal links. Remote offers attended guidance with a pointer and text. Taskbar is an optional companion, leaving Explorer in place.
 
 ## 1 · Ship the first desktop tools
 
@@ -60,8 +62,8 @@ Reuse format probing, cancellation, progress reporting and safe output naming. K
 20. **Cut** — trim, join, rotate, crop and extract audio.
 21. **Audio** — capture, normalize, denoise and trim silence.
 22. **GIF** — turn a recording into a GIF or animated WebP.
-23. **Transcribe** — local speech recognition, timestamps and subtitles.
-24. **Dictate** — push-to-talk text input using the transcription engine.
+23. **Transcribe** — removed in v0.9.1.
+24. **Dictate** — removed in v0.9.1.
 
 ## 4 · Direct connections
 
@@ -82,7 +84,7 @@ Start on the LAN. Require explicit pairing, permissions, revocation and tests fo
 34. **Reader** — EPUB, PDF and comic archives with highlights and bookmarks.
 35. **Notes** — Markdown files, backlinks, search and export to Learn.
 36. **Board** — infinite canvas for diagrams and sketches.
-37. **Translate** — offline language packs and screen translation.
+37. **Translate** — removed in v0.9.1.
 38. **Calendar** — local events, tasks, reminders and optional CalDAV.
 39. **Clipboard** — opt-in history, snippets, exclusions and automatic expiry.
 40. **Focus** — scheduled blocks with an accessible override.

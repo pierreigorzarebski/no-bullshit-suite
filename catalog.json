@@ -1,7 +1,7 @@
 {
   "owner": "pierreigorzarebski",
   "repository": "no-bullshit-suite",
-  "release": "0.9.0",
+  "release": "0.9.1",
   "apps": [
     {
       "slug": "nbs-audio",
@@ -82,14 +82,6 @@
       "summary": "Manage file associations and startup choices.",
       "exe": "88cb0a5dec4992f70ff16277182b65ae4e8ed0153a98fd05492ed63ffb5904d3",
       "pyz": "014b5397cfbac896598e54bb75bbd9d4cb1a7b4cedd42a03de237d7008b5e717"
-    },
-    {
-      "slug": "nbs-dictate",
-      "name": "Dictate",
-      "version": "0.1.0",
-      "summary": "Hold to speak and write text offline.",
-      "exe": "a8045ef6cf75f2634293aba9a3847ec97bb97e4ae4db69033cad0affc3633d45",
-      "pyz": "9c7228f7564c66399747ebac8c725cb780979e406e01c690106f37d4c32a1dbe"
     },
     {
       "slug": "nbs-disk",
@@ -322,22 +314,6 @@
       "summary": "Run countdowns, time laps and plan focus sessions.",
       "exe": "fc81272679bc0389c57cf6da57c5148fe5c74dd899f0133b555517fe923a0a0c",
       "pyz": "7a291870f1144da3c08b3c894761b4e3ca080d82dfd8d21c4818e39fdfe05bad"
-    },
-    {
-      "slug": "nbs-transcribe",
-      "name": "Transcribe",
-      "version": "0.1.0",
-      "summary": "Turn speech into text and timed subtitles.",
-      "exe": "52ed5f2e745e2f8b6fe63b042824553c71cbe1711dd807a823f823b487574d8a",
-      "pyz": "969de32c9af11445ccb15d94c5ce2b753dc94678bb3efc47b290535eeb04aeb3"
-    },
-    {
-      "slug": "nbs-translate",
-      "name": "Translate",
-      "version": "0.1.0",
-      "summary": "Translate text or a screen selection offline.",
-      "exe": "c368bc51618fda27908151ed7013cbedad11c486254c3f84f734fa64a57d9c22",
-      "pyz": "5a7c3b58dda4399b7dd7bd7f09cb3f5bde742fd4ab7ab95ae6aa932e6871b8df"
     },
     {
       "slug": "nbs-uninstall",

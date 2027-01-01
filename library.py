@@ -15,20 +15,19 @@ from drops import enable_drops
 
 GROUPS = {
     "Files": {"backup", "disk", "explorer", "rename", "search"},
-    "Documents": {"dictate", "ocr", "pdf", "qr", "scan", "text"},
+    "Documents": {"ocr", "pdf", "qr", "scan", "text"},
     "Media": {
         "audio",
         "compress",
         "convert",
         "cut",
         "gif",
-        "transcribe",
         "mpx-capture",
         "player",
         "screenshot",
     },
     "Connections": {"remote", "download", "cast", "nerdz", "transfer", "share"},
-    "Workspace": {"board", "notes", "reader", "translate"},
+    "Workspace": {"board", "notes", "reader"},
     "Windows": {
         "defaults",
         "install",
@@ -63,7 +62,6 @@ KEYWORDS = {
     "remote": "desktop assistance support help pointer",
     "screenshot": "long full page scrolling capture",
     "taskbar": "pins dock",
-    "translate": "language translation ocr",
     "uninstall": "winget remove leftovers",
     "windows": "snap monitor layouts display tiling",
 }
@@ -77,7 +75,9 @@ class Suite(Window):
         self.apps = {a.slug: a for a in items}
         self.pin_file = BASE / "pinned-tools.txt"
         try:
-            self.pinned = set(self.pin_file.read_text(encoding="utf-8").splitlines())
+            self.pinned = set(
+                self.pin_file.read_text(encoding="utf-8").splitlines()
+            ).intersection(self.apps)
         except (OSError, UnicodeError):
             self.pinned = set()
         self.views = {}
