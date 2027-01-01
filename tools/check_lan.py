@@ -1,0 +1,156 @@
+"""Exercise the hosted tools with two disposable profiles on IPv4 loopback."""
+
+import os
+import re
+import sys
+import tempfile
+import time
+import tkinter as tk
+from http.client import HTTPConnection
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+HOST = "127.0.0.1"
+ADDRESS = r"127\.0\.0\.1:\d+"
+CODE = r"[\dA-F]{4}(?:  [\dA-F]{4}){3}"
+
+
+def wait(window, predicate):
+    deadline = time.monotonic() + 10
+    while time.monotonic() < deadline:
+        window.update()
+        if result := predicate():
+            return result
+        time.sleep(0.02)
+    raise TimeoutError(f"Timed out on line {predicate.__code__.co_firstlineno}")
+
+
+def control(panel, pattern):
+    for item in panel.winfo_children():
+        if isinstance(item, (tk.Button, tk.Label)) and re.fullmatch(
+            pattern, item["text"]
+        ):
+            return item
+        if match := control(item, pattern):
+            return match
+    return None
+
+
+def confirm(window, first, second):
+    left = wait(window, lambda: control(first, CODE))
+    right = wait(window, lambda: control(second, CODE))
+    assert left["text"] == right["text"]
+    for panel in (first, second):
+        control(panel, "Codes match").invoke()
+
+
+def messages(window, folder):
+    slug = "nbs-nerdz"
+    window.open(slug, (folder / "first",))
+    a = window.views[slug]
+    b = type(a)(folder / "second")
+    try:
+        a.pad.insert("1.0", "private draft")
+        a.pair()
+        a.alias.set("First")
+        a.host.set(HOST)
+        a.begin(True)
+        invite = wait(window, lambda: control(a.dialog, ADDRESS))
+        b.pair()
+        b.alias.set("Second")
+        b.address.set(invite["text"])
+        b.begin(False)
+        confirm(window, a.dialog, b.dialog)
+        wait(window, lambda: a.online and b.online)
+        a.pad.insert("1.0", "Hello\nfrom the first device")
+        a.send_text()
+        wait(window, lambda: a.history[-1]["delivered"])
+        assert b.history[-1]["body"] == "Hello\nfrom the first device"
+        assert b.db.chats()[1]["unread"] == 1
+        a.find()
+        a.query.set("absent")
+        assert not a.history
+        a.find()
+        window.switch_theme()
+        assert a.history[-1]["delivered"]
+        b.pad.insert("1.0", "Message received.")
+        b.send_text()
+        wait(window, lambda: len(a.history) == 2)
+        assert a.history[-1]["body"] == "Message received."
+    finally:
+        b.close()
+    wait(window, lambda: not a.online)
+    assert window.close_view(slug)
+    window.open(slug, (folder / "first",))
+    assert window.views[slug].pad.get("1.0", "end-1c") == "private draft"
+
+
+def transfer(window, folder):
+    window.open("nbs-transfer", (folder / "receiver",))
+    a = window.views["nbs-transfer"]
+    b = type(a)(folder / "sender")
+    dest = folder / "saved"
+    dest.mkdir()
+    example = folder / "example.txt"
+    example.write_bytes(b"sample" * 100000)
+    try:
+        a.host.set(HOST)
+        a.destination.set(str(dest))
+        a.begin(False)
+        invite = wait(window, lambda: control(a.card, ADDRESS))
+        b.address.set(invite["text"])
+        b.drop([example])
+        b.begin(True)
+        confirm(window, a.card, b.card)
+        wait(window, lambda: control(a.card, r"example\.txt"))
+        assert not (dest / example.name).exists()
+        a.answer()
+        wait(window, lambda: a.session is None and b.session is None)
+        assert (dest / example.name).read_bytes() == example.read_bytes()
+        assert b.status.get() == "Recipient confirmed receipt."
+    finally:
+        b.close()
+
+
+def share(window, folder):
+    window.open("nbs-share")
+    panel = window.views["nbs-share"]
+    panel.host.set(HOST)
+    panel.review(folder / "saved")
+    panel.toggle()
+    link = panel.link
+    client = HTTPConnection(*link.server_address, timeout=4)
+    try:
+        client.request("GET", link.prefix + "d0")
+        assert client.getresponse().read() == (folder / "example.txt").read_bytes()
+    finally:
+        client.close()
+        panel.toggle()
+    assert not link.live()
+
+
+def main():
+    sys.path.insert(0, str(ROOT))
+    with (
+        tempfile.TemporaryDirectory() as temp,
+        patch.dict(os.environ, LOCALAPPDATA=temp, APPDATA=temp),
+    ):
+        from library import Suite
+
+        errors = []
+        window = Suite(local=True)
+        window.report_callback_exception = lambda _, error, tb: errors.append(error)
+        try:
+            for check in (messages, transfer, share):
+                check(window, Path(temp))
+                window.update()
+                if errors:
+                    raise errors[0]
+                print("Verified", check.__name__, flush=True)
+        finally:
+            window.shutdown()
+
+
+if __name__ == "__main__":
+    main()

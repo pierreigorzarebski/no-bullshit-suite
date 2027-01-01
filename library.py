@@ -26,6 +26,7 @@ GROUPS = {
         "player",
         "screenshot",
     },
+    "Connections": {"nerdz", "transfer", "share"},
     "Personal": {"learn", "subscriptions", "timer"},
 }
 
@@ -120,7 +121,7 @@ class Suite(Window):
             icon = label(card, image=self.icons[slug])
             icon.pack(side="left", padx=(14, 12))
             content = tk.Frame(card, bg=colors.surface)
-            content.pack(fill="both", expand=True, pady=9, padx=(0, 10))
+            content.pack(side="left", fill="x", expand=True, pady=5, padx=(0, 10))
             title = label(content, app.name, 12, bold=True)
             title.pack(anchor="w")
             detail = label(
@@ -191,7 +192,7 @@ class Suite(Window):
                     column=index % 3,
                     sticky="nsew",
                     padx=(0 if index % 3 == 0 else 10, 0),
-                    pady=(0, 10),
+                    pady=(0, 8),
                 )
                 self.results.append(slug)
             else:

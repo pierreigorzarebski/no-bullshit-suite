@@ -28,6 +28,13 @@ def main():
                     check=True,
                     timeout=180,
                 )
+        subprocess.run(
+            [sys.executable, ROOT / "tools" / "check_lan.py"],
+            cwd=ROOT,
+            env=env,
+            check=True,
+            timeout=100,
+        )
 
 
 if __name__ == "__main__":

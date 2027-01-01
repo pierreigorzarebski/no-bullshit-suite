@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-share",
+  "name": "Share",
+  "version": "0.1.0",
+  "summary": "Share a folder with an expiring QR link."
+}

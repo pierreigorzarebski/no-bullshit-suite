@@ -250,6 +250,11 @@ if __name__ == "__main__":
         sys.exit(main())
     except Exception as error:
         if getattr(sys, "frozen", False):
+            if "--smoke-test" in sys.argv or "--check-host" in sys.argv:
+                # A modal error would hang a headless packaging check.
+                if report := os.environ.get("NBS_CHECK_REPORT"):
+                    Path(report).write_text(str(error), encoding="utf-8")
+                sys.exit(1)
             messagebox.showerror("No Bullshit Suite", str(error))
             sys.exit(1)
         raise

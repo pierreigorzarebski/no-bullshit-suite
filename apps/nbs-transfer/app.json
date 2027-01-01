@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-transfer",
+  "name": "IP2IP Transfer",
+  "version": "0.1.0",
+  "summary": "Send a file directly to another PC."
+}

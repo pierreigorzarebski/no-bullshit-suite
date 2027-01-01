@@ -161,5 +161,5 @@ def create(app, root, args=()):
             if packages not in sys.path:
                 sys.path.insert(0, packages)
     module = load(app, root, root.local)
-    name = "Capture" if app.slug == "nbs-mpx-capture" else app.name
+    name = "Capture" if app.slug == "nbs-mpx-capture" else app.name.replace(" ", "")
     return module[name](*args)

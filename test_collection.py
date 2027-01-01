@@ -11,8 +11,13 @@ ROOT = Path(__file__).resolve().parent
 
 
 class CollectionTests(unittest.TestCase):
-    def test_shared_media_modules_stay_in_sync(self):
+    def test_shared_modules_stay_in_sync(self):
         for module, first, second in (
+            ("lan.py", "nerdz", "transfer"),
+            ("lan.py", "nerdz", "share"),
+            ("pairing.py", "nerdz", "transfer"),
+            ("symbols.py", "qr", "share"),
+            ("drops.py", "player", "transfer"),
             ("engine.py", "mpx-capture", "convert"),
             ("drops.py", "player", "convert"),
             *(

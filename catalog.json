@@ -1,7 +1,7 @@
 {
   "owner": "pierreigorzarebski",
   "repository": "no-bullshit-suite",
-  "release": "0.6.0",
+  "release": "0.7.0",
   "apps": [
     {
       "slug": "nbs-audio",
@@ -76,6 +76,14 @@
       "pyz": "e96731559ef0f53fb457e533aa4bb99daf9fffea672c70377cf89e7051ccffe9"
     },
     {
+      "slug": "nbs-transfer",
+      "name": "IP2IP Transfer",
+      "version": "0.1.0",
+      "summary": "Send a file directly to another PC.",
+      "exe": "6e672a6500a848ef54981a0d831b3e8f191bcb5606d3d3c8877d599292998850",
+      "pyz": "bcd6c03c93481a0e751871b41b4052e945b6a03655f54c4e3aca6ea134e77a58"
+    },
+    {
       "slug": "nbs-learn",
       "name": "Learn",
       "version": "0.1.2",
@@ -90,6 +98,14 @@
       "summary": "Record a window, region or system audio.",
       "exe": "8d4bf66d59819ff89d01228deaaef8c6d29cf7f5e138762e6b92bfee302eee3f",
       "pyz": "218e6d36cd094c2f60a915429a4c31c4ebdd54e6df7b42ae358d9121c9a57d99"
+    },
+    {
+      "slug": "nbs-nerdz",
+      "name": "Nerdz Messenger",
+      "version": "0.1.0",
+      "summary": "Pair for local chat or save notes to yourself.",
+      "exe": "123f0bae1a9829734abb4c1146ba25651e139e7a72999467580a36e1e21ac9ee",
+      "pyz": "568f150609d1985229246d7c6910a4738d1c050f9e63e791ea5a9ce506b9d0f1"
     },
     {
       "slug": "nbs-ocr",
@@ -154,6 +170,14 @@
       "summary": "Find files by name and text inside them.",
       "exe": "b8cd58b0dd9fcc7ca93503f86b883c6282e35f98bfb526a4a7db92c7d447abc3",
       "pyz": "05ca28220b505763597c15c5e06ac51c2773cd0db2b90f0aac9894e2be66220f"
+    },
+    {
+      "slug": "nbs-share",
+      "name": "Share",
+      "version": "0.1.0",
+      "summary": "Share a folder with an expiring QR link.",
+      "exe": "f635626a90302c327e6be88472bd0ed7d3e0873da3ff0bc69603d6e82c8905ea",
+      "pyz": "206dc9aa7a45659ee48c277c33ee2daef08df3c0d4c5fd6d48d33cbffcf6c4dc"
     },
     {
       "slug": "nbs-subscriptions",

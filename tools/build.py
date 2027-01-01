@@ -43,14 +43,29 @@ def archive(repo, path):
 
 def smoke(*cmd):
     with tempfile.TemporaryDirectory() as temp:
-        env = dict(os.environ, LOCALAPPDATA=temp, APPDATA=temp)
-        run(*cmd, "--smoke-test", cwd=temp, env=env, timeout=40)
+        report = Path(temp) / "check.txt"
+        env = dict(
+            os.environ, LOCALAPPDATA=temp, APPDATA=temp, NBS_CHECK_REPORT=str(report)
+        )
+        try:
+            run(*cmd, "--smoke-test", cwd=temp, env=env, timeout=40)
+        except subprocess.CalledProcessError:
+            if report.is_file():
+                print(report.read_text(encoding="utf-8"), file=sys.stderr)
+            raise
 
 
 def bundle_features():
     """PyInstaller cannot discover imports inside data archives on its own."""
     options = []
-    packages = {"PIL", "pypdf", "pypdfium2", "pyaudiowpatch", "zxingcpp"}
+    packages = {
+        "PIL",
+        "pypdf",
+        "pypdfium2",
+        "pyaudiowpatch",
+        "zxingcpp",
+        "cryptography",
+    }
     modules = set()
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     for item in catalog["apps"]:
@@ -68,7 +83,14 @@ def bundle_features():
                         modules.update(alias.name for alias in node.names)
                     elif isinstance(node, ast.ImportFrom) and node.module:
                         modules.add(node.module)
-                        if node.module in {"tkinter", "PIL"}:
+                        # These packages expose submodules via "from ... import ...".
+                        if node.module in {
+                            "tkinter",
+                            "PIL",
+                            "cryptography",
+                            "cryptography.hazmat.primitives",
+                            "cryptography.hazmat.primitives.asymmetric",
+                        }:
                             modules.update(
                                 f"{node.module}.{a.name}" for a in node.names
                             )

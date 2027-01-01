@@ -1,6 +1,6 @@
 # Build and review the suite
 
-Everything needed to work on the suite and all 23 desktop tools lives in this checkout. Use Windows x64, Python 3.11+ with Tk and PowerShell. Run commands from the repository root.
+Everything needed to work on the suite and all 26 desktop tools lives in this checkout. Use Windows x64, Python 3.11+ with Tk and PowerShell. Run commands from the repository root.
 
 ## Run one app or all tests
 
@@ -14,6 +14,8 @@ python tools/check.py
 ```
 
 The root requirements cover the complete collection. For a single app, install only its own requirements file if present. Each folder under [apps](apps) is self-contained. Copy one folder out and run `python main.py` there to work on it independently. Use `python main.py --local` for the integrated editor and local tools. Without `--local` the launcher retrieves the catalog's pinned Python archives. `python main.py --check-host` verifies every cached archive and opens each view in the same Tk window. Run `python main.py --fetch` first for that check.
+
+The test run includes [the local networking check](tools/check_lan.py). Run it independently with `python tools/check_lan.py`. It opens two disposable profiles inside the same suite, pairs over loopback, exchanges messages, verifies an approved file and requests the shared download. It does not exercise a physical network or firewall rules.
 
 ## How a tool fits into the suite
 
@@ -51,6 +53,10 @@ The packager builds every app, refreshes the optional Explorer companion pins, b
 For development, build a single app with `python tools/build.py apps/nbs-text`. For changes to Disk, Search or Rename, rebuild the changed app, run `python tools/companions.py`, then build `apps/nbs-explorer`. When the app builds are ready, `python tools/package.py --stage-only` rebuilds Setup and checks all application hashes before staging. Build from a reviewed working tree. These commands update the checkout's catalog with **local** hashes. Keep a clean copy of the published catalog when checking public releases.
 
 Each PYZ contains the app's top-level Python modules except `test_*.py`, plus LICENSE and NOTICE. Only put redistributable runtime modules there. Windows builds bundle dependencies and distribution metadata. The Python launcher uses [runtime.py](runtime.py) and [wheels.json](wheels.json). To change a dependency, review its Windows x64 and platform-independent wheels on PyPI, update the SHA-256 values and change the pinned requirements together. Private environments permit only hashed wheels and skip dependency resolution. Include every runtime dependency in the lock.
+
+## Shared network code
+
+Keep both copies of `pairing.py` in sync between Nerdz and Transfer. The [pairing worker](apps/nbs-nerdz/pairing.py) owns the socket. Tk reads queued events and supplies the user's decisions. It exchanges public certificates, uses TLS 1.3 with exact peer certificate checks, then waits for both people to compare and approve the displayed code. The two apps use different protocol names and different identity files. Share has a separate [HTTP server](apps/nbs-share/sharing.py) for browser downloads. The three apps share `lan.py`. The [collection tests](test_collection.py) check for drift.
 
 ## Change the design
 

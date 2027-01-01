@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <title>NBS Nerdz</title>
+  <title>NBS Nerdz Messenger</title>
   <path fill="#FFDA32" d="M8 0h44l12 12v44a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z"/>
   <g fill="none" stroke="#17191B" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5">
-    <path d="M12 17h40v26H30L19 51v-8h-7ZM21 30h1m9 0h1m9 0h1"/>
+    <path d="M11 18h42v27H31L19 54v-9h-8Z"/><path d="m22 27 5 5-5 5m12-1h8"/>
   </g>
 </svg>

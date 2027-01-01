@@ -158,3 +158,12 @@ Next on the [roadmap](ROADMAP.md) are **GIF**, **Transcribe** and **Dictate**.
 - Launched all 23 standalone EXEs and 23 Python archives. Verified the integrated Python launcher, the tray icon and three Explorer companion actions. The downloaded archives passed the animation, caption and simulated microphone checks. A separate F8 press and release test verified text insertion and undo.
 
 Next on the [roadmap](ROADMAP.md) are **IP2IP Transfer**, **Nerdz Messenger** and **Share**.
+
+## 2027-01-01 · Direct connections
+
+- [Nerdz Messenger](apps/nbs-nerdz) pairs two profiles, keeps an offline notes thread and stores drafts, stars and unread counts in SQLite. The [light](apps/nbs-nerdz/preview.png) and [dark](apps/nbs-nerdz/preview-dark.png) previews use fictional data. The conversation list and composer stay in the same window. Pairing uses the transcript area.
+- [IP2IP Transfer](apps/nbs-transfer) waits for pairing approval on both sides, then shows the recipient the proposed file name and size. Verified a normal file, an empty file, an existing destination, refusal, interruption and a mismatched digest. An interrupted or invalid transfer leaves no final file.
+- [Share](apps/nbs-share) gives a browser temporary read-only access to the visible files reviewed in its panel. Tested QR decoding, exact download bytes, expiry, revocation, replacement of a file and exclusion of hidden paths and subfolders.
+- [The hosted integration test](tools/check_lan.py) exercised matching codes, two-way chat, a saved-message receipt, draft restoration, a theme switch, disconnection, a file transfer and a browser download on loopback. The suite test run includes this check. All 194 local unit tests across 27 projects passed with Windows OCR enabled.
+- Fixed draft restoration on startup, scrolling the conversation list before the first click and case-insensitive search for accented text. The first combined build missed a cryptography submodule. Updated the packager to include it and report future startup failures without blocking on a dialog.
+- Compare codes over a trusted channel for every pairing. Device keys and chat history are unencrypted on disk. Share uses unencrypted HTTP and grants access to anyone holding its link until expiry or revocation. A physical LAN, phone scanning and firewall prompts remain unverified.

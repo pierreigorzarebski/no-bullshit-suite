@@ -2,3 +2,4 @@
 -r apps/nbs-pdf/requirements.txt
 -r apps/nbs-qr/requirements.txt
 -r apps/nbs-mpx-capture/requirements.txt
+-r apps/nbs-transfer/requirements.txt

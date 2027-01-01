@@ -14,7 +14,9 @@ The [journal](JOURNAL.md) records deliveries. This is a backlog, not a feature l
 
 **Added in v0.6.0** · [GIF](apps/nbs-gif) · [Transcribe](apps/nbs-transcribe) · [Dictate](apps/nbs-dictate)
 
-**Next** · 25. IP2IP Transfer, followed by Nerdz Messenger and Share. Items 1–24 have initial releases. Items 25–48 remain planned.
+**Added in v0.7.0** · [IP2IP Transfer](apps/nbs-transfer) · [Nerdz Messenger](apps/nbs-nerdz) · [Share](apps/nbs-share)
+
+**Next** · 28. Sync, followed by Webcam and Cast. Items 1–27 have initial releases. Items 28–48 remain planned.
 
 ## 1 · Ship the first desktop tools
 
