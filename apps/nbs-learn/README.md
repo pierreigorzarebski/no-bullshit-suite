@@ -2,7 +2,7 @@
 
 Review flashcards with spaced repetition. Part of the [No Bullshit Suite](https://github.com/pierreigorzarebski/no-bullshit-suite).
 
-[Windows download](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.7.0/nbs-learn.exe) · [Python source archive](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.7.0/nbs-learn.pyz) · [Hashes and releases](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.7.0)
+[Windows download](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.8.0/nbs-learn.exe) · [Python source archive](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/download/v0.8.0/nbs-learn.pyz) · [Hashes and releases](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.8.0)
 
 ![NBS Learn on Windows](preview.png)
 

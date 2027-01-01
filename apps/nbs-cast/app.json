@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-cast",
+  "name": "Cast",
+  "version": "0.1.0",
+  "summary": "Mirror a window, region or display over a LAN."
+}

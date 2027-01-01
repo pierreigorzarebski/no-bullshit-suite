@@ -26,7 +26,7 @@ GROUPS = {
         "player",
         "screenshot",
     },
-    "Connections": {"nerdz", "transfer", "share"},
+    "Connections": {"cast", "nerdz", "transfer", "share"},
     "Personal": {"learn", "subscriptions", "timer"},
 }
 
@@ -267,18 +267,21 @@ class Suite(Window):
         self.bind(sequence, dispatch, add="+")
 
     def update_recordings(self):
-        """Keep recording indicators visible even while another tool is in front."""
+        """Keep recording and screen sharing controls reachable across tool views."""
+        markers = ("REC ", "CAST ")
         for slug, control in list(self.recordings.items()):
             if slug not in self.views or not self.views[slug].window_caption.startswith(
-                "REC "
+                markers
             ):
                 control.destroy()
                 del self.recordings[slug]
         for slug, view in self.views.items():
-            if view.window_caption.startswith("REC ") and slug not in self.recordings:
+            if view.window_caption.startswith(markers) and slug not in self.recordings:
                 control = button(
                     self.theme_button.master,
-                    "● REC  " + self.apps[slug].name,
+                    "● Sharing screen"
+                    if view.window_caption.startswith("CAST ")
+                    else "● REC  " + self.apps[slug].name,
                     lambda item=slug: self.open(item),
                     primary=True,
                 )

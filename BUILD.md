@@ -1,6 +1,6 @@
 # Build and review the suite
 
-Everything needed to work on the suite and all 26 desktop tools lives in this checkout. Use Windows x64, Python 3.11+ with Tk and PowerShell. Run commands from the repository root.
+Everything needed to work on the suite and all 27 desktop tools lives in this checkout. Use Windows x64, Python 3.11+ with Tk and PowerShell. Run commands from the repository root.
 
 ## Run one app or all tests
 
@@ -15,7 +15,9 @@ python tools/check.py
 
 The root requirements cover the complete collection. For a single app, install only its own requirements file if present. Each folder under [apps](apps) is self-contained. Copy one folder out and run `python main.py` there to work on it independently. Use `python main.py --local` for the integrated editor and local tools. Without `--local` the launcher retrieves the catalog's pinned Python archives. `python main.py --check-host` verifies every cached archive and opens each view in the same Tk window. Run `python main.py --fetch` first for that check.
 
-The test run includes [the local networking check](tools/check_lan.py). Run it independently with `python tools/check_lan.py`. It opens two disposable profiles inside the same suite, pairs over loopback, exchanges messages, verifies an approved file and requests the shared download. It does not exercise a physical network or firewall rules.
+The test run includes [the local networking check](tools/check_lan.py). Run it independently with `python tools/check_lan.py`. It opens two disposable profiles inside the same suite, pairs over loopback, exchanges messages, verifies an approved file, requests the shared download and mirrors generated frames through Cast. It does not exercise a physical network or firewall rules.
+
+On an interactive Windows desktop, run [`python tools/check_cast.py`](tools/check_cast.py) for the optional native capture check. It uses its own small test window and two temporary identities. It tests the local preview, the received picture, pause and resume, stop controls while minimized and automatic disconnection on window close.
 
 ## How a tool fits into the suite
 
@@ -56,7 +58,9 @@ Each PYZ contains the app's top-level Python modules except `test_*.py`, plus LI
 
 ## Shared network code
 
-Keep both copies of `pairing.py` in sync between Nerdz and Transfer. The [pairing worker](apps/nbs-nerdz/pairing.py) owns the socket. Tk reads queued events and supplies the user's decisions. It exchanges public certificates, uses TLS 1.3 with exact peer certificate checks, then waits for both people to compare and approve the displayed code. The two apps use different protocol names and different identity files. Share has a separate [HTTP server](apps/nbs-share/sharing.py) for browser downloads. The three apps share `lan.py`. The [collection tests](test_collection.py) check for drift.
+Keep the copies of `pairing.py` in sync across Nerdz, Transfer and Cast. The [pairing worker](apps/nbs-nerdz/pairing.py) owns the socket. Tk reads queued events and supplies the user's decisions. It exchanges public certificates, uses TLS 1.3 with exact peer certificate checks, then waits for both people to compare and approve the displayed code. The three apps use different protocol names and different identity files. Share has a separate [HTTP server](apps/nbs-share/sharing.py) for browser downloads. All four apps share `lan.py`. The [collection tests](test_collection.py) check for drift.
+
+Cast shares the selection overlay and GDI capture buffer with MPX Capture. [Window capture](apps/nbs-cast/source.py) calls PrintWindow on the worker thread and checks the handle, owning process, thread and size before and after each frame. The [stream](apps/nbs-cast/stream.py) allows one outstanding picture and replaces stale frames in memory. An unchanged picture needs only a repeat marker. The sender waits for an acknowledgement and accepts no remote input commands.
 
 ## Change the design
 

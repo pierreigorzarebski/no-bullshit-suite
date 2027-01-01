@@ -4,7 +4,7 @@
 
 [Dark version](dark.png) · [Palette values](tokens.json) · [Wordmark](wordmark.svg) · [Icon sources](icons)
 
-Open `index.html` in a local browser to compare the two themes. Everything in the reference works offline. The Learn window is a capture of the application. The icon grid shows the suite and its 26 tools. See the [library](suite.png) and its [dark mode](suite-dark.png). See Setup in [light](setup.png) and [dark](setup-dark.png) mode.
+Open `index.html` in a local browser to compare the two themes. Everything in the reference works offline. The Learn window is a capture of the application. The icon grid shows the suite and its 27 tools. See the [library](suite.png) and its [dark mode](suite-dark.png). See Setup in [light](setup.png) and [dark](setup-dark.png) mode.
 
 ## Colour has a job
 
@@ -42,3 +42,7 @@ On first launch the theme follows the Windows app preference. A manual selection
 ## Messenger panels
 
 Use the conversation rail for contacts, drafts and unread counts. Keep the active chat header, transcript and composer in the right panel. Outgoing text uses yellow with graphite lettering in both themes. Incoming messages and local notes sit on neutral surfaces. Pairing temporarily occupies the chat panel. Presence has a text label in addition to the coloured dot. [Light preview](../apps/nbs-nerdz/preview.png) · [Dark preview](../apps/nbs-nerdz/preview-dark.png)
+
+## Cast
+
+The preview remains on graphite in both themes so letterboxing stays consistent. The header tells the presenter whether the picture is private, live or paused. Keep the floating bar visible during sharing, even when NBS is minimized. [Light preview](../apps/nbs-cast/preview.png) · [Dark preview](../apps/nbs-cast/preview-dark.png)

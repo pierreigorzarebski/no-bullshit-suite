@@ -46,6 +46,12 @@
     "nbs-share": [
       "Pillow",
       "zxing-cpp"
+    ],
+    "nbs-cast": [
+      "cryptography",
+      "cffi",
+      "pycparser",
+      "Pillow"
     ]
   },
   "packages": {

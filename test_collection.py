@@ -13,6 +13,10 @@ ROOT = Path(__file__).resolve().parent
 class CollectionTests(unittest.TestCase):
     def test_shared_modules_stay_in_sync(self):
         for module, first, second in (
+            ("screen.py", "mpx-capture", "cast"),
+            ("frames.py", "mpx-capture", "cast"),
+            ("lan.py", "nerdz", "cast"),
+            ("pairing.py", "nerdz", "cast"),
             ("lan.py", "nerdz", "transfer"),
             ("lan.py", "nerdz", "share"),
             ("pairing.py", "nerdz", "transfer"),

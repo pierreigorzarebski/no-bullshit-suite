@@ -178,3 +178,12 @@ Next on the [roadmap](ROADMAP.md) are **IP2IP Transfer**, **Nerdz Messenger** an
 - In a separate loopback check, two test profiles exchanged seven messages, disconnected and paired again. The same conversation reopened with its starred message intact. [Nerdz inside the suite](design/nerdz.png) shows this check with fictional data.
 
 Next on the [roadmap](ROADMAP.md) are **Sync**, **Webcam** and **Cast**.
+
+## 2027-01-01 · Cast
+
+- Skipped roadmap items 28 and 29, Sync and Webcam. Kept the original numbering. [Cast](apps/nbs-cast) is item 30 and the 27th tool in the library.
+- The presenter selects a window, region or primary display, checks a private still preview and invites one viewer. After both people compare codes and approve, the presenter explicitly starts sharing. The viewer can switch to full screen. A floating pause and stop bar remains visible when the suite is minimized.
+- Cast reuses the [pairing code](apps/nbs-cast/pairing.py) with its own device key and protocol name. The [stream](apps/nbs-cast/stream.py) waits for each acknowledgement, replaces stale pictures and sends a repeat marker for identical frames. No audio or remote input is supported.
+- The [hosted check](tools/check_lan.py) uses generated pictures. Verified two-sided approval, full screen, the suite header indicator, blanking on pause, resume and disconnect. Unit tests cover declined pairing, invalid frames, size limits and unexpected viewer commands. All 200 local tests passed across 28 projects with Windows OCR enabled.
+- Ran the [native Windows check](tools/check_cast.py) on a disposable window. A separate test with the Nerdz sample matched every pixel in the local preview. The viewer received both light and dark content over loopback. Closing the window ended the cast. Also tested a known-colour rectangular region, the stop bar while minimized and restoring the suite on Stop.
+- Setup created one shortcut in a disposable Programs folder and opened all 27 tools inside the same window. Tested normal startup and removal, all Python views and a clean environment with the pinned Cast dependencies. Physical LAN performance, firewall prompts, whole-monitor capture and multiple displays remain unverified.

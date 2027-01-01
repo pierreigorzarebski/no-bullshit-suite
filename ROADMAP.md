@@ -16,7 +16,9 @@ The [journal](JOURNAL.md) records deliveries. This is a backlog, not a feature l
 
 **Added in v0.7.0** · [IP2IP Transfer](apps/nbs-transfer) · [Nerdz Messenger](apps/nbs-nerdz) · [Share](apps/nbs-share)
 
-**Next** · 28. Sync, followed by Webcam and Cast. Items 1–27 have initial releases. Items 28–48 remain planned.
+**Added in v0.8.0** · [Cast](apps/nbs-cast)
+
+**Next** · 31. Call in Nerdz Messenger. Items 1–27 and 30 have initial releases. Sync and Webcam are skipped. The original numbers stay in place for links from the journal.
 
 ## 1 · Ship the first desktop tools
 
@@ -64,9 +66,9 @@ Start on the LAN. Require explicit pairing, permissions, revocation and tests fo
 25. **IP2IP Transfer** — direct file sending, receiver approval and integrity checks.
 26. **Nerdz Messenger** — paired conversations and a Send to Myself inbox.
 27. **Share** — temporary folder sharing with an expiring QR link.
-28. **Sync** — folder synchronization with conflict copies and a deletion preview.
-29. **Webcam** — use a phone as a camera or microphone.
-30. **Cast** — screen sharing and mirroring.
+28. **Sync** — skipped.
+29. **Webcam** — skipped.
+30. **Cast** — mirror one window, a selected area or the primary display to a paired PC.
 31. **Call** — audio, video and screen sharing in Nerdz.
 32. **Remote** — attended desktop assistance with visible controls and immediate disconnect.
 33. **Download** — queues, resume and bandwidth limits.

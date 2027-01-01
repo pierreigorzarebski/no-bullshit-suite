@@ -1,7 +1,7 @@
 {
   "owner": "pierreigorzarebski",
   "repository": "no-bullshit-suite",
-  "release": "0.7.0",
+  "release": "0.8.0",
   "apps": [
     {
       "slug": "nbs-audio",
@@ -18,6 +18,14 @@
       "summary": "Schedule, verify and restore file snapshots.",
       "exe": "9317eaa9600746879812fe12dba8bc04cdcfb609f1c3f386d2fa02eaca2a834c",
       "pyz": "9c527a8ec78c43c7ee1c5301dcfcccac613c99c1b4f3fc82f1974a6631914ee4"
+    },
+    {
+      "slug": "nbs-cast",
+      "name": "Cast",
+      "version": "0.1.0",
+      "summary": "Mirror a window, region or display over a LAN.",
+      "exe": "d1e9d3fd4418dafe9996e0073dc2c03ea49b2f13e28658d6c69b70a20ab33192",
+      "pyz": "c3c85030163292655da1fd8d8b7738ccfce85100f1bfbc5ee454ccc97904514d"
     },
     {
       "slug": "nbs-compress",

@@ -130,6 +130,67 @@ def share(window, folder):
     assert not link.live()
 
 
+def cast(window, folder):
+    """Use a synthetic source so CI never needs to capture the host desktop."""
+    from contextlib import contextmanager
+
+    from PIL import Image
+
+    class Demo:
+        name = "Window"
+        rect = (0, 0, 640, 360)
+        window = 1
+
+        def check(self):
+            pass
+
+        @contextmanager
+        def open(self):
+            yield lambda: Image.new("RGB", self.rect[2:], "#387ABD")
+
+    window.open("nbs-cast", (folder / "presenter",))
+    a = window.views["nbs-cast"]
+    b = type(a)(folder / "viewer")
+    try:
+        a.preview(Demo())
+        wait(window, lambda: a.phase == "ready")
+        a.host.set(HOST)
+        a.connect()
+        address = wait(window, lambda: control(a.panel, ADDRESS))
+        b.reset(False)
+        b.address.set(address["text"])
+        b.connect()
+        wait(window, lambda: a.phase == b.phase == "confirm")
+        confirm(window, a.panel, b.panel)
+        wait(window, lambda: a.phase == b.phase == "paired")
+        assert b.screen.original is None
+        a.start()
+        window.home()
+        assert "nbs-cast" in window.recordings
+        window.recordings["nbs-cast"].invoke()
+        assert window.active is a
+        window.show(b)
+        image = wait(window, lambda: b.screen.original)
+        assert image.size == (640, 360)
+        b.fullscreen()
+        window.update()
+        assert b.full and b.full.original
+        a.strip.pause.invoke()
+        wait(window, lambda: b.phase == "paused")
+        assert b.full.original is None and b.screen.original is None
+        b.exit_full()
+        a.strip.pause.invoke()
+        wait(window, lambda: b.screen.original)
+        control(a.strip, "Stop").invoke()
+        wait(window, lambda: b.session is None)
+        assert a.strip is None and "nbs-cast" not in window.recordings
+        assert b.screen.original is None
+    finally:
+        window.show(a)
+        b.close()
+        window.close_active()
+
+
 def main():
     sys.path.insert(0, str(ROOT))
     with (
@@ -142,7 +203,7 @@ def main():
         window = Suite(local=True)
         window.report_callback_exception = lambda _, error, tb: errors.append(error)
         try:
-            for check in (messages, transfer, share):
+            for check in (messages, transfer, share, cast):
                 check(window, Path(temp))
                 window.update()
                 if errors:
