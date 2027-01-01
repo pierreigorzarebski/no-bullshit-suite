@@ -167,3 +167,14 @@ Next on the [roadmap](ROADMAP.md) are **IP2IP Transfer**, **Nerdz Messenger** an
 - [The hosted integration test](tools/check_lan.py) exercised matching codes, two-way chat, a saved-message receipt, draft restoration, a theme switch, disconnection, a file transfer and a browser download on loopback. The suite test run includes this check. All 194 local unit tests across 27 projects passed with Windows OCR enabled.
 - Fixed draft restoration on startup, scrolling the conversation list before the first click and case-insensitive search for accented text. The first combined build missed a cryptography submodule. Updated the packager to include it and report future startup failures without blocking on a dialog.
 - Compare codes over a trusted channel for every pairing. Device keys and chat history are unencrypted on disk. Share uses unencrypted HTTP and grants access to anyone holding its link until expiry or revocation. A physical LAN, phone scanning and firewall prompts remain unverified.
+
+### Public verification for v0.7.0
+
+**No Bullshit Suite v0.7.0** · [Pushed](https://github.com/pierreigorzarebski/no-bullshit-suite/commit/1c00378a1e22e20da85365423cad5d108d2d1623) · [Released](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.7.0) · [Windows CI passed](https://github.com/pierreigorzarebski/no-bullshit-suite/actions/runs/53062558098)
+
+- Windows CI passed on Python 3.11 and 3.13. All 54 uploaded files matched the local build. The 221 files inside the 26 public Python archives matched the tagged source.
+- Downloaded Setup from the latest-release URL and verified SHA-256 `68eb8a535e62aea1276a070a528badb341cd0cd4f8843697e6bdaaee9565b48e`. Verified one shortcut, all 26 views, ordinary library startup, exit and removal in disposable profiles. Windows binaries remain unsigned.
+- Launched all 26 standalone EXEs and 26 Python archives. Verified the tray, three Explorer companion actions and the hosted messaging, transfer and sharing workflows using the public archives. Each new tool also opened with its own hash-checked Python dependencies in a fresh environment.
+- In a separate loopback check, two test profiles exchanged seven messages, disconnected and paired again. The same conversation reopened with its starred message intact. [Nerdz inside the suite](design/nerdz.png) shows this check with fictional data.
+
+Next on the [roadmap](ROADMAP.md) are **Sync**, **Webcam** and **Cast**.
