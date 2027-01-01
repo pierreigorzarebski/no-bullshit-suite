@@ -20,7 +20,8 @@ class ToolView(tk.Frame):
         super().__init__(root.workspace, bg=desktop.colors.canvas)
         self.body = self
         self.scale, self.style = root.scale, root.style
-        self.heading = title
+        # Tools can use names like "heading" for their own controls.
+        self.suite_heading = title
         self.window_caption = "NBS " + title
         self.request_close = self.destroy
         self.drop_handler = None

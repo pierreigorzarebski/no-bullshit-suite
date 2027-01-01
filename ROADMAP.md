@@ -18,6 +18,8 @@ The [journal](JOURNAL.md) records deliveries. This is a backlog, not a feature l
 
 **Added in v0.8.0** · [Cast](apps/nbs-cast)
 
+**Fixed in v0.8.1** · Cast and Share navigation titles.
+
 **Next** · 31. Call in Nerdz Messenger. Items 1–27 and 30 have initial releases. Sync and Webcam are skipped. The original numbers stay in place for links from the journal.
 
 ## 1 · Ship the first desktop tools

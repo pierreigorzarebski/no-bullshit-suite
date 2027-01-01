@@ -187,3 +187,15 @@ Next on the [roadmap](ROADMAP.md) are **Sync**, **Webcam** and **Cast**.
 - The [hosted check](tools/check_lan.py) uses generated pictures. Verified two-sided approval, full screen, the suite header indicator, blanking on pause, resume and disconnect. Unit tests cover declined pairing, invalid frames, size limits and unexpected viewer commands. All 200 local tests passed across 28 projects with Windows OCR enabled.
 - Ran the [native Windows check](tools/check_cast.py) on a disposable window. A separate test with the Nerdz sample matched every pixel in the local preview. The viewer received both light and dark content over loopback. Closing the window ended the cast. Also tested a known-colour rectangular region, the stop bar while minimized and restoring the suite on Stop.
 - Setup created one shortcut in a disposable Programs folder and opened all 27 tools inside the same window. Tested normal startup and removal, all Python views and a clean environment with the pinned Cast dependencies. Physical LAN performance, firewall prompts, whole-monitor capture and multiple displays remain unverified.
+
+### Public verification for v0.8.0
+
+**No Bullshit Suite v0.8.0** · [Pushed](https://github.com/pierreigorzarebski/no-bullshit-suite/commit/3c2972c53d326ef4153d75cc02a98fb9fcc71a85) · [Released](https://github.com/pierreigorzarebski/no-bullshit-suite/releases/tag/v0.8.0) · [Windows CI passed](https://github.com/pierreigorzarebski/no-bullshit-suite/actions/runs/53064122940)
+
+- Verified all 56 uploads and compared all 233 files in the 27 public Python archives to the tag. Verified the installer, launched the 27 EXEs and 27 Python archives, and exercised the tray and Explorer actions. Repeated the four connection workflows with downloaded archives. Verified Escape cancellation and click selection on a disposable window.
+- A visual check of the integrated Cast panel found a navigation title showing an internal Tk widget path. Both Cast and Share had a panel label with the same attribute name as the host's heading.
+
+### Navigation fix for v0.8.1
+
+- Separated the suite title from controls inside each tool. The packaging check now verifies the displayed heading of every tool against the catalog. A [regression test](test_interface.py) changes the panel labels, navigates away and checks both tools when reopened.
+- All 201 local tests passed. Checked [light](design/cast.png) and [dark](design/cast-dark.png) views during a live session with a disposable window showing the Nerdz sample. The low data rate in the captures reflects a stationary picture.

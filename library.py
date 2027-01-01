@@ -224,7 +224,8 @@ class Suite(Window):
             child.destroy()
         if view:
             button(self.nav, "←  Library", self.home).pack(side="left", padx=(0, 16))
-            label(self.nav, view.heading, 16, bold=True).pack(side="left")
+            self.tool_heading = label(self.nav, view.suite_heading, 16, bold=True)
+            self.tool_heading.pack(side="left")
             button(self.nav, "Close tool", self.close_active).pack(side="right")
             self.title(view.window_caption)
         else:

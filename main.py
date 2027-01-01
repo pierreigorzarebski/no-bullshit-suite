@@ -134,6 +134,8 @@ def check_host(apps, *, local=False):
             window.views[app.slug] = view
             window.show(view)
             window.update()
+            if window.tool_heading.cget("text") != app.name:
+                raise RuntimeError(f"Incorrect suite heading for {app.name}")
         window.home()
         window.update()
         if len(window.views) != len(apps) or any(

@@ -45,6 +45,19 @@ class InterfaceTests(unittest.TestCase):
         window.open("nbs-timer")
         window.close_active()
 
+    def test_tool_labels_are_independent_of_suite_navigation(self):
+        window = Suite(local=True)
+        self.addCleanup(window.destroy)
+        for slug in ("nbs-cast", "nbs-share"):
+            with self.subTest(slug=slug):
+                window.open(slug)
+                window.active.heading.configure(text="Changed inside the panel")
+                window.home()
+                window.open(slug)
+                self.assertEqual(
+                    window.tool_heading.cget("text"), window.apps[slug].name
+                )
+
     def test_recording_indicator_across_views(self):
         window = Suite(local=True)
         self.addCleanup(window.destroy)
